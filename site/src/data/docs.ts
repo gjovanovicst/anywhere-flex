@@ -820,7 +820,7 @@ const typography: DocPage[] = [
         description: 'Clip overflowing text or render it with an ellipsis.',
         group: 'typography',
         order: 7,
-        intro: 'Ellipsis works together with `white-space-nowrap` and a constrained width. Without both, the text has no reason to overflow.',
+        intro: 'Ellipsis works together with the white-space-nowrap utility and a constrained width. Without both, the text has no reason to overflow.',
         classes: ['text-overflow-clip', 'text-overflow-ellipsis'],
         demos: [
             {
@@ -890,7 +890,7 @@ const typography: DocPage[] = [
         description: 'Choose disc, decimal or no marker for lists.',
         group: 'typography',
         order: 11,
-        intro: 'List style utilities remove the default marker reset when you need a visual list, or remove markers for navigation and menus.',
+        intro: 'List style utilities let you restore disc or decimal markers on a reset list, or remove markers for navigation and menus.',
         classes: ['list-none', 'list-disc', 'list-decimal'],
         demos: [
             {
