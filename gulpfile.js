@@ -10,7 +10,6 @@ gulp.task('copy-lib', function () {
 });
 
 gulp.task('clean-dist', function () {
-    return gulp.src('dist', {read: false})
-        .pipe(clean());
+    return gulp.src('dist', { read: false, allowEmpty: true }).pipe(clean());
 });
 

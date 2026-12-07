@@ -42,7 +42,7 @@
 | Light/dark screenshots | Captured at 1440 px |
 | Mobile layout | Verified at 500 px and in a 390 px viewport frame |
 
-Screenshots: [home](screenshots/home.png) and [docs](screenshots/docs.png).
+Screenshots: [home](screenshots/home.png) and [docs](screenshots/docs.png). Full verification details: [QA-REPORT.md](QA-REPORT.md).
 
 ## Open source and AI readiness
 

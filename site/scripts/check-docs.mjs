@@ -65,6 +65,33 @@ for (const file of htmlFiles) {
             errors.push(`${path.relative(dist, file)}: contains "${check.label}".`);
         }
     }
+
+    // Lightweight structural accessibility checks.
+    let previousLevel = 0;
+    for (const match of html.matchAll(/<h([1-6])\b/g)) {
+        const level = Number(match[1]);
+        if (previousLevel && level > previousLevel + 1) {
+            errors.push(`${path.relative(dist, file)}: heading jump h${previousLevel} -> h${level}.`);
+        }
+        previousLevel = level;
+    }
+
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+    for (const [id, count] of Object.entries(ids.reduce((acc, value) => ({ ...acc, [value]: (acc[value] ?? 0) + 1 }), {}))) {
+        if (count > 1) errors.push(`${path.relative(dist, file)}: duplicate id "${id}".`);
+    }
+
+    for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+        if (!/\brel="[^"]*\bnoopener\b/.test(match[0])) {
+            errors.push(`${path.relative(dist, file)}: target="_blank" without rel="noopener".`);
+        }
+    }
+
+    for (const match of html.matchAll(/<img\b[^>]*>/g)) {
+        if (!/\balt="/.test(match[0])) {
+            errors.push(`${path.relative(dist, file)}: image without alt text.`);
+        }
+    }
 }
 
 const searchPath = path.join(dist, 'search-index.json');

@@ -1341,7 +1341,7 @@ const interactivity: DocPage[] = [
         demos: [
             {
                 title: 'Custom select',
-                code: `<select class="appearance-none inputfield w-12rem"><option>Choose an option</option><option>Second option</option></select>`,
+                code: `<select class="appearance-none inputfield w-12rem" aria-label="Choose an option"><option>Choose an option</option><option>Second option</option></select>`,
             },
         ],
     }),
@@ -1375,7 +1375,7 @@ const interactivity: DocPage[] = [
         demos: [
             {
                 title: 'Custom focus ring',
-                code: `<input class="inputfield outline-none" style="box-shadow: 0 0 0 3px rgba(37,99,235,.35)" value="Focused input" />`,
+                code: `<input class="inputfield outline-none" aria-label="Focused input example" style="box-shadow: 0 0 0 3px rgba(37,99,235,.35)" value="Focused input" />`,
             },
         ],
     }),
