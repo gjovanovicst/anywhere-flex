@@ -24,6 +24,7 @@ All notable changes to AnywhereFlex are documented here. Release notes are gener
 
 - Add changelog and release automation driven by issues and milestones [#15](https://github.com/adaleks/anywhere-flex/issues/15)
 - Add pull-request CI for the documentation site [#17](https://github.com/adaleks/anywhere-flex/issues/17)
+- Enable GitHub Pages via Actions and deploy 1.1.0 [#18](https://github.com/adaleks/anywhere-flex/issues/18)
 
 ---
 
