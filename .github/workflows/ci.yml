@@ -33,3 +33,30 @@ jobs:
               run: npm run build --prefix site
               env:
                   PUBLIC_BASE_PATH: /anywhere-flex/
+
+    library:
+        name: Build library and verify vendored assets
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install library dependencies
+              run: npm ci --ignore-scripts
+
+            - name: Build library CSS
+              run: npm run build-lib
+
+            - name: Regenerate utility manifest
+              run: node site/scripts/build-utilities.mjs
+
+            - name: Refresh vendored CSS
+              run: node site/scripts/copy-vendor.mjs
+
+            - name: Fail when generated assets are stale
+              run: git diff --exit-code -- site/public/vendor site/src/data/utilities.generated.json
