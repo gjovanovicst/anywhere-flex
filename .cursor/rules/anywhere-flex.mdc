@@ -1,0 +1,16 @@
+---
+description: AnywhereFlex repository rules for Cursor
+globs: ["**/*"]
+alwaysApply: true
+---
+
+Read `AGENTS.md` before changing code. It is the source of truth.
+
+- Public docs site: `site/` (Astro). Library: `src/styles/lib/`.
+- Never add competing utility-framework branding.
+- Never edit generated files: `site/dist/`, `site/public/vendor/`, `site/src/data/utilities.generated.json`, `dist/lib/`.
+- Utility pages are data-driven from `site/src/data/docs.ts`.
+- Run `npm run build-site` before proposing a change.
+- Changelog/release: `.grenrc.json`, `scripts/changelog-unreleased.mjs`; every release-note-worthy change needs a closed issue in the open milestone.
+- Do not commit, push, merge, tag or publish without explicit maintainer approval.
+- Use the project skills in `skills/` for docs, release and QA workflows.

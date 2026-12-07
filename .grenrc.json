@@ -1,0 +1,19 @@
+{
+    "username": "adaleks",
+    "repo": "anywhere-flex",
+    "groupBy": {
+        "Implemented New Features and Enhancements:": ["new feature", "enhancement"],
+        "Fixed Bugs:": ["bug"],
+        "Documentation:": ["documentation"],
+        "Community and Open Source:": ["community", "ci", "internal"]
+    },
+    "ignoreIssuesWith": ["wontfix", "duplicate", "skip-changelog"],
+    "template": {
+        "release": "## [{{release}}](https://github.com/adaleks/anywhere-flex/tree/{{release}}) ({{date}})\n{{body}}",
+        "issue": "- {{name}} [{{text}}]({{url}})",
+        "group": "\n **{{heading}}**\n"
+    },
+    "onlyMilestones": true,
+    "override": true,
+    "tags": "all"
+}

@@ -1,0 +1,63 @@
+name: Feature request
+description: Propose a new utility, documentation section or developer experience improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Describe the problem before the solution. Not every request will fit the project scope; maintainers will discuss it in the issue.
+
+    - type: dropdown
+      id: area
+      attributes:
+          label: Area
+          options:
+              - Utility library / CSS
+              - Documentation site
+              - Build, CI or release tooling
+              - AI / contributor tooling
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: problem
+      attributes:
+          label: Problem
+          description: What is hard, missing or confusing today? Who experiences it?
+      validations:
+          required: true
+
+    - type: textarea
+      id: proposal
+      attributes:
+          label: Proposed solution
+          description: Describe the API, page or workflow you have in mind. Include examples.
+      validations:
+          required: true
+
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Alternatives considered
+      validations:
+          required: false
+
+    - type: textarea
+      id: scope
+      attributes:
+          label: Scope and risks
+          description: Is this a breaking change? Does it affect the published package?
+      validations:
+          required: false
+
+    - type: checkboxes
+      id: checks
+      attributes:
+          label: Checklist
+          options:
+              - label: I searched existing issues and the roadmap.
+                required: true
+              - label: I am willing to help implement or test this.
+                required: false

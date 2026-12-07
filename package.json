@@ -9,9 +9,14 @@
         "start": "cross-env NODE_ENV=development webpack serve --config config/webpack.dev.js",
         "build-app": "cross-env NODE_ENV=production webpack --config config/webpack.prod.js",
         "build-lib": "gulp clean-dist && sass --update src/styles/lib/anywhere-flex.scss:dist/lib/anywhere-flex.css --no-source-map && sass --update src/styles/lib/anywhere-flex.scss:dist/lib/anywhere-flex.min.css --no-source-map --style compressed && sass --update src/styles/lib/themes:dist/lib/themes && gulp copy-lib && node scripts/dist-package-json.js",
+        "dev-site": "npm --prefix site run dev",
+        "build-site": "node site/scripts/copy-vendor.mjs && npm --prefix site run build",
+        "check:docs": "npm --prefix site run check:docs",
+        "changelog:unreleased": "node scripts/changelog-unreleased.mjs",
+        "generate-changelog": "node scripts/changelog-unreleased.mjs --release",
         "lint": "eslint 'src/**/*.js' || true",
         "prettify": "prettier --write 'src/**/*.js'",
-        "deploy": "node scripts/docs.js && gh-pages -d dist/www"
+        "deploy": "cross-env PUBLIC_BASE_PATH=/anywhere-flex/ npm run build-site && gh-pages -d site/dist"
     },
     "keywords": [
         "grid",

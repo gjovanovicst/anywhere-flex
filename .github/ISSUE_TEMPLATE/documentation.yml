@@ -1,0 +1,51 @@
+name: Documentation issue
+description: Report a wrong, missing or outdated page, example or class table.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+    - type: input
+      id: page
+      attributes:
+          label: Page URL or file
+          placeholder: "https://gjovanovicst.github.io/anywhere-flex/docs/spacing/padding/"
+      validations:
+          required: true
+
+    - type: dropdown
+      id: kind
+      attributes:
+          label: Kind of issue
+          options:
+              - Incorrect information
+              - Missing information
+              - Broken example
+              - Broken link
+              - Typo or copy edit
+              - Accessibility
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: description
+      attributes:
+          label: What is wrong?
+          description: Quote the current text or describe the broken example.
+      validations:
+          required: true
+
+    - type: textarea
+      id: suggested
+      attributes:
+          label: Suggested correction
+          description: If possible, include the replacement text, code or link.
+      validations:
+          required: false
+
+    - type: checkboxes
+      id: checks
+      attributes:
+          label: Checklist
+          options:
+              - label: I checked the current page and searched existing issues.
+                required: true

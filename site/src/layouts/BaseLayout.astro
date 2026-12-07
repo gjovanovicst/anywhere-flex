@@ -1,0 +1,472 @@
+---
+import '../styles/site.css';
+import { legacyRedirects } from '../data/redirects';
+
+interface Props {
+    title?: string;
+    description?: string;
+    noindex?: boolean;
+}
+
+const {
+    title = 'AnywhereFlex — Utility-first CSS for Anywhere UI',
+    description = 'A lightweight, responsive utility layer for Anywhere UI. Flexbox, grid, spacing, typography and motion in one tiny, theme-native package.',
+    noindex = false,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+const href = (path: string) => (path.startsWith('http') ? path : `${base}${path.replace(/^\//, '')}`);
+const currentPath = Astro.url.pathname.replace(base, '/');
+const ogImage = new URL(`${base}og.png`.replace(/^\//, ''), Astro.site ?? Astro.url.origin).href;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        {noindex && <meta name="robots" content="noindex" />}
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content="AnywhereFlex" />
+        <meta property="og:image" content={ogImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+        <meta name="theme-color" content="#fbfcfe" />
+        <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+        <link rel="sitemap" href={href('/sitemap.xml')} />
+        <link rel="stylesheet" href={href('/vendor/anywhere-flex.min.css')} />
+        <link rel="stylesheet" href={href('/vendor/any-blue.css')} />
+
+        <script is:inline>
+            (() => {
+                const setInitialTheme = (theme) => {
+                    document.documentElement.dataset.theme = theme;
+                    const meta = document.querySelector('meta[name="theme-color"]');
+                    if (meta) meta.setAttribute('content', theme === 'dark' ? '#080d17' : '#fbfcfe');
+                };
+                try {
+                    const forced = new URLSearchParams(window.location.search).get('theme');
+                    if (forced === 'light' || forced === 'dark') {
+                        setInitialTheme(forced);
+                        return;
+                    }
+                    const stored = localStorage.getItem('af-theme');
+                    const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    setInitialTheme(stored === 'dark' || stored === 'light' ? stored : system);
+                } catch {
+                    setInitialTheme('light');
+                }
+            })();
+        </script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <div class="container nav">
+                <a class="brand" href={href('/')} aria-label="AnywhereFlex home">
+                    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>Anywhere<em>Flex</em></span>
+                </a>
+
+                <nav class="nav-links" aria-label="Main">
+                    <a href={href('/docs/getting-started/')} aria-current={currentPath.startsWith('/docs') ? 'page' : undefined}>Docs</a>
+                    <a href={href('/docs/getting-started/')}>Getting started</a>
+                    <a href={href('/docs/theming/')}>Theming</a>
+                    <a href="https://github.com/adaleks/anywhere-flex/releases" target="_blank" rel="noreferrer">Changelog</a>
+                </nav>
+
+                <div class="nav-right">
+                    <button class="search-pill" type="button" data-search-open aria-label="Search documentation">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                        <span>Search</span>
+                        <span class="kbd">⌘K</span>
+                    </button>
+
+                    <button class="icon-btn" type="button" data-search-open aria-label="Search documentation" aria-hidden="false">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    </button>
+
+                    <a class="icon-btn" href="https://github.com/adaleks/anywhere-flex" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg>
+                    </a>
+
+                    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+                        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+                        <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                    </button>
+
+                    <a class="btn btn-primary btn-sm" href={href('/docs/getting-started/')}>Get started
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                    </a>
+
+                    <button class="icon-btn mobile-menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav docs-sidebar" aria-label="Open menu">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-nav" id="mobile-nav">
+                <a href={href('/docs/getting-started/')}>Docs</a>
+                <a href={href('/docs/getting-started/')}>Getting started</a>
+                <a href={href('/docs/theming/')}>Theming</a>
+                <a href={href('/docs/layout/display/')}>Layout</a>
+                <a href={href('/docs/flexbox/justify-content/')}>Flexbox</a>
+                <a href="https://github.com/adaleks/anywhere-flex" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+        </header>
+
+        <main id="main">
+            <slot />
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <a class="brand" href={href('/')}>
+                            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span>Anywhere<em>Flex</em></span>
+                        </a>
+                        <p>Utility-first CSS for Anywhere UI. Responsive, theme-native and small enough to ship anywhere.</p>
+                    </div>
+                    <div>
+                        <h4>Documentation</h4>
+                        <ul>
+                            <li><a href={href('/docs/getting-started/')}>Getting started</a></li>
+                            <li><a href={href('/docs/theming/')}>Theming</a></li>
+                            <li><a href={href('/docs/layout/display/')}>Layout</a></li>
+                            <li><a href={href('/docs/flexbox/justify-content/')}>Flexbox</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="https://github.com/adaleks/anywhere-flex" target="_blank" rel="noreferrer">GitHub</a></li>
+                            <li><a href="https://www.npmjs.com/package/@anywhere-ui/flex" target="_blank" rel="noreferrer">npm package</a></li>
+                            <li><a href="https://github.com/adaleks/anywhere-flex/releases" target="_blank" rel="noreferrer">Changelog</a></li>
+                            <li><a href="https://github.com/adaleks/anywhere-flex/blob/master/LICENSE" target="_blank" rel="noreferrer">MIT license</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Community</h4>
+                        <ul>
+                            <li><a href="https://github.com/adaleks/anywhere-flex/issues" target="_blank" rel="noreferrer">Issues</a></li>
+                            <li><a href="https://github.com/adaleks/anywhere-flex/discussions" target="_blank" rel="noreferrer">Discussions</a></li>
+                            <li><a href="https://github.com/adaleks/anywhere-flex" target="_blank" rel="noreferrer">Contribute</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <span>© 2026 Anywhere UI. Built with AnywhereFlex.</span>
+                    <span>v1.0.2 · Last updated December 2026</span>
+                </div>
+            </div>
+        </footer>
+
+        <div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-label">
+            <div class="search-panel">
+                <div class="search-field">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    <label class="sr-only" for="search-input" id="search-label">Search documentation</label>
+                    <input id="search-input" type="search" placeholder="Search utilities, properties, pages…" autocomplete="off" />
+                    <button class="icon-btn" type="button" data-search-close aria-label="Close search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                    </button>
+                </div>
+                <ul class="search-results" id="search-results"></ul>
+                <div class="search-hint"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg>
+            <span>Copied</span>
+        </div>
+
+        <script is:inline define:vars={{ base, redirects: legacyRedirects }}>
+            (() => {
+                const legacyHash = window.location.hash.startsWith('#/')
+                    ? window.location.hash.slice(1).replace(/\/$/, '')
+                    : '';
+                if (legacyHash && redirects[legacyHash]) {
+                    window.location.replace(`${base}${redirects[legacyHash].replace(/^\//, '')}`);
+                    return;
+                }
+
+                const root = document.documentElement;
+                const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+                const setTheme = (theme) => {
+                    root.dataset.theme = theme;
+                    try {
+                        localStorage.setItem('af-theme', theme);
+                    } catch {}
+                    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#080d17' : '#fbfcfe');
+                };
+
+                document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+                    });
+                });
+
+                const toast = document.getElementById('toast');
+                let toastTimer;
+                const showToast = (message) => {
+                    if (!toast) return;
+                    toast.querySelector('span').textContent = message;
+                    toast.classList.add('show');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+                };
+
+                document.addEventListener('click', async (event) => {
+                    const copy = event.target.closest('[data-copy]');
+                    if (copy) {
+                        const value = copy.getAttribute('data-copy') || '';
+                        try {
+                            await navigator.clipboard.writeText(value);
+                            showToast('Copied');
+                        } catch {
+                            showToast('Copy failed');
+                        }
+                    }
+                });
+
+                // Mobile menu: opens the docs sidebar when present, otherwise the global nav.
+                const toggle = document.querySelector('[data-menu-toggle]');
+                const sidebar = document.querySelector('.sidebar');
+                const mask = document.querySelector('.sidebar-mask');
+                const mobileNav = document.getElementById('mobile-nav');
+                const sidebarScrollKey = 'af-sidebar-scroll';
+
+                const readSidebarScroll = () => {
+                    try {
+                        const value = sessionStorage.getItem(sidebarScrollKey);
+                        if (value === null) return null;
+                        const parsed = Number(value);
+                        return Number.isFinite(parsed) ? parsed : null;
+                    } catch {
+                        return null;
+                    }
+                };
+
+                const saveSidebarScroll = () => {
+                    if (!sidebar || sidebar.clientHeight === 0) return;
+                    try {
+                        sessionStorage.setItem(sidebarScrollKey, String(sidebar.scrollTop));
+                    } catch {}
+                };
+
+                const restoreSidebarScroll = () => {
+                    if (!sidebar || sidebar.clientHeight === 0) return false;
+                    const value = readSidebarScroll();
+                    if (value === null) return false;
+                    sidebar.scrollTop = value;
+                    return true;
+                };
+
+                const revealActiveSidebarLink = () => {
+                    if (!sidebar) return;
+                    const active = sidebar.querySelector('.side-link.active');
+                    if (!active) return;
+                    const top = active.offsetTop;
+                    const bottom = top + active.offsetHeight;
+                    if (top < sidebar.scrollTop + 16 || bottom > sidebar.scrollTop + sidebar.clientHeight - 16) {
+                        sidebar.scrollTop = Math.max(0, top - sidebar.clientHeight / 3);
+                    }
+                };
+
+                if (sidebar) {
+                    let savePending = false;
+                    sidebar.addEventListener(
+                        'scroll',
+                        () => {
+                            if (savePending) return;
+                            savePending = true;
+                            requestAnimationFrame(() => {
+                                savePending = false;
+                                saveSidebarScroll();
+                            });
+                        },
+                        { passive: true }
+                    );
+                    window.addEventListener('pagehide', saveSidebarScroll);
+                    requestAnimationFrame(() => {
+                        const restored = restoreSidebarScroll();
+                        if (!restored) revealActiveSidebarLink();
+                    });
+                }
+
+                const setMenu = (open) => {
+                    if (!toggle) return;
+                    if (sidebar && !open) saveSidebarScroll();
+                    toggle.setAttribute('aria-expanded', String(open));
+                    if (sidebar) sidebar.classList.toggle('is-open', open);
+                    if (mask) mask.classList.toggle('is-open', open);
+                    if (mobileNav) mobileNav.classList.toggle('is-open', open && !sidebar);
+                    document.body.style.overflow = open ? 'hidden' : '';
+
+                    if (sidebar && open) {
+                        requestAnimationFrame(() => {
+                            const restored = restoreSidebarScroll();
+                            if (!restored) revealActiveSidebarLink();
+                        });
+                    }
+                };
+
+                if (toggle) {
+                    toggle.addEventListener('click', () => {
+                        const open = toggle.getAttribute('aria-expanded') !== 'true';
+                        setMenu(open);
+                    });
+                }
+                if (mask) mask.addEventListener('click', () => setMenu(false));
+                document.querySelectorAll('.sidebar a, #mobile-nav a').forEach((link) => {
+                    link.addEventListener('click', () => setMenu(false));
+                });
+
+                // Search
+                const dialog = document.getElementById('search-dialog');
+                const input = document.getElementById('search-input');
+                const results = document.getElementById('search-results');
+                let indexPromise = null;
+                let active = -1;
+                let items = [];
+
+                const getIndex = () => {
+                    if (!indexPromise) {
+                        indexPromise = fetch(`${base}search-index.json`).then((response) => {
+                            if (!response.ok) throw new Error('Search index unavailable');
+                            return response.json();
+                        });
+                    }
+                    return indexPromise;
+                };
+
+                const render = (list) => {
+                    results.innerHTML = '';
+                    active = -1;
+                    items = list;
+                    if (!list.length) {
+                        results.innerHTML = '<li class="search-empty">No results. Try “flex”, “padding” or “shadow”.</li>';
+                        return;
+                    }
+                    list.forEach((item, index) => {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.className = 'search-result';
+                        a.href = `${base}${item.url.replace(/^\//, '')}`;
+                        a.innerHTML = `<b>${item.title}</b><span>${item.group}${item.description ? ' · ' + item.description : ''}</span>`;
+                        a.dataset.index = String(index);
+                        li.appendChild(a);
+                        results.appendChild(li);
+                    });
+                    setActive(0);
+                };
+
+                const setActive = (index) => {
+                    const links = [...results.querySelectorAll('.search-result')];
+                    if (!links.length) return;
+                    active = (index + links.length) % links.length;
+                    links.forEach((link, i) => link.classList.toggle('is-active', i === active));
+                    links[active].scrollIntoView({ block: 'nearest' });
+                };
+
+                const open = async () => {
+                    if (!dialog) return;
+                    dialog.classList.add('is-open');
+                    document.body.style.overflow = 'hidden';
+                    input.value = '';
+                    input.focus();
+                    try {
+                        const index = await getIndex();
+                        const seed = index.slice(0, 8);
+                        render(seed);
+                    } catch {
+                        render([]);
+                        results.innerHTML = '<li class="search-empty">Search is unavailable in this preview.</li>';
+                    }
+                };
+
+                const close = () => {
+                    dialog.classList.remove('is-open');
+                    document.body.style.overflow = '';
+                };
+
+                const search = async (query) => {
+                    const value = query.trim().toLowerCase();
+                    if (!value) {
+                        const index = await getIndex();
+                        render(index.slice(0, 8));
+                        return;
+                    }
+                    const index = await getIndex();
+                    const tokens = value.split(/\s+/).filter(Boolean);
+                    const list = index
+                        .map((item) => {
+                            const haystack = `${item.title} ${item.group} ${item.description} ${(item.keywords || []).join(' ')}`.toLowerCase();
+                            const score = tokens.reduce((total, token) => total + (haystack.includes(token) ? (item.title.toLowerCase().includes(token) ? 4 : 1) : 0), 0);
+                            return { item, score };
+                        })
+                        .filter((entry) => entry.score > 0)
+                        .sort((a, b) => b.score - a.score)
+                        .slice(0, 12)
+                        .map((entry) => entry.item);
+                    render(list);
+                };
+
+                document.querySelectorAll('[data-search-open]').forEach((button) => {
+                    button.addEventListener('click', open);
+                });
+                document.querySelectorAll('[data-search-close]').forEach((button) => {
+                    button.addEventListener('click', close);
+                });
+                dialog?.addEventListener('click', (event) => {
+                    if (event.target === dialog) close();
+                });
+                input?.addEventListener('input', () => search(input.value));
+                input?.addEventListener('keydown', (event) => {
+                    if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        setActive(active + 1);
+                    } else if (event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        setActive(active - 1);
+                    } else if (event.key === 'Enter') {
+                        const link = results.querySelectorAll('.search-result')[active];
+                        if (link) {
+                            event.preventDefault();
+                            link.click();
+                        }
+                    }
+                });
+
+                document.addEventListener('keydown', (event) => {
+                    const tag = event.target?.tagName?.toLowerCase();
+                    const typing = tag === 'input' || tag === 'textarea' || event.target?.isContentEditable;
+                    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                        event.preventDefault();
+                        open();
+                    } else if (event.key === 'Escape') {
+                        close();
+                        setMenu(false);
+                    } else if (event.key === '/' && !typing) {
+                        event.preventDefault();
+                        open();
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>

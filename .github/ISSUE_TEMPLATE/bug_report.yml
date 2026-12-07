@@ -1,0 +1,74 @@
+name: Bug report
+description: Report a reproducible problem in the library, documentation site or build.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for reporting a bug. Please search existing issues first and include a minimal reproduction.
+
+    - type: dropdown
+      id: area
+      attributes:
+          label: Area
+          options:
+              - Documentation site
+              - Utility library / CSS
+              - Build, CI or deployment
+              - Legacy showcase
+              - Other
+      validations:
+          required: true
+
+    - type: input
+      id: version
+      attributes:
+          label: Version
+          description: Package version, commit or site URL where the problem occurs.
+          placeholder: "1.0.2, or main@abc1234"
+      validations:
+          required: true
+
+    - type: textarea
+      id: description
+      attributes:
+          label: What happened?
+          description: Describe the actual behavior and why it is wrong.
+      validations:
+          required: true
+
+    - type: textarea
+      id: reproduction
+      attributes:
+          label: Minimal reproduction
+          description: Steps, markup, a code snippet or a link to a minimal example.
+          render: html
+      validations:
+          required: true
+
+    - type: textarea
+      id: expected
+      attributes:
+          label: Expected behavior
+      validations:
+          required: true
+
+    - type: textarea
+      id: environment
+      attributes:
+          label: Environment
+          description: Browser, OS, Node/npm version and viewport width if relevant.
+          placeholder: "Chrome 140, Windows 11, Node 22.13, 390 px"
+      validations:
+          required: false
+
+    - type: checkboxes
+      id: checks
+      attributes:
+          label: Checklist
+          options:
+              - label: I searched existing issues.
+                required: true
+              - label: I can reproduce this with the latest version/commit.
+                required: true

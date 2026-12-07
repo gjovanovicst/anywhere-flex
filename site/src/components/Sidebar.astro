@@ -1,0 +1,46 @@
+---
+import { docGroups } from '../data/docs';
+
+interface Props {
+    current: string;
+    base: string;
+}
+
+const { current, base } = Astro.props;
+const href = (path: string) => `${base}${path.replace(/^\//, '')}`;
+const isActive = (path: string) => current === path;
+---
+
+<aside class="sidebar" id="docs-sidebar" aria-label="Documentation">
+    <div class="side-group">
+        <button class="side-title" type="button" data-side-toggle aria-expanded="true">
+            Getting started
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="side-links">
+            <a class="side-link" class:list={{ active: isActive('/docs/getting-started/') }} href={href('/docs/getting-started/')}>Installation</a>
+            <a class="side-link" class:list={{ active: isActive('/docs/theming/') }} href={href('/docs/theming/')}>Theming</a>
+        </div>
+    </div>
+
+    {docGroups.map((group) => (
+        <div class="side-group">
+            <button class="side-title" type="button" data-side-toggle aria-expanded="true">
+                {group.label}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="side-links">
+                {group.pages.map((page) => (
+                    <a
+                        class="side-link"
+                        class:list={{ active: isActive(`/docs/${page.slug}/`) }}
+                        href={href(`/docs/${page.slug}/`)}
+                        aria-current={isActive(`/docs/${page.slug}/`) ? 'page' : undefined}
+                    >
+                        {page.title}
+                    </a>
+                ))}
+            </div>
+        </div>
+    ))}
+</aside>

@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+
+const categories = [
+    { label: 'Layout', count: 5, href: '/docs/layout/display/', icon: '<rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path>' },
+    { label: 'Flexbox', count: 10, href: '/docs/flexbox/justify-content/', icon: '<path d="M4 6h16M4 12h10M4 18h16"></path><circle cx="18" cy="12" r="2"></circle>' },
+    { label: 'Grid', count: 2, href: '/docs/grid/grid-system/', icon: '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect>' },
+    { label: 'Spacing', count: 2, href: '/docs/spacing/padding/', icon: '<path d="M4 9h16M4 15h16M9 4v16M15 4v16"></path>' },
+    { label: 'Sizing', count: 6, href: '/docs/sizing/width/', icon: '<path d="M8 4H4v16h4M16 4h4v16h-4M12 3v18"></path>' },
+    { label: 'Typography', count: 11, href: '/docs/typography/font-size/', icon: '<path d="M5 6V4h14v2M12 4v16M9 20h6"></path>' },
+    { label: 'Background', count: 4, href: '/docs/background/background-color/', icon: '<rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4.5-4.5L7 21"></path>' },
+    { label: 'Border', count: 4, href: '/docs/border/border-radius/', icon: '<rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M4 12h16M12 4v16"></path>' },
+    { label: 'Effects', count: 2, href: '/docs/effects/elevation/', icon: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="4"></circle>' },
+    { label: 'Motion', count: 10, href: '/docs/transitions/property/', icon: '<path d="M3 12h4l3-7 4 14 3-7h4"></path>' },
+    { label: 'Transforms', count: 3, href: '/docs/transforms/translate/', icon: '<path d="M4 20 20 4M4 4h6v6M20 20h-6v-6"></path>' },
+    { label: 'Interactivity', count: 5, href: '/docs/interactivity/cursor/', icon: '<path d="M4 3l7 17 2.5-7.5L21 10 4 3Z"></path>' },
+];
+
+const sample = `<section class="surface-card border-round shadow-2 p-4 md:p-5">
+  <div class="flex flex-column md:flex-row align-items-start justify-content-between">
+    <div>
+      <span class="text-xs font-semibold uppercase text-primary">Revenue</span>
+      <div class="text-4xl font-bold mt-2">$48,290</div>
+    </div>
+    <div class="flex align-items-center mt-3 md:mt-0">
+      <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 border-round">+12.4%</span>
+      <span class="text-gray-600 text-sm ml-2">vs last month</span>
+    </div>
+  </div>
+</section>`;
+---
+
+<BaseLayout>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="eyebrow">
+                        <span class="dot"></span>
+                        <span>v1.0.2</span>
+                        <span class="sep">·</span>
+                        <span>4,300+ class variants</span>
+                        <span class="sep">·</span>
+                        <span>MIT</span>
+                    </div>
+                    <h1>Build any layout,<br /><span class="grad">anywhere.</span></h1>
+                    <p class="hero-sub">A lightweight, responsive utility layer for Anywhere UI. Flexbox, grid, spacing, typography and motion — in one tiny, theme-native package.</p>
+
+                    <div class="install">
+                        <span class="prompt">$</span>
+                        <span class="pkg">npm i @anywhere-ui/flex</span>
+                        <button class="copy" type="button" data-copy="npm i @anywhere-ui/flex" aria-label="Copy install command">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}docs/getting-started/`}>Start building
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </a>
+                        <a class="btn btn-ghost" href={`${import.meta.env.BASE_URL}docs/layout/display/`}>Browse utilities</a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg> 25 KB gzipped</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg> Zero runtime deps</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg> Light &amp; dark</span>
+                    </div>
+                </div>
+
+                <div class="playground-wrap">
+                    <div class="playground">
+                        <div class="pg-head">
+                            <div class="pg-live"><span class="dot"></span> Live preview</div>
+                            <div class="pg-tabs"><span class="on">Preview</span><span>Code</span></div>
+                        </div>
+                        <div class="pg-controls">
+                            <div class="control">
+                                <label>Direction</label>
+                                <div class="seg" data-pg-group="direction">
+                                    <button type="button" class="on" data-pg-value="flex-row">row</button>
+                                    <button type="button" data-pg-value="flex-column">column</button>
+                                </div>
+                            </div>
+                            <div class="control">
+                                <label>Justify</label>
+                                <div class="seg" data-pg-group="justify">
+                                    <button type="button" data-pg-value="justify-content-start">start</button>
+                                    <button type="button" class="on" data-pg-value="justify-content-between">between</button>
+                                </div>
+                            </div>
+                            <div class="control">
+                                <label>Align</label>
+                                <div class="seg" data-pg-group="align">
+                                    <button type="button" data-pg-value="align-items-start">start</button>
+                                    <button type="button" class="on" data-pg-value="align-items-center">center</button>
+                                </div>
+                            </div>
+                            <div class="control">
+                                <label>Wrap</label>
+                                <div class="seg" data-pg-group="wrap">
+                                    <button type="button" class="on" data-pg-value="flex-wrap">wrap</button>
+                                    <button type="button" data-pg-value="flex-nowrap">nowrap</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pg-stage">
+                            <div id="pg-demo" class="flex flex-row flex-wrap justify-content-between align-items-center w-full" style="height: 100%;">
+                                <div class="pg-box">01</div>
+                                <div class="pg-box">02</div>
+                                <div class="pg-box">03</div>
+                            </div>
+                        </div>
+                        <div class="pg-code">
+                            <span class="muted">class=</span><span class="tok" id="pg-code">"flex flex-row flex-wrap justify-content-between align-items-center"</span>
+                        </div>
+                    </div>
+                    <div class="hero-badge">
+                        <span class="icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"></path></svg>
+                        </span>
+                        <span>Pure CSS<small>No JavaScript required</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><b>4,300+</b><span>class variants</span></div>
+                <div class="stat"><b>25 KB</b><span>gzipped, full build</span></div>
+                <div class="stat"><b>0</b><span>runtime dependencies</span></div>
+                <div class="stat"><b>4</b><span>responsive breakpoints</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <p class="eyebrow-2">Why AnywhereFlex</p>
+                <h2>Small layer. Serious layouts.</h2>
+                <p>Everything you need to compose interfaces quickly, without fighting a framework or shipping a runtime.</p>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <div class="fi">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path></svg>
+                    </div>
+                    <h3>Responsive by default</h3>
+                    <p>Add a <code>md:</code> or <code>lg:</code> prefix to any utility. Mobile-first values cascade upward — no duplicate media queries.</p>
+                </div>
+                <div class="feature">
+                    <div class="fi">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v16M4 12h16"></path></svg>
+                    </div>
+                    <h3>Theme-native tokens</h3>
+                    <p>Colors, surfaces and borders come from CSS variables shared with Anywhere UI. Swap a theme, not a thousand classes.</p>
+                </div>
+                <div class="feature">
+                    <div class="fi">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <h3>Tiny and purge-friendly</h3>
+                    <p>The full library is 25 KB gzipped. Pair it with PurgeCSS and ship only the classes your product actually uses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-soft">
+        <div class="container">
+            <div class="section-head">
+                <p class="eyebrow-2">Documentation</p>
+                <h2>Every utility, one click away.</h2>
+                <p>Twelve groups, 64 utility pages, live examples and copy-ready class tables. No dead ends.</p>
+            </div>
+            <div class="cats">
+                {categories.map((category) => (
+                    <a class="cat" href={`${import.meta.env.BASE_URL}${category.href.replace(/^\//, '')}`}>
+                        <span class="ci">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" set:html={category.icon}></svg>
+                        </span>
+                        <span><b>{category.label}</b><span>{category.count} pages</span></span>
+                        <span class="arrow">→</span>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container split">
+            <div>
+                <p class="eyebrow-2">Composable by design</p>
+                <h2>One layer. Every layout.</h2>
+                <p>AnywhereFlex stays out of your component model. Compose classes directly in markup, or reuse repeated patterns with the <code>style-class</code> mixin when you build from source.</p>
+                <ul class="checks">
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg> Works with Angular, React, Vue or plain HTML</li>
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg> Reads colors and surfaces from your theme</li>
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg> Responsive prefixes without extra markup</li>
+                </ul>
+            </div>
+            <CodeBlock code={sample} file="dashboard.html" lang="html" />
+        </div>
+    </section>
+
+    <script is:inline>
+        (() => {
+            const state = {
+                direction: 'flex-row',
+                justify: 'justify-content-between',
+                align: 'align-items-center',
+                wrap: 'flex-wrap',
+            };
+            const demo = document.getElementById('pg-demo');
+            const output = document.getElementById('pg-code');
+            if (!demo || !output) return;
+
+            const update = () => {
+                const classes = ['flex', state.direction, state.wrap, state.justify, state.align];
+                demo.className = `${classes.join(' ')} w-full`;
+                output.textContent = `"${classes.join(' ')}"`;
+            };
+
+            document.querySelectorAll('[data-pg-group]').forEach((group) => {
+                const key = group.dataset.pgGroup;
+                group.querySelectorAll('[data-pg-value]').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        state[key] = button.dataset.pgValue;
+                        group.querySelectorAll('[data-pg-value]').forEach((item) => {
+                            item.classList.toggle('on', item === button);
+                        });
+                        update();
+                    });
+                });
+            });
+        })();
+    </script>
+</BaseLayout>

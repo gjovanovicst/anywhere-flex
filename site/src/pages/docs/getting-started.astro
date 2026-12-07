@@ -1,0 +1,91 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const install = `npm install @anywhere-ui/flex`;
+const importCss = `// app entry
+import '@anywhere-ui/flex/anywhere-flex.css';
+import '@anywhere-ui/flex/themes/any-blue.css';`;
+const cdn = `<link
+  rel="stylesheet"
+  href="https://unpkg.com/@anywhere-ui/flex@1.0.2/anywhere-flex.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/@anywhere-ui/flex@1.0.2/themes/any-blue.css"
+/>`;
+const scss = `# The published package ships compiled CSS only.
+# Clone the repository to customize the Sass source:
+git clone https://github.com/adaleks/anywhere-flex.git
+cd anywhere-flex
+npm install
+npm run build-lib`;
+const purge = `// Example: keep only the classes used in your project
+npx purgecss --css anywhere-flex.min.css --content "src/**/*.{html,js,jsx,ts,tsx,vue}" --output dist/`;
+---
+
+<DocsLayout
+    title="Installation"
+    description="Install AnywhereFlex from npm or load it from a CDN, then add a theme."
+    current="/docs/getting-started/"
+    groupLabel="Getting started"
+    toc={[
+        { id: 'npm', label: 'npm' },
+        { id: 'cdn', label: 'CDN' },
+        { id: 'themes', label: 'Themes' },
+        { id: 'sass', label: 'Sass source' },
+        { id: 'size', label: 'Production size' },
+    ]}
+>
+    <section id="npm">
+        <h2 class="doc-h2">Install from npm</h2>
+        <p class="doc-p">AnywhereFlex is published as <span class="chip">@anywhere-ui/flex</span>. Install it with npm, pnpm or yarn.</p>
+        <CodeBlock code={install} file="Terminal" lang="bash" />
+        <p class="doc-p">Then load the compiled CSS and a theme in your application entry point.</p>
+        <CodeBlock code={importCss} file="app.ts" lang="ts" />
+        <div class="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+            <div><b>Package name.</b> The old <span class="chip">anywhere-flex</span> package does not exist. Use the scoped <span class="chip">@anywhere-ui/flex</span> package.</div>
+        </div>
+    </section>
+
+    <section id="cdn">
+        <h2 class="doc-h2">Load from a CDN</h2>
+        <p class="doc-p">For prototypes and static pages you can skip the build step and use unpkg. Pin the version so a new release cannot change your layout unexpectedly.</p>
+        <CodeBlock code={cdn} file="index.html" lang="html" />
+    </section>
+
+    <section id="themes">
+        <h2 class="doc-h2">Add a theme</h2>
+        <p class="doc-p">The utilities use CSS variables for color and surface values. Without a theme, those variables are undefined. Include <span class="chip">any-blue.css</span> to get the default blue palette, or define your own variables.</p>
+        <div class="theme-grid">
+            <div class="theme-card">
+                <b>any-blue</b>
+                <span>Default blue palette</span>
+            </div>
+            <div class="theme-card">
+                <b>Custom theme</b>
+                <span>Override the variables from any-blue</span>
+            </div>
+            <div class="theme-card">
+                <b>Anywhere UI</b>
+                <span>Reuse the theme provided by your UI library</span>
+            </div>
+        </div>
+        <p class="doc-p">Read the <a class="text-primary" href={`${import.meta.env.BASE_URL}docs/theming/`}>theming guide</a> for the full variable list and a dark-mode example.</p>
+    </section>
+
+    <section id="sass">
+        <h2 class="doc-h2">Sass source</h2>
+        <p class="doc-p">The npm package contains compiled CSS, not the Sass source. To change spacing, breakpoints or other build-time variables, clone the repository and build the library locally.</p>
+        <CodeBlock code={scss} file="Terminal" lang="bash" />
+        <p class="doc-p">The compiled files are written to <span class="chip">dist/lib</span>. Use those files in your app, or publish a private build.</p>
+    </section>
+
+    <section id="size">
+        <h2 class="doc-h2">Production size</h2>
+        <p class="doc-p">The full library is 25.6 KB gzipped. Most projects use a fraction of the classes, so run a purge step over your templates before shipping.</p>
+        <CodeBlock code={purge} file="Terminal" lang="bash" />
+        <p class="doc-p">If you use a bundler, import the full CSS in development and a purged file in production.</p>
+    </section>
+</DocsLayout>

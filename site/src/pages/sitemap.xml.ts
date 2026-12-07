@@ -1,0 +1,24 @@
+import { docPages } from '../data/docs';
+
+export const prerender = true;
+
+const site = 'https://gjovanovicst.github.io';
+const base = import.meta.env.BASE_URL;
+const lastmod = '2026-12-07';
+
+const routes = [
+    '/',
+    '/docs/getting-started/',
+    '/docs/theming/',
+    ...docPages.map((page) => `/docs/${page.slug}/`),
+];
+
+export function GET() {
+    const urls = routes
+        .map((route) => `  <url><loc>${site}${base}${route.replace(/^\//, '')}</loc><lastmod>${lastmod}</lastmod></url>`)
+        .join('\n');
+    const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+    return new Response(body, {
+        headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+    });
+}

@@ -1,0 +1,19 @@
+---
+interface TocItem {
+    id: string;
+    label: string;
+}
+
+interface Props {
+    items: TocItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    {items.map((item, index) => (
+        <a href={`#${item.id}`} class:list={{ active: index === 0 }}>{item.label}</a>
+    ))}
+</aside>

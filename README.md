@@ -1,105 +1,127 @@
 # AnywhereFlex
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@anywhere-ui/flex.svg)](https://www.npmjs.com/package/@anywhere-ui/flex)
+[![CI](https://github.com/adaleks/anywhere-flex/actions/workflows/ci.yml/badge.svg)](https://github.com/adaleks/anywhere-flex/actions/workflows/ci.yml)
+[![Documentation](https://img.shields.io/badge/docs-live-2563eb.svg)](https://gjovanovicst.github.io/anywhere-flex/)
 
-AnywhereFlex is a lightweight responsive CSS utility library to accompany Anywhere UI libraries and static webpages as well.
+AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI and static web pages. It provides flexbox, grid, spacing, sizing, typography, borders, effects and motion utilities driven by themeable CSS variables.
 
-## Installation
+- **25 KB gzipped** for the full build
+- **Zero runtime dependencies**
+- **Responsive prefixes**: `sm:`, `md:`, `lg:`, `xl:`
+- **Theme-native**: consumes Anywhere UI color and surface variables
+- **Light and dark** documentation, with copy-ready examples
 
-Clone this repo and npm install.
+## Install
+
+```bash
+npm install @anywhere-ui/flex
+```
+
+Load the utilities and a theme:
+
+```js
+import '@anywhere-ui/flex/anywhere-flex.css';
+import '@anywhere-ui/flex/themes/any-blue.css';
+```
+
+Or use a CDN:
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.0.2/anywhere-flex.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.0.2/themes/any-blue.css" />
+```
+
+The published package contains compiled CSS. Clone this repository to customize the Sass source, spacing scale, breakpoints or themes.
+
+## Quick example
+
+```html
+<section class="surface-card border-round shadow-2 p-4 md:p-5">
+    <div class="flex flex-column md:flex-row align-items-start justify-content-between">
+        <div class="text-4xl font-bold">$48,290</div>
+        <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 border-round">+12.4%</span>
+    </div>
+</section>
+```
+
+## Documentation
+
+The public site covers 64 utility pages, installation, theming, live demos and generated class tables:
+
+**https://gjovanovicst.github.io/anywhere-flex/**
+
+Run the site locally:
+
+```bash
+npm run dev-site       # http://localhost:4321
+npm run build-site     # production build + documentation checks
+```
+
+The site is an Astro 5 static build in [`site/`](site/). It uses the vendored CSS in `site/public/vendor`; refresh it from the library build with `npm run build-lib` and `node site/scripts/copy-vendor.mjs`.
+
+## Library development
 
 ```bash
 npm install
-```
-
-## Usage
-
-### Development server
-
-```bash
-npm start
-```
-
-You can view the development server at `localhost:8080`.
-
-### Production build
-
-#### Production build of library
-
-```bash
 npm run build-lib
 ```
 
-#### Production build of showcase site
+| Command | What it does |
+| --- | --- |
+| `npm run build-lib` | Compile the library CSS and themes into `dist/lib/` |
+| `npm run dev-site` | Start the Astro documentation site |
+| `npm run build-site` | Build the site and run `check-docs` |
+| `npm run check:docs` | Verify the existing `site/dist` build |
+| `npm run lint` | ESLint over `src/**/*.js` |
+| `npm run generate-changelog` | Render the release section from the open milestone |
+
+The old webpack showcase in `src/`, `config/` and `scripts/docs.js` is archived. Do not extend it; the public site is `site/`.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `src/styles/lib/` | Utility library Sass source and themes |
+| `site/` | Astro documentation site |
+| `docs/redesign/` | Design and implementation history |
+| `scripts/` | Library and changelog tooling |
+| `skills/` | Project-scoped AI agent skills |
+| `.github/` | CI, Pages deployment, issue/PR templates |
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Every release-note-worthy change needs an issue in the open milestone; the changelog is generated from closed issues.
+
+- [Roadmap](ROADMAP.md)
+- [1.1.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/2)
+- [Governance](GOVERNANCE.md)
+- [Maintainers](MAINTAINERS.md)
+- [Support](SUPPORT.md)
+- [Security policy](SECURITY.md)
+
+## Changelog and releases
+
+Release notes are generated from GitHub issues, grouped by labels in [`.grenrc.json`](.grenrc.json):
 
 ```bash
-npm run build-app
+GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased
+GITHUB_TOKEN=$(gh auth token) npm run generate-changelog
 ```
 
-> Note: Install [http-server](https://www.npmjs.com/package/http-server) globally to deploy a simple server.
+See [CHANGELOG.md](CHANGELOG.md). Do not edit it by hand.
 
-```bash
-npm i -g http-server
-```
+## AI-assisted development
 
-You can view the deploy by creating a server in `dist`.
+The repository includes [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), GitHub Copilot instructions and Cursor rules. Project skills live in [`skills/`](skills/):
 
-```bash
-cd dist && http-server
-```
+- `skills/anywhere-flex-docs` — documentation changes
+- `skills/anywhere-flex-release` — milestones, changelog and releases
+- `skills/anywhere-flex-qa` — build, links, accessibility and responsive checks
 
-## Features
-
--   [webpack](https://webpack.js.org/)
--   [Babel](https://babeljs.io/)
--   [Sass](https://sass-lang.com/)
--   [PostCSS](https://postcss.org/)
-
-## Dependencies
-
-### webpack
-
--   [`webpack`](https://github.com/webpack/webpack) - Module and asset bundler.
--   [`webpack-cli`](https://github.com/webpack/webpack-cli) - Command line interface for webpack
--   [`webpack-dev-server`](https://github.com/webpack/webpack-dev-server) - Development server for webpack
--   [`webpack-merge`](https://github.com/survivejs/webpack-merge) - Simplify development/production configuration
--   [`cross-env`](https://github.com/kentcdodds/cross-env) - Cross platform configuration
-
-### Babel
-
--   [`@babel/core`](https://www.npmjs.com/package/@babel/core) - Transpile ES6+ to backwards compatible JavaScript
--   [`@babel/plugin-proposal-class-properties`](https://babeljs.io/docs/en/babel-plugin-proposal-class-properties) - Use properties directly on a class (an example Babel config)
--   [`@babel/preset-env`](https://babeljs.io/docs/en/babel-preset-env) - Smart defaults for Babel
-
-### Loaders
-
--   [`babel-loader`](https://webpack.js.org/loaders/babel-loader/) - Transpile files with Babel and webpack
--   [`sass-loader`](https://webpack.js.org/loaders/sass-loader/) - Load SCSS and compile to CSS
-    -   [`sass`](https://www.npmjs.com/package/sass) - Node Sass
--   [`postcss-loader`](https://webpack.js.org/loaders/postcss-loader/) - Process CSS with PostCSS
-    -   [`postcss-preset-env`](https://www.npmjs.com/package/postcss-preset-env) - Sensible defaults for PostCSS
--   [`css-loader`](https://webpack.js.org/loaders/css-loader/) - Resolve CSS imports
--   [`style-loader`](https://webpack.js.org/loaders/style-loader/) - Inject CSS into the DOM
-
-### Plugins
-
--   [`clean-webpack-plugin`](https://github.com/johnagan/clean-webpack-plugin) - Remove/clean build folders
--   [`copy-webpack-plugin`](https://github.com/webpack-contrib/copy-webpack-plugin) - Copy files to build directory
--   [`html-webpack-plugin`](https://github.com/jantimon/html-webpack-plugin) - Generate HTML files from template
--   [`mini-css-extract-plugin`](https://github.com/webpack-contrib/mini-css-extract-plugin) - Extract CSS into separate files
--   [`css-minimizer-webpack-plugin`](https://webpack.js.org/plugins/css-minimizer-webpack-plugin/) - Optimize and minimize CSS assets
-
-### Linters
-
--   [`eslint`](https://github.com/eslint/eslint) - Enforce styleguide across application
--   [`eslint-config-prettier`](https://github.com/prettier/eslint-config-prettier) - Implement prettier rules
-    -   -   [`prettier`](https://github.com/prettier/prettier) - Dependency for `prettier-webpack-plugin` plugin
--   [`eslint-import-resolver-webpack`](https://github.com/benmosher/eslint-plugin-import/tree/master/resolvers/webpack) - Throw exceptions for import/export in webpack
-
-## Author
-
--   [AdaleksTech](https://github.com/adaleks)
+AI tools must follow the same PR, verification and approval rules as human contributors.
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+[MIT](LICENSE) © AdaleksTech and contributors.

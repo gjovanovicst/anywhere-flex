@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found — AnywhereFlex" description="The page you are looking for does not exist." noindex>
+    <section class="notfound">
+        <div>
+            <span class="code">404</span>
+            <h1>Page not found</h1>
+            <p>The page you are looking for has moved, or never existed. Try the docs or search for a utility.</p>
+            <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}docs/getting-started/`}>Go to getting started</a>
+        </div>
+    </section>
+</BaseLayout>

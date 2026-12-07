@@ -1,0 +1,117 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const variables = [
+    ['--primary-color', '#2196f3', 'Primary buttons, links and active states'],
+    ['--primary-color-text', '#ffffff', 'Text on a primary background'],
+    ['--text-color', '#495057', 'Default body text'],
+    ['--text-color-secondary', '#6c757d', 'Secondary text and labels'],
+    ['--surface-ground', '#f8f9fa', 'Page background'],
+    ['--surface-card', '#ffffff', 'Cards, panels and the topbar'],
+    ['--surface-overlay', '#ffffff', 'Menus and overlays'],
+    ['--surface-border', '#dee2e6', 'Default border color'],
+    ['--border-radius', '3px', 'Radius used by border-round'],
+];
+
+const baseTheme = `:root {
+  --primary-color: #2563eb;
+  --primary-color-text: #ffffff;
+  --text-color: #0b1220;
+  --text-color-secondary: #55637a;
+  --surface-ground: #fbfcfe;
+  --surface-card: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-border: #e5eaf2;
+  --border-radius: 10px;
+  --font-family: 'Inter', system-ui, sans-serif;
+}`;
+
+const darkTheme = `[data-theme='dark'] {
+  --primary-color: #60a5fa;
+  --primary-color-text: #06101f;
+  --text-color: #e6edf7;
+  --text-color-secondary: #a3b0c2;
+  --surface-ground: #080d17;
+  --surface-card: #0f172a;
+  --surface-overlay: #111c30;
+  --surface-border: #1e2a3d;
+}`;
+---
+
+<DocsLayout
+    title="Theming"
+    description="Customize colors, surfaces, typography and radius with CSS variables."
+    current="/docs/theming/"
+    groupLabel="Getting started"
+    toc={[
+        { id: 'how', label: 'How theming works' },
+        { id: 'variables', label: 'Core variables' },
+        { id: 'custom', label: 'Custom theme' },
+        { id: 'dark', label: 'Dark mode' },
+        { id: 'palette', label: 'Color palette' },
+    ]}
+>
+    <section id="how">
+        <h2 class="doc-h2">How theming works</h2>
+        <p class="doc-p">AnywhereFlex utilities do not hard-code colors. They read CSS variables such as <span class="chip">--blue-500</span> and <span class="chip">--surface-card</span>. A theme is simply a set of values for those variables.</p>
+        <p class="doc-p">That means one set of classes can serve a light theme, a dark theme or a completely custom brand. Swap the variables; keep the markup.</p>
+        <div class="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+            <div><b>Anywhere UI integration.</b> If your app already uses Anywhere UI, its theme already defines these variables. Include only the utility CSS and skip the bundled theme.</div>
+        </div>
+    </section>
+
+    <section id="variables">
+        <h2 class="doc-h2">Core variables</h2>
+        <p class="doc-p">These are the variables most utilities depend on. The full theme also defines every shade for blue, green, yellow, cyan, pink, indigo, teal, orange, bluegray, purple and gray.</p>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Used by</th></tr>
+                </thead>
+                <tbody>
+                    {variables.map(([name, value, usage]) => (
+                        <tr>
+                            <td><span class="chip blue">{name}</span></td>
+                            <td><span class="chip">{value}</span></td>
+                            <td>{usage}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="custom">
+        <h2 class="doc-h2">Create a custom theme</h2>
+        <p class="doc-p">Start from <span class="chip">any-blue.css</span>, then override the tokens you want to change. Load your override after the default theme.</p>
+        <CodeBlock code={baseTheme} file="theme.css" lang="css" />
+        <p class="doc-p">A common pattern is to keep the palette neutral and change only the primary and surface tokens. That gives you a branded look without maintaining 110 color values.</p>
+    </section>
+
+    <section id="dark">
+        <h2 class="doc-h2">Dark mode</h2>
+        <p class="doc-p">Add a second block scoped to <span class="chip">[data-theme='dark']</span> and toggle that attribute on the root element. The same utility classes now render a dark interface.</p>
+        <CodeBlock code={darkTheme} file="theme-dark.css" lang="css" />
+        <p class="doc-p">This documentation site uses the same approach. The theme toggle in the header switches the <span class="chip">data-theme</span> attribute and stores the choice in local storage.</p>
+    </section>
+
+    <section id="palette">
+        <h2 class="doc-h2">Color palette</h2>
+        <p class="doc-p">Each color has ten shades from 50 to 900. The 50–100 range works for backgrounds, 500–700 for actions and 800–900 for text on light surfaces.</p>
+        <div class="palette-strip">
+            <div class="palette-chip bg-blue-500 text-white">blue</div>
+            <div class="palette-chip bg-cyan-500 text-white">cyan</div>
+            <div class="palette-chip bg-green-500 text-white">green</div>
+            <div class="palette-chip bg-yellow-500 text-gray-900">yellow</div>
+            <div class="palette-chip bg-orange-500 text-white">orange</div>
+            <div class="palette-chip bg-pink-500 text-white">pink</div>
+            <div class="palette-chip bg-indigo-500 text-white">indigo</div>
+            <div class="palette-chip bg-teal-500 text-white">teal</div>
+            <div class="palette-chip bg-purple-500 text-white">purple</div>
+            <div class="palette-chip bg-bluegray-500 text-white">bluegray</div>
+            <div class="palette-chip bg-gray-500 text-white">gray</div>
+        </div>
+    </section>
+</DocsLayout>
