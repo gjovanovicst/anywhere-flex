@@ -4,7 +4,7 @@ export const prerender = true;
 
 const site = import.meta.env.SITE ?? 'https://adaleks.github.io';
 const base = import.meta.env.BASE_URL;
-const lastmod = '2026-12-07';
+const lastmod = '2026-12-08';
 
 const routes = [
     '/',

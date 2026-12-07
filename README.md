@@ -24,16 +24,19 @@ Load the utilities and a theme:
 ```js
 import '@anywhere-ui/flex/anywhere-flex.css';
 import '@anywhere-ui/flex/themes/any-blue.css';
+// Optional: activate with data-theme="dark"
+import '@anywhere-ui/flex/themes/any-blue-dark.css';
 ```
 
 Or use a CDN:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.0.2/anywhere-flex.min.css" />
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.0.2/themes/any-blue.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.1.0/anywhere-flex.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.1.0/themes/any-blue.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.1.0/themes/any-blue-dark.css" />
 ```
 
-The published package contains compiled CSS. Clone this repository to customize the Sass source, spacing scale, breakpoints or themes.
+The package includes compiled CSS, the light/dark themes and the Sass source under `scss/`. Import the Sass entry to customize spacing, breakpoints or theme tokens.
 
 ## Quick example
 

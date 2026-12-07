@@ -1,0 +1,32 @@
+@import './any-blue';
+
+/* Dark companion to any-blue. Add data-theme="dark" to <html> (or any ancestor). */
+[data-theme='dark'] {
+    --text-color: #e6edf7;
+    --text-color-secondary: #a3b0c2;
+    --primary-color: #60a5fa;
+    --primary-color-text: #06101f;
+
+    --surface-0: #0b1220;
+    --surface-50: #0f172a;
+    --surface-100: #111c30;
+    --surface-200: #16233a;
+    --surface-300: #1e2a3d;
+    --surface-400: #2a3a52;
+    --surface-500: #3a4c66;
+    --surface-600: #52657e;
+    --surface-700: #6b7d95;
+    --surface-800: #93a3b8;
+    --surface-900: #e6edf7;
+
+    --surface-ground: #080d17;
+    --surface-section: #0c1421;
+    --surface-card: #0f172a;
+    --surface-overlay: #111c30;
+    --surface-border: #1e2a3d;
+    --surface-hover: #16233a;
+
+    --content-padding: 1rem;
+    --inline-spacing: 0.5rem;
+    --border-radius: 3px;
+}

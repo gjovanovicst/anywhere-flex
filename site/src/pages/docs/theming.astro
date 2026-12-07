@@ -92,9 +92,16 @@ const darkTheme = `[data-theme='dark'] {
 
     <section id="dark">
         <h2 class="doc-h2">Dark mode</h2>
-        <p class="doc-p">Add a second block scoped to <span class="chip">[data-theme='dark']</span> and toggle that attribute on the root element. The same utility classes now render a dark interface.</p>
+        <p class="doc-p">The package includes a dark companion to <span class="chip">any-blue</span>. Load <span class="chip">any-blue-dark.css</span> after the light theme, then set <span class="chip">data-theme="dark"</span> on the root element.</p>
+        <CodeBlock code={`<html data-theme="dark">
+  <head>
+    <link rel="stylesheet" href=".../themes/any-blue.css" />
+    <link rel="stylesheet" href=".../themes/any-blue-dark.css" />
+  </head>
+</html>`} file="index.html" lang="html" />
+        <p class="doc-p">The theme only overrides variables inside <span class="chip">[data-theme='dark']</span>, so the same utility classes render both modes. Use the block below only when you need custom dark values.</p>
         <CodeBlock code={darkTheme} file="theme-dark.css" lang="css" />
-        <p class="doc-p">This documentation site uses the same approach. The theme toggle in the header switches the <span class="chip">data-theme</span> attribute and stores the choice in local storage.</p>
+        <p class="doc-p">This documentation site uses the published dark theme. The theme toggle in the header switches the <span class="chip">data-theme</span> attribute and stores the choice in local storage.</p>
     </section>
 
     <section id="palette">
