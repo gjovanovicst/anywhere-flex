@@ -141,4 +141,4 @@ Do not open a public issue for a vulnerability. Follow [SECURITY.md](SECURITY.md
 
 ## Questions
 
-Read the [documentation](https://gjovanovicst.github.io/anywhere-flex/), then open an issue using the appropriate template. GitHub Discussions are not enabled for this repository.
+Read the [documentation](https://adaleks.github.io/anywhere-flex/), then open an issue using the appropriate template. GitHub Discussions are not enabled for this repository.

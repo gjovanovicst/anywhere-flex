@@ -538,7 +538,7 @@ Trenutni bug: build koristi `publicPath: '/'`, a deploy je na `/anywhere-flex/`.
 
 - Astro `base: process.env.PUBLIC_BASE_PATH || '/'`.
 - Produkcija: `PUBLIC_BASE_PATH=/anywhere-flex/ npm run build`.
-- `site: 'https://gjovanovicst.github.io'`, `trailingSlash: 'always'`.
+- `site: 'https://adaleks.github.io'`, `trailingSlash: 'always'`.
 - Ukloniti `scripts/docs.js` rebase hack.
 - GitHub Actions: build → `actions/upload-pages-artifact` → `actions/deploy-pages`.
 - CI test koji otvara build i proverava da svi `link`/`script` URL-ovi vraćaju 200 pod base path-om.

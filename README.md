@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@anywhere-ui/flex.svg)](https://www.npmjs.com/package/@anywhere-ui/flex)
 [![CI](https://github.com/adaleks/anywhere-flex/actions/workflows/ci.yml/badge.svg)](https://github.com/adaleks/anywhere-flex/actions/workflows/ci.yml)
-[![Documentation](https://img.shields.io/badge/docs-live-2563eb.svg)](https://gjovanovicst.github.io/anywhere-flex/)
+[![Documentation](https://img.shields.io/badge/docs-live-2563eb.svg)](https://adaleks.github.io/anywhere-flex/)
 
 AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI and static web pages. It provides flexbox, grid, spacing, sizing, typography, borders, effects and motion utilities driven by themeable CSS variables.
 
@@ -50,7 +50,7 @@ The published package contains compiled CSS. Clone this repository to customize 
 
 The public site covers 64 utility pages, installation, theming, live demos and generated class tables:
 
-**https://gjovanovicst.github.io/anywhere-flex/**
+**https://adaleks.github.io/anywhere-flex/**
 
 Run the site locally:
 
