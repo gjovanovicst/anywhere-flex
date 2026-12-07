@@ -4,7 +4,7 @@
 
 Start with the public documentation:
 
-- https://gjovanovicst.github.io/anywhere-flex/
+- https://adaleks.github.io/anywhere-flex/
 - Installation: `/docs/getting-started/`
 - Theming: `/docs/theming/`
 

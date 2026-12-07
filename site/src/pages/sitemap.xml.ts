@@ -2,7 +2,7 @@ import { docPages } from '../data/docs';
 
 export const prerender = true;
 
-const site = 'https://gjovanovicst.github.io';
+const site = import.meta.env.SITE ?? 'https://adaleks.github.io';
 const base = import.meta.env.BASE_URL;
 const lastmod = '2026-12-07';
 
