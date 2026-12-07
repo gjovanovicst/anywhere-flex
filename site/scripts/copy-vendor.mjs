@@ -6,6 +6,7 @@ const publicDir = path.resolve(import.meta.dirname, '../public/vendor');
 const files = [
     ['dist/lib/anywhere-flex.min.css', 'anywhere-flex.min.css'],
     ['dist/lib/themes/any-blue.css', 'any-blue.css'],
+    ['dist/lib/themes/any-blue-dark.css', 'any-blue-dark.css'],
 ];
 
 fs.mkdirSync(publicDir, { recursive: true });

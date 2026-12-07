@@ -42,7 +42,7 @@
 | Light/dark screenshots | Captured at 1440 px |
 | Mobile layout | Verified at 500 px and in a 390 px viewport frame |
 
-Screenshots: [home](screenshots/home.png) and [docs](screenshots/docs.png). Full verification details: [QA-REPORT.md](QA-REPORT.md).
+Screenshots: [home](screenshots/home.png), [docs](screenshots/docs.png) and [dark theme](screenshots/theme-dark.png). Full verification details: [QA-REPORT.md](QA-REPORT.md).
 
 ## Open source and AI readiness
 
@@ -71,8 +71,7 @@ The output is in `site/dist/`. The workflow deploys that folder to GitHub Pages 
 
 ## Remaining decisions / follow-ups
 
-1. **Deploy:** push the workflow and enable GitHub Pages → GitHub Actions. Until then the live fork still uses the old broken deployment.
-2. **Library release:** `@anywhere-ui/flex@1.0.2` still ships CSS only. The Installation page now explains this honestly. Publishing a 1.1 release with Sass sources and a dark theme remains a product decision.
-3. **Search:** the site uses a small build-time JSON index (no runtime dependency). Pagefind can replace it later without changing the UI.
-4. **Content review:** all pages have examples and class tables, but a human pass on copy and demo choices is still recommended before launch.
-5. **Legacy site:** the old webpack site remains in `src/` and `config/` for reference. It can be removed once the new site has been live for a release.
+1. **Library release:** the 1.1.0 package includes the Sass source and the `any-blue-dark` theme; publishing it is tracked in #21.
+2. **Search:** the site uses a small build-time JSON index (no runtime dependency). Pagefind can replace it later without changing the UI.
+3. **Content review:** all pages have examples and class tables, but a human pass on copy and demo choices is still recommended before the release announcement.
+4. **Legacy site:** the old webpack site remains in `src/` and `config/` for reference. It can be removed once the new site has been live for a release.

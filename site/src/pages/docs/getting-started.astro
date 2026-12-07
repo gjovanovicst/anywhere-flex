@@ -5,21 +5,26 @@ import CodeBlock from '../../components/CodeBlock.astro';
 const install = `npm install @anywhere-ui/flex`;
 const importCss = `// app entry
 import '@anywhere-ui/flex/anywhere-flex.css';
-import '@anywhere-ui/flex/themes/any-blue.css';`;
+import '@anywhere-ui/flex/themes/any-blue.css';
+// Optional: activate with data-theme="dark"
+import '@anywhere-ui/flex/themes/any-blue-dark.css';`;
 const cdn = `<link
   rel="stylesheet"
-  href="https://unpkg.com/@anywhere-ui/flex@1.0.2/anywhere-flex.min.css"
+  href="https://unpkg.com/@anywhere-ui/flex@1.1.0/anywhere-flex.min.css"
 />
 <link
   rel="stylesheet"
-  href="https://unpkg.com/@anywhere-ui/flex@1.0.2/themes/any-blue.css"
+  href="https://unpkg.com/@anywhere-ui/flex@1.1.0/themes/any-blue.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/@anywhere-ui/flex@1.1.0/themes/any-blue-dark.css"
 />`;
-const scss = `# The published package ships compiled CSS only.
-# Clone the repository to customize the Sass source:
-git clone https://github.com/adaleks/anywhere-flex.git
-cd anywhere-flex
-npm install
-npm run build-lib`;
+const scss = `@import '@anywhere-ui/flex/scss/anywhere-flex';
+@import '@anywhere-ui/flex/scss/themes/any-blue';
+
+// Optional dark variables; add data-theme="dark" to <html>
+@import '@anywhere-ui/flex/scss/themes/any-blue-dark';`;
 const purge = `// Example: keep only the classes used in your project
 npx purgecss --css anywhere-flex.min.css --content "src/**/*.{html,js,jsx,ts,tsx,vue}" --output dist/`;
 ---
@@ -64,6 +69,10 @@ npx purgecss --css anywhere-flex.min.css --content "src/**/*.{html,js,jsx,ts,tsx
                 <span>Default blue palette</span>
             </div>
             <div class="theme-card">
+                <b>any-blue-dark</b>
+                <span>Dark surfaces and text, activated by data-theme</span>
+            </div>
+            <div class="theme-card">
                 <b>Custom theme</b>
                 <span>Override the variables from any-blue</span>
             </div>
@@ -77,9 +86,9 @@ npx purgecss --css anywhere-flex.min.css --content "src/**/*.{html,js,jsx,ts,tsx
 
     <section id="sass">
         <h2 class="doc-h2">Sass source</h2>
-        <p class="doc-p">The npm package contains compiled CSS, not the Sass source. To change spacing, breakpoints or other build-time variables, clone the repository and build the library locally.</p>
-        <CodeBlock code={scss} file="Terminal" lang="bash" />
-        <p class="doc-p">The compiled files are written to <span class="chip">dist/lib</span>. Use those files in your app, or publish a private build.</p>
+        <p class="doc-p">The package includes the compiled CSS and the Sass entry point. Import the Sass entry when you want to change spacing, breakpoints or other build-time variables.</p>
+        <CodeBlock code={scss} file="app.scss" lang="scss" />
+        <p class="doc-p">The Sass files live in <span class="chip">scss/</span>; the compiled files live at the package root and in <span class="chip">themes/</span>.</p>
     </section>
 
     <section id="size">

@@ -38,6 +38,6 @@
 ## Known follow-ups
 
 - Human copy review of all 64 utility pages is still recommended before tagging 1.1.0 (tracked in #19).
-- The published npm package still contains compiled CSS only; Sass sources and a dark theme are tracked in #21.
+- The 1.1.0 package now includes the Sass source and `any-blue-dark` theme; publishing is tracked in #21.
 - Library build coverage is included in the CI workflow (#22).
 - GitHub Actions currently emits a Node 20 deprecation warning for third-party actions; track the action major-version upgrades once available.
