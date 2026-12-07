@@ -1,0 +1,16 @@
+{
+    "name": "anywhere-flex-site",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "astro dev",
+        "build": "node scripts/clean.mjs && node scripts/copy-vendor.mjs && astro build && node scripts/check-docs.mjs",
+        "preview": "astro preview",
+        "check:docs": "node scripts/check-docs.mjs",
+        "utilities": "node scripts/build-utilities.mjs"
+    },
+    "dependencies": {
+        "astro": "5.18.2"
+    }
+}

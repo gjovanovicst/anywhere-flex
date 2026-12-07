@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Toc from '../components/Toc.astro';
+
+interface PagerLink {
+    title: string;
+    href: string;
+}
+
+interface Props {
+    title: string;
+    description: string;
+    current: string;
+    groupLabel: string;
+    toc?: { id: string; label: string }[];
+    prev?: PagerLink;
+    next?: PagerLink;
+    updated?: string;
+    responsive?: boolean;
+}
+
+const {
+    title,
+    description,
+    current,
+    groupLabel,
+    toc = [
+        { id: 'overview', label: 'Overview' },
+        { id: 'examples', label: 'Examples' },
+        { id: 'classes', label: 'Class reference' },
+    ],
+    prev,
+    next,
+    updated = 'December 2026',
+    responsive = false,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={`${title} — AnywhereFlex`} description={description}>
+    <div class="docs-shell">
+        <Sidebar current={current} base={base} />
+        <div class="sidebar-mask" aria-hidden="true"></div>
+
+        <article class="doc-main">
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <a href={`${base}docs/getting-started/`}>Docs</a>
+                <span aria-hidden="true">/</span>
+                <span>{groupLabel}</span>
+                <span aria-hidden="true">/</span>
+                <b>{title}</b>
+            </nav>
+
+            <h1>{title}</h1>
+            <p class="doc-lead">{description}</p>
+            <div class="doc-meta">
+                <span class="pill">{responsive ? 'Responsive' : 'Reference'}</span>
+                <span class="pill">v1.0.2</span>
+                <span>Updated {updated}</span>
+                <span aria-hidden="true">·</span>
+                <span>~2 min read</span>
+            </div>
+
+            <slot />
+
+            {(prev || next) && (
+                <nav class="pager" aria-label="Documentation pagination">
+                    {prev ? (
+                        <a href={`${base}${prev.href.replace(/^\//, '')}`}>
+                            <small>Previous</small>
+                            <b>← {prev.title}</b>
+                        </a>
+                    ) : (
+                        <span></span>
+                    )}
+                    {next ? (
+                        <a href={`${base}${next.href.replace(/^\//, '')}`}>
+                            <small>Next</small>
+                            <b>{next.title} →</b>
+                        </a>
+                    ) : (
+                        <span></span>
+                    )}
+                </nav>
+            )}
+        </article>
+
+        <Toc items={toc} />
+    </div>
+
+    <script is:inline>
+        (() => {
+            const demos = document.querySelectorAll('[data-demo]');
+            demos.forEach((demo) => {
+                demo.querySelectorAll('[data-demo-tab]').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        const view = button.dataset.demoTab;
+                        demo.dataset.view = view;
+                        demo.querySelectorAll('[data-demo-tab]').forEach((item) => {
+                            item.classList.toggle('on', item === button);
+                        });
+                    });
+                });
+            });
+
+            document.querySelectorAll('[data-side-toggle]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const group = button.closest('.side-group');
+                    const expanded = button.getAttribute('aria-expanded') !== 'false';
+                    button.setAttribute('aria-expanded', String(!expanded));
+                    group.dataset.collapsed = String(expanded);
+                });
+            });
+
+            const tocLinks = [...document.querySelectorAll('.toc a')];
+            const targets = tocLinks
+                .map((link) => document.getElementById(link.getAttribute('href')?.slice(1) || ''))
+                .filter(Boolean);
+            if (targets.length) {
+                const update = () => {
+                    let active = 0;
+                    targets.forEach((target, index) => {
+                        if (target.getBoundingClientRect().top <= 120) active = index;
+                    });
+                    tocLinks.forEach((link, index) => link.classList.toggle('active', index === active));
+                };
+                update();
+                window.addEventListener('scroll', update, { passive: true });
+            }
+        })();
+    </script>
+</BaseLayout>

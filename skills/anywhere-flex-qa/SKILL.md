@@ -1,0 +1,48 @@
+---
+name: anywhere-flex-qa
+description: Use when verifying the AnywhereFlex documentation site: builds, link checks, base-path deploy, accessibility, dark mode and responsive layout.
+---
+
+# AnywhereFlex QA
+
+## Automated checks
+
+```bash
+npm run build-site
+npm run check:docs
+```
+
+`build-site` prints the number of HTML files, docs pages and sitemap URLs. `check-docs` validates:
+
+- 67 content pages / 66 docs routes / 68 HTML files (including 404);
+- 67 sitemap URLs and 66 search entries;
+- title, description, canonical and `h1` on every non-404 page;
+- internal links and CSS assets (including the font);
+- no placeholder, old-package or competitor-brand strings;
+- every class in a demo exists in the compiled CSS.
+
+## Production base path
+
+```bash
+PUBLIC_BASE_PATH=/anywhere-flex/ npm run build-site
+```
+
+Serve the output with a nested path and confirm CSS, font, search index and internal links load.
+
+## Manual pass
+
+- 1440 px: home, a utility page with a table, a palette page, Installation, Theming.
+- 500 px: header, mobile sidebar scroll, active item, code blocks and tables.
+- Light and dark themes.
+- Search: `⌘K`/`Ctrl+K`, type `justify`, open a result.
+- Preview/Code tabs and copy buttons.
+- Old hash route redirect (for example `/#/setup`).
+- Legacy `/docs/migration/` is intentionally gone; `/#/migration` redirects to Getting Started.
+
+## Accessibility
+
+- Keyboard-only walk through header, sidebar, search, demos and pager.
+- One `h1`, logical heading order.
+- Focus visible on all controls.
+- No horizontal page scroll at 360–390 px.
+- `prefers-reduced-motion` respected.

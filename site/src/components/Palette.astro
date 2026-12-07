@@ -1,0 +1,32 @@
+---
+import { colorNames, colorShades } from '../data/docs';
+
+interface Props {
+    prefix: 'text' | 'bg' | 'border';
+}
+
+const { prefix } = Astro.props;
+const colorLabel = { text: 'Text', bg: 'Background', border: 'Border' }[prefix];
+---
+
+<div class="palette-block">
+    <div class="palette-head">
+        <h3>{colorLabel} palette</h3>
+        <span>11 colors · 10 shades</span>
+    </div>
+    <div class="swatches" aria-label={`${colorLabel} color palette`}>
+        {colorNames.flatMap((color) =>
+            colorShades.map((shade) => (
+                <div class="swatch" title={`${prefix}-${color}-${shade}`}>
+                    <i
+                        class={`${prefix}-${color}-${shade}${prefix === 'border' ? ' border-2' : ''}`}
+                        aria-hidden="true"
+                    >
+                        {prefix === 'text' ? 'Aa' : ''}
+                    </i>
+                    <span>{prefix}-{color}-{shade}</span>
+                </div>
+            ))
+        )}
+    </div>
+</div>

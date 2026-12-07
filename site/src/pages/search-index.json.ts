@@ -1,0 +1,36 @@
+import { docPages, docGroups } from '../data/docs';
+
+export const prerender = true;
+
+const guides = [
+    {
+        title: 'Installation',
+        group: 'Getting started',
+        description: 'Install AnywhereFlex from npm or load it from a CDN, then add a theme.',
+        url: '/docs/getting-started/',
+        keywords: ['install', 'npm', 'cdn', 'setup', 'package', 'theme'],
+    },
+    {
+        title: 'Theming',
+        group: 'Getting started',
+        description: 'Customize colors, surfaces, typography and radius with CSS variables.',
+        url: '/docs/theming/',
+        keywords: ['theme', 'css variables', 'colors', 'dark mode', 'surface'],
+    },
+];
+
+const pages = docPages.map((page) => ({
+    title: page.title,
+    group: docGroups.find((group) => group.id === page.group)?.label ?? 'Documentation',
+    description: page.description,
+    url: `/docs/${page.slug}/`,
+    keywords: page.classes.slice(0, 24),
+}));
+
+export function GET() {
+    return new Response(JSON.stringify([...guides, ...pages]), {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    });
+}

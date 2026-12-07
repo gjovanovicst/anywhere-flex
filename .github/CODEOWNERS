@@ -1,0 +1,8 @@
+# Default owners for the repository.
+# Review requests are suggestions; maintainers may reassign.
+
+* @gjovanovicst
+
+/site/ @gjovanovicst
+/src/styles/lib/ @adaleks
+/.github/ @gjovanovicst

@@ -1,0 +1,82 @@
+kind,group,order,label,current_hash,status,new_route,action,priority,notes
+page,Site,0,Home,/,missing,/,New landing page,P0,"Hero, install, playground, category index"
+page,Getting started,1,Installation,/#/setup,exists,/docs/getting-started/,Redesign + QA,P0,Rename Setup to Installation
+page,Getting started,2,Theming,/#/theming,exists,/docs/theming/,Redesign + QA,P0,Add live theme preview
+page,Layout,1,Display,/#/display,exists,/docs/layout/display/,Redesign + QA,P0,
+page,Layout,2,Overflow,/#/overflow,exists,/docs/layout/overflow/,Redesign + QA,P0,Replace lorem ipsum demos
+page,Layout,3,Position,/#/position,exists,/docs/layout/position/,Redesign + QA,P0,Replace lorem ipsum demos
+page,Layout,4,Top / Right / Bottom / Left,/#/toprightbottomleft,exists,/docs/layout/top-right-bottom-left/,Redesign + QA,P1,Keep existing URL alias
+page,Layout,5,Z-Index,/#/zindex,exists,/docs/layout/z-index/,Redesign + QA,P1,
+page,Flexbox,1,Flex Direction,/#/flexdirection,exists,/docs/flexbox/flex-direction/,Redesign + QA,P0,
+page,Flexbox,2,Flex Wrap,/#/flexwrap,exists,/docs/flexbox/flex-wrap/,Redesign + QA,P0,
+page,Flexbox,3,Flex,/#/flex-home,exists,/docs/flexbox/flex/,Redesign + QA,P0,Rename route from flex-home
+page,Flexbox,4,Flex Grow,/#/flexgrow,exists,/docs/flexbox/flex-grow/,Redesign + QA,P1,Remove old-brand demo text
+page,Flexbox,5,Flex Shrink,/#/flexshrink,exists,/docs/flexbox/flex-shrink/,Redesign + QA,P1,Remove old-brand demo text
+page,Flexbox,6,Order,/#/order,exists,/docs/flexbox/order/,Redesign + QA,P1,Check flex-order-* docs
+page,Flexbox,7,Justify Content,/#/justifycontent,exists,/docs/flexbox/justify-content/,Redesign + QA,P0,
+page,Flexbox,8,Align Content,/#/aligncontent,exists,/docs/flexbox/align-content/,Redesign + QA,P1,
+page,Flexbox,9,Align Items,/#/alignitems,exists,/docs/flexbox/align-items/,Redesign + QA,P1,
+page,Flexbox,10,Align Self,/#/alignself,exists,/docs/flexbox/align-self/,Redesign + QA,P1,
+page,Grid,1,Grid System,/#/gridsystem,exists,/docs/grid/grid-system/,Redesign + QA,P0,Replace lorem ipsum intro
+page,Grid,2,Form Layout,/#/formlayout,missing,/docs/grid/form-layout/,New page,P1,Needs live form demo
+page,Spacing,1,Padding,/#/padding,missing,/docs/spacing/padding/,New page,P0,Directional and responsive scales
+page,Spacing,2,Margin,/#/margin,missing,/docs/spacing/margin/,New page,P0,Includes auto and negative values
+page,Sizing,1,Width,/#/width,missing,/docs/sizing/width/,New page,P1,Percent and rem scales
+page,Sizing,2,Min Width,/#/minwidth,missing,/docs/sizing/min-width/,New page,P1,
+page,Sizing,3,Max Width,/#/maxwidth,missing,/docs/sizing/max-width/,New page,P1,
+page,Sizing,4,Height,/#/height,missing,/docs/sizing/height/,New page,P1,
+page,Sizing,5,Min Height,/#/minheight,missing,/docs/sizing/min-height/,New page,P1,
+page,Sizing,6,Max Height,/#/maxheight,missing,/docs/sizing/max-height/,New page,P1,
+page,Typography,1,Font Size,/#/fontsize,missing,/docs/typography/font-size/,New page,P1,
+page,Typography,2,Font Weight,/#/fontweight,missing,/docs/typography/font-weight/,New page,P1,
+page,Typography,3,Font Style,/#/fontstyle,missing,/docs/typography/font-style/,New page,P2,Single class page
+page,Typography,4,Text Color,/#/textcolor,missing,/docs/typography/text-color/,New page,P0,Palette and surface colors
+page,Typography,5,Text Align,/#/textalign,missing,/docs/typography/text-align/,New page,P1,
+page,Typography,6,Text Decoration,/#/textdecoration,missing,/docs/typography/text-decoration/,New page,P2,Three classes
+page,Typography,7,Text Overflow,/#/textoverflow,missing,/docs/typography/text-overflow/,New page,P2,Two classes
+page,Typography,8,Text Transform,/#/texttransform,missing,/docs/typography/text-transform/,New page,P2,Three classes
+page,Typography,9,Line Height,/#/lineheight,missing,/docs/typography/line-height/,New page,P2,
+page,Typography,10,Whitespace,/#/whitespace,missing,/docs/typography/whitespace/,New page,P2,Two classes
+page,Typography,11,List Style Type,/#/liststyletype,missing,/docs/typography/list-style-type/,New page,P2,
+page,Background,1,Background Color,/#/backgroundcolor,missing,/docs/background/background-color/,New page,P1,Uses CSS variables
+page,Background,2,Background Repeat,/#/backgroundrepeat,missing,/docs/background/background-repeat/,New page,P2,Six classes
+page,Background,3,Background Size,/#/backgroundsize,missing,/docs/background/background-size/,New page,P2,Three classes
+page,Background,4,Background Position,/#/backgroundposition,missing,/docs/background/background-position/,New page,P2,Nine positions
+page,Border,1,Border Radius,/#/borderradius,missing,/docs/border/border-radius/,New page,P1,Directional radius classes
+page,Border,2,Border Width,/#/borderwidth,missing,/docs/border/border-width/,New page,P1,Directional and responsive
+page,Border,3,Border Style,/#/borderstyle,missing,/docs/border/border-style/,New page,P2,Four styles
+page,Border,4,Border Color,/#/bordercolor,missing,/docs/border/border-color/,New page,P1,Palette and surfaces
+page,Effects,1,Elevation,/#/elevation,missing,/docs/effects/elevation/,New page,P0,Shadow playground
+page,Effects,2,Opacity,/#/opacity,missing,/docs/effects/opacity/,New page,P1,
+page,Transitions,1,Transition Property,/#/transitionproperty,missing,/docs/transitions/property/,New page,P1,
+page,Transitions,2,Transition Duration,/#/transitionduration,missing,/docs/transitions/duration/,New page,P1,
+page,Transitions,3,Transition Timing Function,/#/transitiontimingfunction,missing,/docs/transitions/timing-function/,New page,P2,
+page,Transitions,4,Transition Delay,/#/transitiondelay,missing,/docs/transitions/delay/,New page,P2,
+page,Animations,1,Animations,/#/animations,missing,/docs/animations/overview/,New page,P1,Keyframe gallery
+page,Animations,2,Animation Duration,/#/animationduration,missing,/docs/animations/duration/,New page,P2,
+page,Animations,3,Animation Delay,/#/animationdelay,missing,/docs/animations/delay/,New page,P2,
+page,Animations,4,Animation Iteration,/#/animationiteration,missing,/docs/animations/iteration/,New page,P2,
+page,Animations,5,Animation Timing Function,/#/animationtimingfunction,missing,/docs/animations/timing-function/,New page,P2,
+page,Animations,6,Animation Fill,/#/animationfill,missing,/docs/animations/fill/,New page,P2,
+page,Transforms,1,Translate,/#/translate,missing,/docs/transforms/translate/,New page,P2,
+page,Transforms,2,Transform Origin,/#/transformorigin,missing,/docs/transforms/origin/,New page,P2,Watch top-left keyword bug
+page,Transforms,3,Rotate,/#/rotate,missing,/docs/transforms/rotate/,New page,P2,
+page,Interactivity,1,Appearance,/#/appearance,missing,/docs/interactivity/appearance/,New page,P2,Single class
+page,Interactivity,2,Cursor,/#/cursor,missing,/docs/interactivity/cursor/,New page,P1,
+page,Interactivity,3,Outline,/#/outline,missing,/docs/interactivity/outline/,New page,P2,Single class
+page,Interactivity,4,Pointer Events,/#/pointerevents,missing,/docs/interactivity/pointer-events/,New page,P2,
+page,Interactivity,5,User Select,/#/userselect,missing,/docs/interactivity/user-select/,New page,P1,Duplicate classes in library
+category,Category header,1,General,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,2,Layout,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,3,Flexbox,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,4,Grid,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,5,Background,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,6,Border,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,7,Spacing,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,8,Sizing,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,9,Typography,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,10,Effects,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,11,Transition,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,12,Animation,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,13,Transform,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)
+category,Category header,14,Interactivity,(legacy category URL),dead,,"Make collapsible, not a link",P0,Currently points to a missing category URL (404)

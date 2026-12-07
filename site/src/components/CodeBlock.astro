@@ -1,0 +1,19 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+    code: string;
+    lang?: string;
+    file?: string;
+}
+
+const { code, lang = 'bash', file = 'Terminal' } = Astro.props;
+---
+
+<div class="code-block">
+    <header>
+        <span>{file}</span>
+        <button class="copy-btn" type="button" data-copy={code}>Copy</button>
+    </header>
+    <Code code={code} lang={lang} theme="github-dark" />
+</div>

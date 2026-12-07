@@ -1,0 +1,94 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Demo from '../../components/Demo.astro';
+import ClassTable from '../../components/ClassTable.astro';
+import Palette from '../../components/Palette.astro';
+import { docGroups, docPages } from '../../data/docs';
+import utilities from '../../data/utilities.generated.json';
+
+export function getStaticPaths() {
+    return docPages.map((page, index) => ({
+        params: { slug: page.slug },
+        props: {
+            page,
+            index,
+        },
+    }));
+}
+
+const { page, index } = Astro.props;
+const group = docGroups.find((item) => item.id === page.group);
+const manifest = utilities as Record<string, { responsive: boolean }>;
+const responsive = page.classes.some((name) => manifest[name]?.responsive);
+const prevPage = index > 0 ? docPages[index - 1] : undefined;
+const nextPage = index < docPages.length - 1 ? docPages[index + 1] : undefined;
+const toc = [
+    { id: 'overview', label: 'Overview' },
+    ...(page.demos.length ? [{ id: 'examples', label: 'Examples' }] : []),
+    { id: 'classes', label: 'Class reference' },
+    ...(page.palette ? [{ id: 'palette', label: 'Palette' }] : []),
+    ...(page.notes?.length ? [{ id: 'notes', label: 'Notes' }] : []),
+];
+const current = `/docs/${page.slug}/`;
+---
+
+<DocsLayout
+    title={page.title}
+    description={page.description}
+    current={current}
+    groupLabel={group?.label ?? 'Documentation'}
+    toc={toc}
+    responsive={responsive}
+    prev={prevPage ? { title: prevPage.title, href: `/docs/${prevPage.slug}/` } : undefined}
+    next={nextPage ? { title: nextPage.title, href: `/docs/${nextPage.slug}/` } : undefined}
+>
+    <section id="overview">
+        <p class="doc-p">{page.intro}</p>
+    </section>
+
+    {page.demos.length > 0 && (
+        <section id="examples">
+            <h2 class="doc-h2">Examples</h2>
+            {page.demos.map((demo) => (
+                <div class="example">
+                    <h3 class="doc-h3">{demo.title}</h3>
+                    {demo.description && <p class="doc-p">{demo.description}</p>}
+                    <Demo title={demo.title} description={demo.description} code={demo.code} />
+                </div>
+            ))}
+        </section>
+    )}
+
+    <section id="classes">
+        <h2 class="doc-h2">Class reference</h2>
+        <p class="doc-p">
+            The table is generated from the compiled AnywhereFlex CSS, so the output matches what ships in the package.
+        </p>
+        {responsive && (
+            <div class="note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+                <div><b>Responsive.</b> Prefix any class with a breakpoint, for example <span class="chip">md:p-4</span>. Values cascade upward, so <span class="chip">md:</span> also applies to <span class="chip">lg:</span> and <span class="chip">xl:</span>.</div>
+            </div>
+        )}
+        <ClassTable classes={page.classes} />
+    </section>
+
+    {page.palette && (
+        <section id="palette">
+            <h2 class="doc-h2">Full palette</h2>
+            <Palette prefix={page.palette} />
+        </section>
+    )}
+
+    {page.notes?.length > 0 && (
+        <section id="notes">
+            <h2 class="doc-h2">Notes</h2>
+            {page.notes.map((note) => (
+                <div class="note">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+                    <div set:html={note.replace(/`([^`]+)`/g, '<span class="chip">$1</span>')} />
+                </div>
+            ))}
+        </section>
+    )}
+</DocsLayout>

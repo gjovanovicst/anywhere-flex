@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Documentation
+      url: https://gjovanovicst.github.io/anywhere-flex/
+      about: Read the installation, theming and utility guides first.
+    - name: Security report
+      url: https://github.com/adaleks/anywhere-flex/security/advisories/new
+      about: Report vulnerabilities privately; do not open a public issue.

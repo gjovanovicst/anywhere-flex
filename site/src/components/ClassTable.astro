@@ -1,0 +1,49 @@
+---
+import utilities from '../data/utilities.generated.json';
+
+interface Props {
+    classes: string[];
+}
+
+const { classes } = Astro.props;
+
+const rows = classes.map((name) => {
+    const direct = (utilities as Record<string, { declarations: string[]; responsive: boolean; state: string | null }>)[name];
+    const hoverKey = `${name}:hover`;
+    const hover = (utilities as Record<string, { declarations: string[]; responsive: boolean; state: string | null }>)[hoverKey];
+    const entry = direct ?? hover ?? null;
+    return {
+        name,
+        declarations: entry?.declarations ?? [],
+        responsive: entry?.responsive ?? false,
+        missing: !entry,
+    };
+});
+---
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Class</th>
+                <th scope="col">CSS output</th>
+                <th scope="col">Responsive</th>
+            </tr>
+        </thead>
+        <tbody>
+            {rows.map((row) => (
+                <tr>
+                    <td><span class="chip blue">{row.name}</span></td>
+                    <td>
+                        {row.missing ? (
+                            <span class="chip" title="This class is not in the compiled CSS">not found in build</span>
+                        ) : (
+                            <span class="chip">{row.declarations.join('; ')}</span>
+                        )}
+                    </td>
+                    <td>{row.responsive ? <span class="resp">sm · md · lg · xl</span> : <span class="text-subtle">—</span>}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,31 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+    title: string;
+    description?: string;
+    code: string;
+}
+
+const { title, description, code } = Astro.props;
+---
+
+<figure class="demo" data-demo>
+    <div class="demo-head">
+        <div class="demo-tabs">
+            <button type="button" class="on" data-demo-tab="preview">Preview</button>
+            <button type="button" data-demo-tab="code">Code</button>
+        </div>
+        <button class="demo-copy" type="button" data-copy={code} aria-label={`Copy code for ${title}`}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            Copy
+        </button>
+    </div>
+    <div class="demo-stage">
+        <Fragment set:html={code} />
+    </div>
+    <div class="demo-code">
+        <Code code={code} lang="html" theme="github-dark" />
+    </div>
+    {description && <figcaption class="sr-only">{description}</figcaption>}
+</figure>
