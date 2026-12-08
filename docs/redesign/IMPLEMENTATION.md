@@ -74,4 +74,4 @@ The output is in `site/dist/`. The workflow deploys that folder to GitHub Pages 
 1. **Library release:** the 1.1.0 package includes the Sass source and the `any-blue-dark` theme; publishing it is tracked in #21.
 2. **Search:** the site uses a small build-time JSON index (no runtime dependency). Pagefind can replace it later without changing the UI.
 3. **Content review:** all pages have examples and class tables, but a human pass on copy and demo choices is still recommended before the release announcement.
-4. **Legacy site:** the old webpack site remains in `src/` and `config/` for reference. It can be removed once the new site has been live for a release.
+4. **Legacy site:** the old webpack showcase was removed in 1.3.0 (#46).

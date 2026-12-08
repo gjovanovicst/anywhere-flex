@@ -81,10 +81,7 @@ npm run build-lib
 | `npm run test:snapshot` | Check the compiled class list against the committed snapshot |
 | `npm run snapshot:update` | Update the class snapshot after an intentional class change |
 | `npm run test:e2e` | Run the Playwright layout smoke tests |
-| `npm run lint` | ESLint over `src/**/*.js` |
 | `npm run generate-changelog` | Render the release section from the open milestone |
-
-The old webpack showcase in `src/`, `config/` and `scripts/docs.js` is archived. Do not extend it; the public site is `site/`.
 
 ## Repository layout
 
@@ -93,7 +90,8 @@ The old webpack showcase in `src/`, `config/` and `scripts/docs.js` is archived.
 | `src/styles/lib/` | Utility library Sass source and themes |
 | `site/` | Astro documentation site |
 | `docs/redesign/` | Design and implementation history |
-| `scripts/` | Library and changelog tooling |
+| `scripts/` | Library, test and changelog tooling |
+| `tests/` | Class-list snapshot |
 | `skills/` | Project-scoped AI agent skills |
 | `.github/` | CI, Pages deployment, issue/PR templates |
 
