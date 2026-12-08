@@ -44,7 +44,7 @@ Lighthouse uses `scripts/serve-dist.mjs` to serve the same production-base outpu
 npm run test:lighthouse
 ```
 
-Accessibility and SEO fail below 0.95; performance is a warning budget and the HTML/JSON reports are written to `.lighthouseci/`.
+Accessibility, SEO and performance fail below 0.95 / 0.95 / 0.80; best practices are a warning. The HTML/JSON reports are written to `.lighthouseci/`.
 
 The compiled class-list snapshot is checked from the repository root:
 
