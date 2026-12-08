@@ -2,6 +2,26 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.2.0](https://github.com/adaleks/anywhere-flex/tree/v1.2.0) (08/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Add gap, row-gap and column-gap utilities [#30](https://github.com/adaleks/anywhere-flex/issues/30)
+- Add aspect-ratio utilities [#31](https://github.com/adaleks/anywhere-flex/issues/31)
+- Add object-fit and object-position utilities [#32](https://github.com/adaleks/anywhere-flex/issues/32)
+- Add line-clamp and truncate utilities [#33](https://github.com/adaleks/anywhere-flex/issues/33)
+- Add RTL logical-property utilities [#34](https://github.com/adaleks/anywhere-flex/issues/34)
+
+ **Documentation:**
+
+- Add a layout patterns guide for the new utilities [#35](https://github.com/adaleks/anywhere-flex/issues/35)
+
+ **Community and Open Source:**
+
+- Add CSS and visual regression tests for the 1.2.0 utilities [#36](https://github.com/adaleks/anywhere-flex/issues/36)
+
+---
+
 ## [v1.1.0](https://github.com/adaleks/anywhere-flex/tree/v1.1.0) (08/12/2026)
 
  **Implemented New Features and Enhancements:**
