@@ -25,7 +25,7 @@ const { title, description, code } = Astro.props;
         <Fragment set:html={code} />
     </div>
     <div class="demo-code">
-        <Code code={code} lang="html" theme="github-dark" />
+        <Code code={code} lang="html" theme="github-dark-high-contrast" />
     </div>
     {description && <figcaption class="sr-only">{description}</figcaption>}
 </figure>

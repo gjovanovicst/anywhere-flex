@@ -36,7 +36,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. It also runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
+The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. It also runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. The full route sweep covers the home page and all 74 documentation routes at desktop width in both light and dark themes; the text-color reference deliberately shows low-contrast utilities and is the only documented color-contrast exception. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
 
 Lighthouse uses `scripts/serve-dist.mjs` to serve the same production-base output:
 
