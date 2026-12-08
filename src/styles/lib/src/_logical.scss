@@ -1,0 +1,34 @@
+$m-inline: ();
+$m-block: ();
+$p-inline: ();
+$p-block: ();
+
+@for $i from 0 through length($space-scales) - 1 {
+    $value: $spacer * nth($space-scales, $i + 1);
+    $m-inline: map-merge($m-inline, ('m-inline-#{$i}': $value));
+    $m-block: map-merge($m-block, ('m-block-#{$i}': $value));
+    $p-inline: map-merge($p-inline, ('p-inline-#{$i}': $value));
+    $p-block: map-merge($p-block, ('p-block-#{$i}': $value));
+}
+
+$inset-values: (
+    '0': 0,
+    '50': 50%,
+    '100': 100%,
+    'auto': auto,
+);
+
+$inset-inline: ();
+$inset-block: ();
+
+@each $key, $value in $inset-values {
+    $inset-inline: map-merge($inset-inline, ('inset-inline-#{$key}': $value));
+    $inset-block: map-merge($inset-block, ('inset-block-#{$key}': $value));
+}
+
+@include style-class('margin-inline', $m-inline, true);
+@include style-class('margin-block', $m-block, true);
+@include style-class('padding-inline', $p-inline, true);
+@include style-class('padding-block', $p-block, true);
+@include style-class('inset-inline', $inset-inline, true);
+@include style-class('inset-block', $inset-block, true);

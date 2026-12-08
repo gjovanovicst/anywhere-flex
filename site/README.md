@@ -32,7 +32,7 @@ The output is written to `dist/`.
 ## Content
 
 - `src/pages/index.astro` — home page.
-- `src/pages/docs/[...slug].astro` — the 68 utility pages, generated from `src/data/docs.ts`.
+- `src/pages/docs/[...slug].astro` — the 69 utility pages, generated from `src/data/docs.ts`.
 - `src/pages/docs/getting-started.astro`, `theming.astro` — guides.
 - `src/data/docs.ts` — page metadata, classes and demos.
 - `src/data/utilities.generated.json` — class metadata extracted from the compiled library CSS.

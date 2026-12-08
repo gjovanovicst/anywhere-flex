@@ -83,6 +83,14 @@ const lineClampClasses = [
     'line-clamp-none',
 ];
 
+const logicalSpacingClasses = ['m-inline', 'm-block', 'p-inline', 'p-block'].flatMap((prefix) =>
+    spacingScales.map((scale) => `${prefix}-${scale}`)
+);
+const logicalInsetClasses = ['inset-inline', 'inset-block'].flatMap((prefix) =>
+    ['0', '50', '100', 'auto'].map((value) => `${prefix}-${value}`)
+);
+const logicalClasses = [...logicalSpacingClasses, ...logicalInsetClasses];
+
 const demoPortrait =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Crect width='300' height='600' fill='%23cffafe'/%3E%3Ccircle cx='150' cy='180' r='80' fill='%230e7490'/%3E%3Cpath d='M0 480 100 320 190 470 240 400 300 500V600H0Z' fill='%23155e75'/%3E%3C/svg%3E";
 
@@ -244,6 +252,37 @@ const layout: DocPage[] = [
 </div>`,
             },
         ],
+    }),
+    page({
+        slug: 'layout/logical-properties',
+        title: 'Logical Properties',
+        description: 'Use margin, padding and inset utilities that follow the document direction.',
+        group: 'layout',
+        order: 6,
+        intro: 'Logical properties describe the start and end of a line instead of the physical left and right. Use the inline axis for horizontal writing and the block axis for vertical flow; the same classes flip automatically in RTL.',
+        classes: logicalClasses,
+        demos: [
+            {
+                title: 'Inline and block spacing',
+                description: 'The same p-inline and m-inline classes produce a mirrored layout in RTL.',
+                code: `<div class="w-full">
+  <div class="p-inline-4 p-block-2 m-inline-2 bg-blue-100 border-round text-sm">LTR: p-inline-4 p-block-2 m-inline-2</div>
+  <div dir="rtl" class="p-inline-4 p-block-2 m-inline-2 bg-cyan-100 border-round text-sm mt-2">RTL: same classes</div>
+</div>`,
+            },
+            {
+                title: 'Logical insets',
+                description: 'inset-inline spans the inline edges; inset-block spans the block edges.',
+                code: `<div class="relative h-12rem surface-100 border-round overflow-hidden">
+  <div class="absolute inset-inline-0 top-0 p-2 bg-blue-500 text-white text-sm">inset-inline-0</div>
+  <div class="absolute inset-block-0 left-0 w-2rem bg-cyan-500"></div>
+</div>
+<div dir="rtl" class="relative h-8rem surface-100 border-round overflow-hidden mt-2">
+  <div class="absolute inset-inline-0 top-0 p-2 bg-blue-500 text-white text-sm">RTL inset-inline-0</div>
+</div>`,
+            },
+        ],
+        notes: ['Logical utilities follow the writing mode: inline is the text direction and block is the flow direction. Use them instead of duplicating left and right rules for RTL.'],
     }),
 ];
 
