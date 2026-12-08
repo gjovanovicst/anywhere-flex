@@ -1,0 +1,37 @@
+export const siteSummary =
+    'AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI and static pages. It covers flexbox, grid, spacing, sizing, typography, backgrounds, borders, effects, transitions, animations, transforms and interactivity.';
+
+export const guides = [
+    {
+        title: 'Installation',
+        description: 'Install the package, load a theme and choose between compiled CSS or Sass.',
+        url: '/docs/getting-started/',
+        body: [
+            'Install with npm install @anywhere-ui/flex.',
+            'Load anywhere-flex.css and themes/any-blue.css. Add themes/any-blue-dark.css and data-theme="dark" for dark mode.',
+            'CDN examples are pinned to the current package version.',
+            'The package includes the scss/ entry point for spacing, breakpoint and theme customization.',
+        ],
+    },
+    {
+        title: 'Theming',
+        description: 'Customize colors, surfaces, typography and radius with CSS variables.',
+        url: '/docs/theming/',
+        body: [
+            'Utilities read CSS variables such as --blue-500, --surface-card and --border-radius.',
+            'Override the variables after the default theme to create a brand theme.',
+            'The documentation site supports light, dark and system modes with data-theme and data-theme-mode.',
+        ],
+    },
+    {
+        title: 'Layout Patterns',
+        description: 'Copy-ready dashboard, media card, pricing and settings patterns.',
+        url: '/docs/patterns/layouts/',
+        body: [
+            'Dashboard shell combines a responsive sidebar, gap and surface cards.',
+            'Media card uses aspect-video, object-cover and line-clamp-2.',
+            'Pricing grid uses wrapping flex cards and a consistent gap.',
+            'Settings form uses logical inline/block padding and labeled fields for RTL.',
+        ],
+    },
+];

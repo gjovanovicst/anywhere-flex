@@ -114,6 +114,18 @@ if (!fs.existsSync(sitemapPath)) {
     }
 }
 
+for (const name of ['llms.txt', 'llms-full.txt']) {
+    const file = path.join(dist, name);
+    if (!fs.existsSync(file)) {
+        errors.push(`${name} is missing.`);
+        continue;
+    }
+    const text = fs.readFileSync(file, 'utf8');
+    if (text.length < 500) errors.push(`${name} is unexpectedly short.`);
+    const docLinks = [...text.matchAll(/\/docs\/[^)\s]+/g)].length;
+    if (docLinks < 72) errors.push(`${name} should reference all 72 documentation routes, found ${docLinks}.`);
+}
+
 const manifestPath = path.resolve(import.meta.dirname, '../src/data/utilities.generated.json');
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 const siteClasses = new Set(['inputfield', 'demo-stage', 'demo', 'demo-box', 'box']);
