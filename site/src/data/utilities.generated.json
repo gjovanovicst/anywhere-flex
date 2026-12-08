@@ -15761,6 +15761,104 @@
     "responsive": false,
     "state": null
   },
+  "lg:object-bottom": {
+    "declarations": [
+      "object-position: bottom !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-bottom-left": {
+    "declarations": [
+      "object-position: bottom left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-bottom-right": {
+    "declarations": [
+      "object-position: bottom right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-center": {
+    "declarations": [
+      "object-position: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-contain": {
+    "declarations": [
+      "object-fit: contain !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-cover": {
+    "declarations": [
+      "object-fit: cover !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-fill": {
+    "declarations": [
+      "object-fit: fill !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-left": {
+    "declarations": [
+      "object-position: left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-none": {
+    "declarations": [
+      "object-fit: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-right": {
+    "declarations": [
+      "object-position: right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-scale-down": {
+    "declarations": [
+      "object-fit: scale-down !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-top": {
+    "declarations": [
+      "object-position: top !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-top-left": {
+    "declarations": [
+      "object-position: top left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:object-top-right": {
+    "declarations": [
+      "object-position: top right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "lg:origin-bottom": {
     "declarations": [
       "transform-origin: bottom !important"
@@ -19961,6 +20059,104 @@
     "responsive": false,
     "state": null
   },
+  "md:object-bottom": {
+    "declarations": [
+      "object-position: bottom !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-bottom-left": {
+    "declarations": [
+      "object-position: bottom left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-bottom-right": {
+    "declarations": [
+      "object-position: bottom right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-center": {
+    "declarations": [
+      "object-position: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-contain": {
+    "declarations": [
+      "object-fit: contain !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-cover": {
+    "declarations": [
+      "object-fit: cover !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-fill": {
+    "declarations": [
+      "object-fit: fill !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-left": {
+    "declarations": [
+      "object-position: left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-none": {
+    "declarations": [
+      "object-fit: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-right": {
+    "declarations": [
+      "object-position: right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-scale-down": {
+    "declarations": [
+      "object-fit: scale-down !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-top": {
+    "declarations": [
+      "object-position: top !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-top-left": {
+    "declarations": [
+      "object-position: top left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:object-top-right": {
+    "declarations": [
+      "object-position: top right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "md:origin-bottom": {
     "declarations": [
       "transform-origin: bottom !important"
@@ -21691,6 +21887,104 @@
       "text-decoration: none !important"
     ],
     "responsive": false,
+    "state": null
+  },
+  "object-bottom": {
+    "declarations": [
+      "object-position: bottom !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-bottom-left": {
+    "declarations": [
+      "object-position: bottom left !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-bottom-right": {
+    "declarations": [
+      "object-position: bottom right !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-center": {
+    "declarations": [
+      "object-position: center !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-contain": {
+    "declarations": [
+      "object-fit: contain !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-cover": {
+    "declarations": [
+      "object-fit: cover !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-fill": {
+    "declarations": [
+      "object-fit: fill !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-left": {
+    "declarations": [
+      "object-position: left !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-none": {
+    "declarations": [
+      "object-fit: none !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-right": {
+    "declarations": [
+      "object-position: right !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-scale-down": {
+    "declarations": [
+      "object-fit: scale-down !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-top": {
+    "declarations": [
+      "object-position: top !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-top-left": {
+    "declarations": [
+      "object-position: top left !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "object-top-right": {
+    "declarations": [
+      "object-position: top right !important"
+    ],
+    "responsive": true,
     "state": null
   },
   "opacity-0": {
@@ -25203,6 +25497,104 @@
     "declarations": [
       "margin-top: auto !important",
       "margin-bottom: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-bottom": {
+    "declarations": [
+      "object-position: bottom !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-bottom-left": {
+    "declarations": [
+      "object-position: bottom left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-bottom-right": {
+    "declarations": [
+      "object-position: bottom right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-center": {
+    "declarations": [
+      "object-position: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-contain": {
+    "declarations": [
+      "object-fit: contain !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-cover": {
+    "declarations": [
+      "object-fit: cover !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-fill": {
+    "declarations": [
+      "object-fit: fill !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-left": {
+    "declarations": [
+      "object-position: left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-none": {
+    "declarations": [
+      "object-fit: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-right": {
+    "declarations": [
+      "object-position: right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-scale-down": {
+    "declarations": [
+      "object-fit: scale-down !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-top": {
+    "declarations": [
+      "object-position: top !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-top-left": {
+    "declarations": [
+      "object-position: top left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:object-top-right": {
+    "declarations": [
+      "object-position: top right !important"
     ],
     "responsive": false,
     "state": null
@@ -30971,6 +31363,104 @@
     "declarations": [
       "margin-top: auto !important",
       "margin-bottom: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-bottom": {
+    "declarations": [
+      "object-position: bottom !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-bottom-left": {
+    "declarations": [
+      "object-position: bottom left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-bottom-right": {
+    "declarations": [
+      "object-position: bottom right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-center": {
+    "declarations": [
+      "object-position: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-contain": {
+    "declarations": [
+      "object-fit: contain !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-cover": {
+    "declarations": [
+      "object-fit: cover !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-fill": {
+    "declarations": [
+      "object-fit: fill !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-left": {
+    "declarations": [
+      "object-position: left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-none": {
+    "declarations": [
+      "object-fit: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-right": {
+    "declarations": [
+      "object-position: right !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-scale-down": {
+    "declarations": [
+      "object-fit: scale-down !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-top": {
+    "declarations": [
+      "object-position: top !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-top-left": {
+    "declarations": [
+      "object-position: top left !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:object-top-right": {
+    "declarations": [
+      "object-position: top right !important"
     ],
     "responsive": false,
     "state": null
