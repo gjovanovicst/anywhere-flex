@@ -24,6 +24,18 @@ Tracked in the [1.2.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - RTL-aware logical margin, padding and inset utilities.
 - Layout patterns guide, CSS/visual regression tests and the 1.2.0 release.
 
+## 1.3.0 — Lean repository and docs platform
+
+Tracked in the [1.3.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/4).
+
+- Remove the archived webpack showcase and prune root dependencies.
+- Replace gulp and dot-json with Node library build scripts.
+- Add axe accessibility checks and Lighthouse CI budgets.
+- Optimize the Inter font with WOFF2 and preload.
+- Add a system theme option.
+- Generate `llms.txt` and `llms-full.txt`.
+- Automate releases with GitHub Actions and npm provenance.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.

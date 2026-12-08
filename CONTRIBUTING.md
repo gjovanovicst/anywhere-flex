@@ -23,8 +23,8 @@ Please search existing issues before opening a new one. Every release-note-worth
 | `src/styles/lib/` | Utility library source (Sass) |
 | `site/` | Public Astro documentation site |
 | `docs/redesign/` | Design/implementation history and screenshots |
-| `src/`, `config/` | Legacy webpack showcase (archived) |
-| `scripts/` | Library and changelog tooling |
+| `tests/` | Class-list snapshot used by CI |
+| `scripts/` | Library, test and changelog tooling |
 
 ## Setup
 
