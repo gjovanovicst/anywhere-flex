@@ -2,6 +2,27 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.3.0](https://github.com/adaleks/anywhere-flex/tree/v1.3.0) (08/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Optimize the Inter font with WOFF2 and preload [#50](https://github.com/adaleks/anywhere-flex/issues/50)
+- Add a system theme option with prefers-color-scheme [#51](https://github.com/adaleks/anywhere-flex/issues/51)
+
+ **Documentation:**
+
+- Generate llms.txt and llms-full.txt for documentation [#52](https://github.com/adaleks/anywhere-flex/issues/52)
+
+ **Community and Open Source:**
+
+- Remove the archived webpack showcase and prune root dependencies [#46](https://github.com/adaleks/anywhere-flex/issues/46)
+- Replace gulp and dot-json with Node library build scripts [#47](https://github.com/adaleks/anywhere-flex/issues/47)
+- Add axe accessibility checks to Playwright [#48](https://github.com/adaleks/anywhere-flex/issues/48)
+- Add Lighthouse CI budgets for the documentation site [#49](https://github.com/adaleks/anywhere-flex/issues/49)
+- Automate releases with GitHub Actions and npm provenance [#53](https://github.com/adaleks/anywhere-flex/issues/53)
+
+---
+
 ## [v1.2.0](https://github.com/adaleks/anywhere-flex/tree/v1.2.0) (08/12/2026)
 
  **Implemented New Features and Enhancements:**

@@ -31,9 +31,9 @@ import '@anywhere-ui/flex/themes/any-blue-dark.css';
 Or use a CDN:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.2.0/anywhere-flex.min.css" />
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.2.0/themes/any-blue.css" />
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.2.0/themes/any-blue-dark.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.3.0/anywhere-flex.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.3.0/themes/any-blue.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.3.0/themes/any-blue-dark.css" />
 ```
 
 The package includes compiled CSS, the light/dark themes and the Sass source under `scss/`. Import the Sass entry to customize spacing, breakpoints or theme tokens.
