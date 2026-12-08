@@ -1350,6 +1350,7 @@ const transitions: DocPage[] = [
 </div>`,
             },
         ],
+        notes: ['When prefers-reduced-motion is set, transition durations and delays are reduced to 0.01ms so state changes remain instant without removing the behavior.'],
     }),
     page({
         slug: 'transitions/duration',
@@ -1427,6 +1428,7 @@ const animations: DocPage[] = [
 </div>`,
             },
         ],
+        notes: ['When prefers-reduced-motion is set, the library reduces animation durations, delays and iteration counts. Override that media block only for intentional, user-triggered motion.'],
     }),
     page({
         slug: 'animations/duration',
