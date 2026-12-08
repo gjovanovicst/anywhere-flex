@@ -14,7 +14,7 @@
     "author": "AdaleksTech",
     "license": "MIT",
     "scripts": {
-        "build-lib": "gulp clean-dist && sass --update src/styles/lib/anywhere-flex.scss:dist/lib/anywhere-flex.css --no-source-map && sass --update src/styles/lib/anywhere-flex.scss:dist/lib/anywhere-flex.min.css --no-source-map --style compressed && sass --update src/styles/lib/themes:dist/lib/themes && gulp copy-lib && node scripts/dist-package-json.js",
+        "build-lib": "node scripts/build-lib.mjs",
         "dev-site": "npm --prefix site run dev",
         "build-site": "node site/scripts/copy-vendor.mjs && npm --prefix site run build",
         "check:docs": "npm --prefix site run check:docs",
@@ -32,9 +32,6 @@
         "css utility"
     ],
     "devDependencies": {
-        "dot-json": "^1.2.2",
-        "gulp": "^4.0.2",
-        "gulp-clean": "^0.4.0",
         "sass": "^1.55.0"
     },
     "repository": {
