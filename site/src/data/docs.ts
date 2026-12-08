@@ -60,6 +60,26 @@ const gapClasses = [
 
 const aspectClasses = ['aspect-square', 'aspect-video', 'aspect-4x3', 'aspect-21x9', 'aspect-auto'];
 
+const objectFitClasses = [
+    'object-contain',
+    'object-cover',
+    'object-fill',
+    'object-none',
+    'object-scale-down',
+    'object-center',
+    'object-top',
+    'object-bottom',
+    'object-left',
+    'object-right',
+    'object-top-left',
+    'object-top-right',
+    'object-bottom-left',
+    'object-bottom-right',
+];
+
+const demoPortrait =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Crect width='300' height='600' fill='%23cffafe'/%3E%3Ccircle cx='150' cy='180' r='80' fill='%230e7490'/%3E%3Cpath d='M0 480 100 320 190 470 240 400 300 500V600H0Z' fill='%23155e75'/%3E%3C/svg%3E";
+
 const widthClasses = [
     'w-full',
     'w-screen',
@@ -761,6 +781,72 @@ const sizing: DocPage[] = [
             },
         ],
         notes: ['The ratio needs at least one constrained axis. Pair aspect utilities with a width or height class, and use aspect-auto to remove a ratio.'],
+    }),
+    page({
+        slug: 'sizing/object-fit',
+        title: 'Object Fit',
+        description: 'Frame images and video with object-fit and object-position.',
+        group: 'sizing',
+        order: 8,
+        intro: 'Object fit controls how replaced content fills its box, and object position chooses which part stays visible when the content is cropped. Set a width and height on the image first, then choose a fit and a position.',
+        classes: objectFitClasses,
+        demos: [
+            {
+                title: 'Fit modes',
+                description: 'Cover crops, contain letterboxes, fill stretches and none keeps the natural size.',
+                code: `<div class="flex flex-wrap gap-3 w-full">
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-cover</div>
+    <div class="w-full h-8rem surface-100 border-round overflow-hidden">
+      <img class="w-full h-full object-cover" src="${demoPortrait}" alt="Portrait example" />
+    </div>
+  </div>
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-contain</div>
+    <div class="w-full h-8rem surface-100 border-round overflow-hidden">
+      <img class="w-full h-full object-contain" src="${demoPortrait}" alt="Portrait with contain fit" />
+    </div>
+  </div>
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-fill</div>
+    <div class="w-full h-8rem surface-100 border-round overflow-hidden">
+      <img class="w-full h-full object-fill" src="${demoPortrait}" alt="Portrait with fill fit" />
+    </div>
+  </div>
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-none</div>
+    <div class="w-full h-8rem surface-100 border-round overflow-hidden">
+      <img class="w-full h-full object-none" src="${demoPortrait}" alt="Portrait at natural size" />
+    </div>
+  </div>
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-scale-down</div>
+    <div class="w-full h-8rem surface-100 border-round overflow-hidden">
+      <img class="w-full h-full object-scale-down" src="${demoPortrait}" alt="Portrait scaled down" />
+    </div>
+  </div>
+</div>`,
+            },
+            {
+                title: 'Focal position',
+                description: 'A portrait image in a landscape frame shows a different crop for each position.',
+                code: `<div class="flex flex-wrap gap-3 w-full">
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-top</div>
+    <img class="w-full h-8rem object-cover object-top border-round" src="${demoPortrait}" alt="Portrait cropped to the top" />
+  </div>
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-center</div>
+    <img class="w-full h-8rem object-cover object-center border-round" src="${demoPortrait}" alt="Portrait cropped to the center" />
+  </div>
+  <div class="w-14rem">
+    <div class="text-xs font-semibold mb-1">object-bottom</div>
+    <img class="w-full h-8rem object-cover object-bottom border-round" src="${demoPortrait}" alt="Portrait cropped to the bottom" />
+  </div>
+</div>`,
+            },
+        ],
+        notes: ['Object fit only affects replaced content such as img, video and canvas. Pair it with a constrained width and height, and use object-position to choose the visible crop.'],
     }),
 ];
 

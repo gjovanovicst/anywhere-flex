@@ -23,11 +23,11 @@ const files = walk(dist);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 const docsHtml = htmlFiles.filter((file) => file.includes(`${path.sep}docs${path.sep}`));
 
-if (htmlFiles.length < 70) {
-    errors.push(`Expected at least 70 HTML files, found ${htmlFiles.length}.`);
+if (htmlFiles.length < 71) {
+    errors.push(`Expected at least 71 HTML files, found ${htmlFiles.length}.`);
 }
 
-const expectedDocs = 68;
+const expectedDocs = 69;
 if (docsHtml.length !== expectedDocs) {
     errors.push(`Expected ${expectedDocs} documentation pages, found ${docsHtml.length}.`);
 }
@@ -88,7 +88,7 @@ for (const file of htmlFiles) {
     }
 
     for (const match of html.matchAll(/<img\b[^>]*>/g)) {
-        if (!/\balt="/.test(match[0])) {
+        if (!/\balt=(?:"|'|&#34;|&#39;)/.test(match[0])) {
             errors.push(`${path.relative(dist, file)}: image without alt text.`);
         }
     }
@@ -99,8 +99,8 @@ if (!fs.existsSync(searchPath)) {
     errors.push('search-index.json is missing.');
 } else {
     const index = JSON.parse(fs.readFileSync(searchPath, 'utf8'));
-    if (!Array.isArray(index) || index.length < 68) {
-        errors.push(`Search index should contain at least 68 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
+    if (!Array.isArray(index) || index.length < 69) {
+        errors.push(`Search index should contain at least 69 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
     }
 }
 
@@ -109,8 +109,8 @@ if (!fs.existsSync(sitemapPath)) {
     errors.push('sitemap.xml is missing.');
 } else {
     const urls = [...fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    if (urls.length !== 69) {
-        errors.push(`Sitemap should contain 69 URLs, found ${urls.length}.`);
+    if (urls.length !== 70) {
+        errors.push(`Sitemap should contain 70 URLs, found ${urls.length}.`);
     }
 }
 

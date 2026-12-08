@@ -1,0 +1,22 @@
+$object-fit: (
+    'object-contain': contain,
+    'object-cover': cover,
+    'object-fill': fill,
+    'object-none': none,
+    'object-scale-down': scale-down,
+);
+
+$object-position: (
+    'object-center': center,
+    'object-top': top,
+    'object-bottom': bottom,
+    'object-left': left,
+    'object-right': right,
+    'object-top-left': top left,
+    'object-top-right': top right,
+    'object-bottom-left': bottom left,
+    'object-bottom-right': bottom right,
+);
+
+@include style-class('object-fit', $object-fit, true);
+@include style-class('object-position', $object-position, true);
