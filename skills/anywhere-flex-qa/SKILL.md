@@ -29,7 +29,7 @@ npm run test:snapshot  # class-list snapshot
 npm run test:e2e
 ```
 
-The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
+The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. The same suite runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
 
 ## Production base path
 
