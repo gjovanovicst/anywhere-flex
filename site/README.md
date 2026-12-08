@@ -38,6 +38,14 @@ npm run test:e2e
 
 The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. It also runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
 
+Lighthouse uses `scripts/serve-dist.mjs` to serve the same production-base output:
+
+```bash
+npm run test:lighthouse
+```
+
+Accessibility and SEO fail below 0.95; performance is a warning budget and the HTML/JSON reports are written to `.lighthouseci/`.
+
 The compiled class-list snapshot is checked from the repository root:
 
 ```bash

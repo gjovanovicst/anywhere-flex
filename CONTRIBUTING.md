@@ -88,6 +88,7 @@ For utility or layout changes, also run:
 npm run test:css
 npm run test:snapshot
 npm run test:e2e
+npm run test:lighthouse
 ```
 
 `test:e2e` needs Playwright Chromium; see `site/README.md`.

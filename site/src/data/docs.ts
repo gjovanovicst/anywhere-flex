@@ -266,8 +266,8 @@ const layout: DocPage[] = [
                 title: 'Inline and block spacing',
                 description: 'The same p-inline and m-inline classes produce a mirrored layout in RTL.',
                 code: `<div class="w-full">
-  <div class="p-inline-4 p-block-2 m-inline-2 bg-blue-100 border-round text-sm">LTR: p-inline-4 p-block-2 m-inline-2</div>
-  <div dir="rtl" class="p-inline-4 p-block-2 m-inline-2 bg-cyan-100 border-round text-sm mt-2">RTL: same classes</div>
+  <div class="p-inline-4 p-block-2 m-inline-2 bg-blue-100 text-gray-900 border-round text-sm">LTR: p-inline-4 p-block-2 m-inline-2</div>
+  <div dir="rtl" class="p-inline-4 p-block-2 m-inline-2 bg-cyan-100 text-gray-900 border-round text-sm mt-2">RTL: same classes</div>
 </div>`,
             },
             {
@@ -662,14 +662,14 @@ const spacing: DocPage[] = [
                 title: 'Rows and columns',
                 description: 'Use gap-x and gap-y when the horizontal and vertical rhythm should differ.',
                 code: `<div class="flex flex-wrap gap-x-4 gap-y-2 w-full">
-  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-x-4</div>
-  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-x-4</div>
-  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-x-4</div>
-  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-x-4</div>
-  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-y-2</div>
-  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-y-2</div>
-  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-y-2</div>
-  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-y-2</div>
+  <div class="w-10rem p-2 bg-blue-100 text-gray-900 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-cyan-100 text-gray-900 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-blue-100 text-gray-900 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-cyan-100 text-gray-900 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-blue-100 text-gray-900 border-round text-sm">gap-y-2</div>
+  <div class="w-10rem p-2 bg-cyan-100 text-gray-900 border-round text-sm">gap-y-2</div>
+  <div class="w-10rem p-2 bg-blue-100 text-gray-900 border-round text-sm">gap-y-2</div>
+  <div class="w-10rem p-2 bg-cyan-100 text-gray-900 border-round text-sm">gap-y-2</div>
 </div>`,
             },
         ],
@@ -821,7 +821,7 @@ const sizing: DocPage[] = [
             {
                 title: 'Wide banner and auto',
                 description: 'Use aspect-auto when the content should decide the height.',
-                code: `<div class="w-full aspect-21x9 bg-blue-100 border-round flex align-items-center justify-content-center text-sm mb-3">21 / 9</div>
+                code: `<div class="w-full aspect-21x9 bg-blue-100 text-gray-900 border-round flex align-items-center justify-content-center text-sm mb-3">21 / 9</div>
 <div class="w-16rem aspect-auto p-3 surface-card border-round border-1 surface-border text-sm">Content decides the height.</div>`,
             },
         ],
@@ -1082,7 +1082,7 @@ const typography: DocPage[] = [
         demos: [
             {
                 title: 'No wrap',
-                code: `<div class="w-12rem overflow-hidden text-overflow-ellipsis white-space-nowrap p-2 bg-blue-100 border-round text-sm">A single line that never wraps</div>`,
+                code: `<div class="w-12rem overflow-hidden text-overflow-ellipsis white-space-nowrap p-2 bg-blue-100 text-gray-900 border-round text-sm">A single line that never wraps</div>`,
             },
         ],
     }),

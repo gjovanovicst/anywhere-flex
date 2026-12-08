@@ -9,6 +9,7 @@
         "preview": "astro preview",
         "check:docs": "node scripts/check-docs.mjs",
         "test:e2e": "playwright test",
+        "test:lighthouse": "lhci autorun --config=./lighthouserc.cjs",
         "utilities": "node scripts/build-utilities.mjs"
     },
     "dependencies": {
@@ -16,6 +17,7 @@
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",
+        "@lhci/cli": "^0.15.1",
         "@playwright/test": "^1.65.2"
     }
 }
