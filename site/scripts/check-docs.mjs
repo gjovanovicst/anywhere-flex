@@ -23,11 +23,11 @@ const files = walk(dist);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 const docsHtml = htmlFiles.filter((file) => file.includes(`${path.sep}docs${path.sep}`));
 
-if (htmlFiles.length < 75) {
-    errors.push(`Expected at least 75 HTML files, found ${htmlFiles.length}.`);
+if (htmlFiles.length < 76) {
+    errors.push(`Expected at least 76 HTML files, found ${htmlFiles.length}.`);
 }
 
-const expectedDocs = 73;
+const expectedDocs = 74;
 if (docsHtml.length !== expectedDocs) {
     errors.push(`Expected ${expectedDocs} documentation pages, found ${docsHtml.length}.`);
 }
@@ -99,8 +99,8 @@ if (!fs.existsSync(searchPath)) {
     errors.push('search-index.json is missing.');
 } else {
     const index = JSON.parse(fs.readFileSync(searchPath, 'utf8'));
-    if (!Array.isArray(index) || index.length < 73) {
-        errors.push(`Search index should contain at least 73 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
+    if (!Array.isArray(index) || index.length < 74) {
+        errors.push(`Search index should contain at least 74 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
     }
 }
 
@@ -109,8 +109,8 @@ if (!fs.existsSync(sitemapPath)) {
     errors.push('sitemap.xml is missing.');
 } else {
     const urls = [...fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    if (urls.length !== 74) {
-        errors.push(`Sitemap should contain 74 URLs, found ${urls.length}.`);
+    if (urls.length !== 75) {
+        errors.push(`Sitemap should contain 75 URLs, found ${urls.length}.`);
     }
 }
 
@@ -123,7 +123,7 @@ for (const name of ['llms.txt', 'llms-full.txt']) {
     const text = fs.readFileSync(file, 'utf8');
     if (text.length < 500) errors.push(`${name} is unexpectedly short.`);
     const docLinks = [...text.matchAll(/\/docs\/[^)\s]+/g)].length;
-    if (docLinks < 73) errors.push(`${name} should reference all 73 documentation routes, found ${docLinks}.`);
+    if (docLinks < 74) errors.push(`${name} should reference all 74 documentation routes, found ${docLinks}.`);
 }
 
 const manifestPath = path.resolve(import.meta.dirname, '../src/data/utilities.generated.json');

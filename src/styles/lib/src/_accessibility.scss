@@ -39,3 +39,42 @@
 .sr-only-focusable:not(:focus):not(:focus-within) {
     @include sr-only;
 }
+
+.focus-ring {
+    --focus-ring-color: var(--primary-color);
+    --focus-ring-offset: 2px;
+}
+
+.focus-ring-inset {
+    --focus-ring-color: var(--primary-color);
+    --focus-ring-offset: -2px;
+}
+
+.focus-ring-contrast {
+    --focus-ring-color: var(--text-color);
+    --focus-ring-offset: 2px;
+}
+
+.focus-ring-none {
+    --focus-ring-color: transparent;
+    --focus-ring-offset: 0;
+}
+
+.focus-ring:focus-visible,
+.focus-ring-inset:focus-visible,
+.focus-ring-contrast:focus-visible {
+    outline: 2px solid var(--focus-ring-color) !important;
+    outline-offset: var(--focus-ring-offset) !important;
+}
+
+.focus-ring-none:focus-visible {
+    outline: none !important;
+}
+
+@media (forced-colors: active) {
+    .focus-ring:focus-visible,
+    .focus-ring-inset:focus-visible,
+    .focus-ring-contrast:focus-visible {
+        outline-color: CanvasText !important;
+    }
+}
