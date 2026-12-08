@@ -122,6 +122,8 @@ GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased
 GITHUB_TOKEN=$(gh auth token) npm run generate-changelog
 ```
 
+Publishing is automated by `.github/workflows/release.yml`. It needs the `NPM_TOKEN` repository secret and uses npm provenance. Maintainers can run it from **Actions → Release** with `dry_run: true` before tagging.
+
 ## Label guide
 
 | Label | Use |
