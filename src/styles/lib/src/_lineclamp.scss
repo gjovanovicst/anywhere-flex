@@ -1,0 +1,52 @@
+@mixin line-clamp($lines) {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: $lines !important;
+    line-clamp: $lines !important;
+    overflow: hidden !important;
+}
+
+@mixin truncate {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+@mixin line-clamp-reset {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    overflow: visible !important;
+}
+
+@for $i from 1 through 6 {
+    .line-clamp-#{$i} {
+        @include line-clamp($i);
+    }
+}
+
+.line-clamp-none {
+    @include line-clamp-reset;
+}
+
+.truncate {
+    @include truncate;
+}
+
+@each $key, $val in $breakpoints {
+    @media screen and (min-width: #{$val}) {
+        @for $i from 1 through 6 {
+            .#{$key + $separator}line-clamp-#{$i} {
+                @include line-clamp($i);
+            }
+        }
+
+        .#{$key + $separator}line-clamp-none {
+            @include line-clamp-reset;
+        }
+
+        .#{$key + $separator}truncate {
+            @include truncate;
+        }
+    }
+}

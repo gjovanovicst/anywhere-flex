@@ -38,7 +38,7 @@ description: Use when adding, editing or reviewing AnywhereFlex documentation pa
 - No Lorem ipsum and no competitor-brand references.
 - One `h1`; sections use `h2` and `h3`.
 - Every utility page needs at least one demo, a class reference table and a responsive note where applicable.
-- Keep page counts in sync (currently 70 content pages, 69 docs routes, 71 HTML files including 404).
+- Keep page counts in sync (currently 71 content pages, 70 docs routes, 72 HTML files including 404).
 
 ## Verification
 

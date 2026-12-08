@@ -77,6 +77,12 @@ const objectFitClasses = [
     'object-bottom-right',
 ];
 
+const lineClampClasses = [
+    'truncate',
+    ...Array.from({ length: 6 }, (_, index) => `line-clamp-${index + 1}`),
+    'line-clamp-none',
+];
+
 const demoPortrait =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Crect width='300' height='600' fill='%23cffafe'/%3E%3Ccircle cx='150' cy='180' r='80' fill='%230e7490'/%3E%3Cpath d='M0 480 100 320 190 470 240 400 300 500V600H0Z' fill='%23155e75'/%3E%3C/svg%3E";
 
@@ -1059,6 +1065,35 @@ const typography: DocPage[] = [
 </div>`,
             },
         ],
+    }),
+    page({
+        slug: 'typography/line-clamp',
+        title: 'Line Clamp',
+        description: 'Truncate text to a single line or a fixed number of lines.',
+        group: 'typography',
+        order: 12,
+        intro: 'Line clamp limits text to a fixed number of lines and adds an ellipsis. Use truncate for one-line labels and line-clamp-1 through line-clamp-6 for cards, tables and previews where the copy should stay compact.',
+        classes: lineClampClasses,
+        demos: [
+            {
+                title: 'Single line',
+                description: 'truncate keeps the text on one line and adds an ellipsis when the container is too narrow.',
+                code: `<div class="w-16rem p-3 surface-card border-round border-1 surface-border">
+  <div class="text-xs font-semibold mb-1">Activity</div>
+  <div class="truncate">A long activity label that should stay on one line</div>
+</div>`,
+            },
+            {
+                title: 'Multiple lines',
+                description: 'Clamp a summary to two or three lines, then compare it with line-clamp-none.',
+                code: `<div class="w-16rem p-3 surface-card border-round border-1 surface-border">
+  <p class="line-clamp-2 text-sm">Build a compact activity feed with a summary that stays readable without pushing the next card below the fold.</p>
+  <p class="line-clamp-3 text-sm mt-2">A three-line clamp is useful when the card has a little more room but the copy should still end with an ellipsis.</p>
+  <p class="line-clamp-none text-sm mt-2">Use line-clamp-none when the full text should be visible again.</p>
+</div>`,
+            },
+        ],
+        notes: ['truncate is single-line only. The multi-line utilities use the -webkit-box implementation for broad browser support and include overflow hidden. Use line-clamp-none to restore normal flow.'],
     }),
 ];
 

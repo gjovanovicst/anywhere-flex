@@ -15139,6 +15139,82 @@
     "responsive": false,
     "state": null
   },
+  "lg:line-clamp-1": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 1 !important",
+      "line-clamp: 1 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:line-clamp-2": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 2 !important",
+      "line-clamp: 2 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:line-clamp-3": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 3 !important",
+      "line-clamp: 3 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:line-clamp-4": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 4 !important",
+      "line-clamp: 4 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:line-clamp-5": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 5 !important",
+      "line-clamp: 5 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:line-clamp-6": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 6 !important",
+      "line-clamp: 6 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:line-clamp-none": {
+    "declarations": [
+      "display: block !important",
+      "-webkit-line-clamp: unset !important",
+      "line-clamp: unset !important",
+      "overflow: visible !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "lg:m-0": {
     "declarations": [
       "margin: 0rem !important"
@@ -16780,6 +16856,15 @@
     "responsive": false,
     "state": null
   },
+  "lg:truncate": {
+    "declarations": [
+      "overflow: hidden !important",
+      "text-overflow: ellipsis !important",
+      "white-space: nowrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "lg:w-1": {
     "declarations": [
       "width: 8.3333% !important"
@@ -17156,6 +17241,82 @@
       "z-index: auto !important"
     ],
     "responsive": false,
+    "state": null
+  },
+  "line-clamp-1": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 1 !important",
+      "line-clamp: 1 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "line-clamp-2": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 2 !important",
+      "line-clamp: 2 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "line-clamp-3": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 3 !important",
+      "line-clamp: 3 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "line-clamp-4": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 4 !important",
+      "line-clamp: 4 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "line-clamp-5": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 5 !important",
+      "line-clamp: 5 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "line-clamp-6": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 6 !important",
+      "line-clamp: 6 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "line-clamp-none": {
+    "declarations": [
+      "display: block !important",
+      "-webkit-line-clamp: unset !important",
+      "line-clamp: unset !important",
+      "overflow: visible !important"
+    ],
+    "responsive": true,
     "state": null
   },
   "line-height-1": {
@@ -19437,6 +19598,82 @@
     "responsive": false,
     "state": null
   },
+  "md:line-clamp-1": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 1 !important",
+      "line-clamp: 1 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:line-clamp-2": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 2 !important",
+      "line-clamp: 2 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:line-clamp-3": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 3 !important",
+      "line-clamp: 3 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:line-clamp-4": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 4 !important",
+      "line-clamp: 4 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:line-clamp-5": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 5 !important",
+      "line-clamp: 5 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:line-clamp-6": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 6 !important",
+      "line-clamp: 6 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:line-clamp-none": {
+    "declarations": [
+      "display: block !important",
+      "-webkit-line-clamp: unset !important",
+      "line-clamp: unset !important",
+      "overflow: visible !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "md:m-0": {
     "declarations": [
       "margin: 0rem !important"
@@ -21074,6 +21311,15 @@
   "md:translate-y-100": {
     "declarations": [
       "transform: translateY(100%) !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:truncate": {
+    "declarations": [
+      "overflow: hidden !important",
+      "text-overflow: ellipsis !important",
+      "white-space: nowrap !important"
     ],
     "responsive": false,
     "state": null
@@ -24879,6 +25125,82 @@
     "responsive": false,
     "state": null
   },
+  "sm:line-clamp-1": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 1 !important",
+      "line-clamp: 1 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:line-clamp-2": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 2 !important",
+      "line-clamp: 2 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:line-clamp-3": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 3 !important",
+      "line-clamp: 3 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:line-clamp-4": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 4 !important",
+      "line-clamp: 4 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:line-clamp-5": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 5 !important",
+      "line-clamp: 5 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:line-clamp-6": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 6 !important",
+      "line-clamp: 6 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:line-clamp-none": {
+    "declarations": [
+      "display: block !important",
+      "-webkit-line-clamp: unset !important",
+      "line-clamp: unset !important",
+      "overflow: visible !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "sm:m-0": {
     "declarations": [
       "margin: 0rem !important"
@@ -26516,6 +26838,15 @@
   "sm:translate-y-100": {
     "declarations": [
       "transform: translateY(100%) !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:truncate": {
+    "declarations": [
+      "overflow: hidden !important",
+      "text-overflow: ellipsis !important",
+      "white-space: nowrap !important"
     ],
     "responsive": false,
     "state": null
@@ -28364,6 +28695,15 @@
   "translate-y-100": {
     "declarations": [
       "transform: translateY(100%) !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "truncate": {
+    "declarations": [
+      "overflow: hidden !important",
+      "text-overflow: ellipsis !important",
+      "white-space: nowrap !important"
     ],
     "responsive": true,
     "state": null
@@ -30745,6 +31085,82 @@
     "responsive": false,
     "state": null
   },
+  "xl:line-clamp-1": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 1 !important",
+      "line-clamp: 1 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:line-clamp-2": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 2 !important",
+      "line-clamp: 2 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:line-clamp-3": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 3 !important",
+      "line-clamp: 3 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:line-clamp-4": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 4 !important",
+      "line-clamp: 4 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:line-clamp-5": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 5 !important",
+      "line-clamp: 5 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:line-clamp-6": {
+    "declarations": [
+      "display: -webkit-box !important",
+      "-webkit-box-orient: vertical !important",
+      "-webkit-line-clamp: 6 !important",
+      "line-clamp: 6 !important",
+      "overflow: hidden !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:line-clamp-none": {
+    "declarations": [
+      "display: block !important",
+      "-webkit-line-clamp: unset !important",
+      "line-clamp: unset !important",
+      "overflow: visible !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "xl:m-0": {
     "declarations": [
       "margin: 0rem !important"
@@ -32382,6 +32798,15 @@
   "xl:translate-y-100": {
     "declarations": [
       "transform: translateY(100%) !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:truncate": {
+    "declarations": [
+      "overflow: hidden !important",
+      "text-overflow: ellipsis !important",
+      "white-space: nowrap !important"
     ],
     "responsive": false,
     "state": null

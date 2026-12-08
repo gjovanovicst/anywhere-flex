@@ -78,13 +78,28 @@ for (const [className, value] of objectPositions) {
     if (!pattern.test(css)) failures.push(`${className} must set object-position: ${value} !important`);
 }
 
+for (let lines = 1; lines <= 6; lines += 1) {
+    const className = `line-clamp-${lines}`;
+    const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*line-clamp:\\s*${lines}\\s*!important`);
+    if (!pattern.test(css)) failures.push(`${className} must set line-clamp: ${lines} !important`);
+}
+
+if (!/\.truncate\s*\{[^}]*text-overflow:\s*ellipsis\s*!important/.test(css)) {
+    failures.push('.truncate must set text-overflow: ellipsis !important');
+}
+if (!/\.line-clamp-none\s*\{[^}]*line-clamp:\s*unset\s*!important/.test(css)) {
+    failures.push('.line-clamp-none must reset line-clamp');
+}
+
 if (!/\.sm\\:gap-0\s*\{/.test(css)) failures.push('Responsive .sm\\:gap-0 class is missing.');
 if (!/\.sm\\:aspect-square\s*\{/.test(css)) failures.push('Responsive .sm\\:aspect-square class is missing.');
 if (!/\.sm\\:object-cover\s*\{/.test(css)) failures.push('Responsive .sm\\:object-cover class is missing.');
+if (!/\.sm\\:line-clamp-2\s*\{/.test(css)) failures.push('Responsive .sm\\:line-clamp-2 class is missing.');
+if (!/\.sm\\:truncate\s*\{/.test(css)) failures.push('Responsive .sm\\:truncate class is missing.');
 
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes and responsive variants.`);
