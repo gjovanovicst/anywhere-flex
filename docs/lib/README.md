@@ -18,8 +18,8 @@ import '@anywhere-ui/flex/themes/any-blue.css';
 ### Load from CDN
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.1.0/anywhere-flex.min.css" />
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.1.0/themes/any-blue.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.2.0/anywhere-flex.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.2.0/themes/any-blue.css" />
 ```
 
 ## Themes
@@ -29,8 +29,8 @@ The package includes `any-blue` and its dark companion. Add `data-theme="dark"` 
 ```html
 <html data-theme="dark">
     <head>
-        <link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.1.0/themes/any-blue.css" />
-        <link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.1.0/themes/any-blue-dark.css" />
+        <link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.2.0/themes/any-blue.css" />
+        <link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.2.0/themes/any-blue-dark.css" />
     </head>
 </html>
 ```
