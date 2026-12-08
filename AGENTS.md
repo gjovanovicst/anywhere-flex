@@ -18,8 +18,8 @@ The public site is a static Astro site deployed to GitHub Pages under `/anywhere
 
 ## Current state
 
-- 70 content pages: 67 utility pages, 2 guides (Installation, Theming) and the home page.
-- 69 documentation routes; 71 HTML files including `404.html`.
+- 71 content pages: 68 utility pages, 2 guides (Installation, Theming) and the home page.
+- 70 documentation routes; 72 HTML files including `404.html`.
 - Search is a build-time JSON index (`site/src/pages/search-index.json.ts`) with a custom dialog.
 - Light and dark themes use the published `any-blue` / `any-blue-dark` themes plus site tokens.
 - No competing utility-library branding appears in the public site. Do not reintroduce it; `site/scripts/check-docs.mjs` blocks it.
