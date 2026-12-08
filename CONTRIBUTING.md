@@ -82,6 +82,16 @@ npm run check:docs
 
 `build-site` runs the documentation checks, including page counts, metadata, internal links, CSS assets, forbidden strings and demo classes.
 
+For utility or layout changes, also run:
+
+```bash
+npm run test:css
+npm run test:snapshot
+npm run test:e2e
+```
+
+`test:e2e` needs Playwright Chromium; see `site/README.md`.
+
 For production-path verification:
 
 ```bash

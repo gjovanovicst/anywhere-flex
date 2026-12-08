@@ -53,6 +53,9 @@ Library-only build:
 
 ```bash
 npm run build-lib
+npm run test:css
+npm run test:snapshot
+npm run test:e2e
 ```
 
 Changelog and release helpers:

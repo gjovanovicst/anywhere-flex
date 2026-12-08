@@ -34,6 +34,16 @@ jobs:
               env:
                   PUBLIC_BASE_PATH: /anywhere-flex/
 
+            - name: Install Playwright browser
+              working-directory: site
+              run: npx playwright install --with-deps chromium
+
+            - name: Run Playwright smoke tests
+              working-directory: site
+              run: npm run test:e2e
+              env:
+                  PUBLIC_BASE_PATH: /anywhere-flex/
+
     library:
         name: Build library and verify vendored assets
         runs-on: ubuntu-latest
@@ -57,6 +67,9 @@ jobs:
 
             - name: Regenerate utility manifest
               run: node site/scripts/build-utilities.mjs
+
+            - name: Check class snapshot
+              run: npm run test:snapshot
 
             - name: Refresh vendored CSS
               run: node site/scripts/copy-vendor.mjs

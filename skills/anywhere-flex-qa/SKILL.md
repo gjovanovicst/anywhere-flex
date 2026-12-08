@@ -21,6 +21,16 @@ npm run check:docs
 - no placeholder, old-package or competitor-brand strings;
 - every class in a demo exists in the compiled CSS.
 
+## Regression tests
+
+```bash
+npm run test:css       # compiled utility assertions
+npm run test:snapshot  # class-list snapshot
+npm run test:e2e
+```
+
+The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
+
 ## Production base path
 
 ```bash
