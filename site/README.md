@@ -55,7 +55,7 @@ npm run test:snapshot
 ## Content
 
 - `src/pages/index.astro` — home page.
-- `src/pages/docs/[...slug].astro` — the 69 utility pages, generated from `src/data/docs.ts`.
+- `src/pages/docs/[...slug].astro` — the 70 utility pages, generated from `src/data/docs.ts`.
 - `src/pages/docs/getting-started.astro`, `theming.astro`, `patterns/layouts.astro` — guides.
 - `src/pages/llms.txt.ts`, `llms-full.txt.ts` — machine-readable documentation for AI tools.
 - `src/data/docs.ts` — page metadata, classes and demos.

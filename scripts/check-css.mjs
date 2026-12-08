@@ -132,9 +132,22 @@ if (!/\.sm\\:truncate\s*\{/.test(css)) failures.push('Responsive .sm\\:truncate 
 if (!/\.sm\\:m-inline-0\s*\{/.test(css)) failures.push('Responsive .sm\\:m-inline-0 class is missing.');
 if (!/\.sm\\:inset-inline-0\s*\{/.test(css)) failures.push('Responsive .sm\\:inset-inline-0 class is missing.');
 
+if (!/\.sr-only\s*\{[^}]*position:\s*absolute\s*!important/.test(css)) {
+    failures.push('.sr-only must set position: absolute !important');
+}
+if (!/\.sr-only\s*\{[^}]*clip-path:\s*inset\(50%\)\s*!important/.test(css)) {
+    failures.push('.sr-only must use the standard clip-path');
+}
+if (!/\.not-sr-only\s*\{[^}]*position:\s*static\s*!important/.test(css)) {
+    failures.push('.not-sr-only must reset position');
+}
+if (!/\.sr-only-focusable:not\(:focus\):not\(:focus-within\)\s*\{[^}]*position:\s*absolute\s*!important/.test(css)) {
+    failures.push('.sr-only-focusable must be hidden until focused');
+}
+
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, 44 logical classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, 44 logical classes, 3 accessibility classes and responsive variants.`);
