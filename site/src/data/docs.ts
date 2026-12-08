@@ -58,6 +58,8 @@ const gapClasses = [
     ...spacingScales.map((scale) => `gap-y-${scale}`),
 ];
 
+const aspectClasses = ['aspect-square', 'aspect-video', 'aspect-4x3', 'aspect-21x9', 'aspect-auto'];
+
 const widthClasses = [
     'w-full',
     'w-screen',
@@ -732,6 +734,33 @@ const sizing: DocPage[] = [
 </div>`,
             },
         ],
+    }),
+    page({
+        slug: 'sizing/aspect-ratio',
+        title: 'Aspect Ratio',
+        description: 'Reserve a consistent width-to-height ratio for media, cards and placeholders.',
+        group: 'sizing',
+        order: 7,
+        intro: 'Aspect ratio utilities keep an element proportional when one dimension is constrained. Pair them with a width utility for media cards, thumbnails and video placeholders, or with a height utility when the height is fixed.',
+        classes: aspectClasses,
+        demos: [
+            {
+                title: 'Common ratios',
+                description: 'Square avatars, widescreen media and classic photo frames.',
+                code: `<div class="flex flex-wrap align-items-end gap-4 w-full">
+  <div class="w-8rem aspect-square bg-blue-500 text-white border-round flex align-items-center justify-content-center text-sm">1 / 1</div>
+  <div class="w-16rem aspect-video bg-cyan-500 text-white border-round flex align-items-center justify-content-center text-sm">16 / 9</div>
+  <div class="w-12rem aspect-4x3 bg-blue-500 text-white border-round flex align-items-center justify-content-center text-sm">4 / 3</div>
+</div>`,
+            },
+            {
+                title: 'Wide banner and auto',
+                description: 'Use aspect-auto when the content should decide the height.',
+                code: `<div class="w-full aspect-21x9 bg-blue-100 border-round flex align-items-center justify-content-center text-sm mb-3">21 / 9</div>
+<div class="w-16rem aspect-auto p-3 surface-card border-round border-1 surface-border text-sm">Content decides the height.</div>`,
+            },
+        ],
+        notes: ['The ratio needs at least one constrained axis. Pair aspect utilities with a width or height class, and use aspect-auto to remove a ratio.'],
     }),
 ];
 

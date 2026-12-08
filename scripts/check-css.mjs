@@ -35,11 +35,25 @@ for (const group of groups) {
     }
 }
 
+const aspects = [
+    ['aspect-square', '1 / 1'],
+    ['aspect-video', '16 / 9'],
+    ['aspect-4x3', '4 / 3'],
+    ['aspect-21x9', '21 / 9'],
+    ['aspect-auto', 'auto'],
+];
+
+for (const [className, value] of aspects) {
+    const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*aspect-ratio:\\s*${value.replaceAll(' ', '\\s*')}\\s*!important`);
+    if (!pattern.test(css)) failures.push(`${className} must set aspect-ratio: ${value} !important`);
+}
+
 if (!/\.sm\\:gap-0\s*\{/.test(css)) failures.push('Responsive .sm\\:gap-0 class is missing.');
+if (!/\.sm\\:aspect-square\s*\{/.test(css)) failures.push('Responsive .sm\\:aspect-square class is missing.');
 
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes plus responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios and responsive variants.`);

@@ -14,8 +14,8 @@ npm run check:docs
 
 `build-site` prints the number of HTML files, docs pages and sitemap URLs. `check-docs` validates:
 
-- 68 content pages / 67 docs routes / 69 HTML files (including 404);
-- 68 sitemap URLs and 67 search entries;
+- 69 content pages / 68 docs routes / 70 HTML files (including 404);
+- 69 sitemap URLs and 68 search entries;
 - title, description, canonical and `h1` on every non-404 page;
 - internal links and CSS assets (including the font);
 - no placeholder, old-package or competitor-brand strings;

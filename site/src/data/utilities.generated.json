@@ -3690,6 +3690,41 @@
     "responsive": false,
     "state": null
   },
+  "aspect-21x9": {
+    "declarations": [
+      "aspect-ratio: 21 / 9 !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "aspect-4x3": {
+    "declarations": [
+      "aspect-ratio: 4 / 3 !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "aspect-auto": {
+    "declarations": [
+      "aspect-ratio: auto !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "aspect-square": {
+    "declarations": [
+      "aspect-ratio: 1 / 1 !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "aspect-video": {
+    "declarations": [
+      "aspect-ratio: 16 / 9 !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
   "bg-auto": {
     "declarations": [
       "background-size: auto !important"
@@ -13653,6 +13688,41 @@
     "responsive": false,
     "state": null
   },
+  "lg:aspect-21x9": {
+    "declarations": [
+      "aspect-ratio: 21 / 9 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:aspect-4x3": {
+    "declarations": [
+      "aspect-ratio: 4 / 3 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:aspect-auto": {
+    "declarations": [
+      "aspect-ratio: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:aspect-square": {
+    "declarations": [
+      "aspect-ratio: 1 / 1 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:aspect-video": {
+    "declarations": [
+      "aspect-ratio: 16 / 9 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "lg:bg-auto": {
     "declarations": [
       "background-size: auto !important"
@@ -17814,6 +17884,41 @@
   "md:align-self-stretch": {
     "declarations": [
       "align-self: stretch !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:aspect-21x9": {
+    "declarations": [
+      "aspect-ratio: 21 / 9 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:aspect-4x3": {
+    "declarations": [
+      "aspect-ratio: 4 / 3 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:aspect-auto": {
+    "declarations": [
+      "aspect-ratio: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:aspect-square": {
+    "declarations": [
+      "aspect-ratio: 1 / 1 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:aspect-video": {
+    "declarations": [
+      "aspect-ratio: 16 / 9 !important"
     ],
     "responsive": false,
     "state": null
@@ -23025,6 +23130,41 @@
   "sm:align-self-stretch": {
     "declarations": [
       "align-self: stretch !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:aspect-21x9": {
+    "declarations": [
+      "aspect-ratio: 21 / 9 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:aspect-4x3": {
+    "declarations": [
+      "aspect-ratio: 4 / 3 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:aspect-auto": {
+    "declarations": [
+      "aspect-ratio: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:aspect-square": {
+    "declarations": [
+      "aspect-ratio: 1 / 1 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:aspect-video": {
+    "declarations": [
+      "aspect-ratio: 16 / 9 !important"
     ],
     "responsive": false,
     "state": null
@@ -28758,6 +28898,41 @@
   "xl:align-self-stretch": {
     "declarations": [
       "align-self: stretch !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:aspect-21x9": {
+    "declarations": [
+      "aspect-ratio: 21 / 9 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:aspect-4x3": {
+    "declarations": [
+      "aspect-ratio: 4 / 3 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:aspect-auto": {
+    "declarations": [
+      "aspect-ratio: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:aspect-square": {
+    "declarations": [
+      "aspect-ratio: 1 / 1 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:aspect-video": {
+    "declarations": [
+      "aspect-ratio: 16 / 9 !important"
     ],
     "responsive": false,
     "state": null

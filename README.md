@@ -51,7 +51,7 @@ The package includes compiled CSS, the light/dark themes and the Sass source und
 
 ## Documentation
 
-The public site covers 65 utility pages, installation, theming, live demos and generated class tables:
+The public site covers 66 utility pages, installation, theming, live demos and generated class tables:
 
 **https://adaleks.github.io/anywhere-flex/**
 
@@ -77,7 +77,7 @@ npm run build-lib
 | `npm run dev-site` | Start the Astro documentation site |
 | `npm run build-site` | Build the site and run `check-docs` |
 | `npm run check:docs` | Verify the existing `site/dist` build |
-| `npm run test:css` | Assert the compiled gap utilities |
+| `npm run test:css` | Assert the compiled gap and aspect utilities |
 | `npm run lint` | ESLint over `src/**/*.js` |
 | `npm run generate-changelog` | Render the release section from the open milestone |
 
