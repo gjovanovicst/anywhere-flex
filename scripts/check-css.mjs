@@ -164,6 +164,12 @@ if (!/\.focus-ring-none:focus-visible\s*\{[^}]*outline:\s*none\s*!important/.tes
 if (!/@media \(forced-colors: active\)[\s\S]*outline-color:\s*CanvasText\s*!important/.test(css)) {
     failures.push('Focus rings must use CanvasText in forced-colors mode');
 }
+if (!/@media \(prefers-reduced-motion: reduce\)[\s\S]*animation-duration:\s*0\.01ms\s*!important/.test(css)) {
+    failures.push('Reduced-motion media block must collapse animation durations');
+}
+if (!/@media \(prefers-reduced-motion: reduce\)[\s\S]*transition-duration:\s*0\.01ms\s*!important/.test(css)) {
+    failures.push('Reduced-motion media block must collapse transition durations');
+}
 
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
