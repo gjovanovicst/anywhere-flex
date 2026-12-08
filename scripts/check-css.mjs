@@ -91,15 +91,50 @@ if (!/\.line-clamp-none\s*\{[^}]*line-clamp:\s*unset\s*!important/.test(css)) {
     failures.push('.line-clamp-none must reset line-clamp');
 }
 
+const logicalSpacing = [
+    ['m-inline', 'margin-inline'],
+    ['m-block', 'margin-block'],
+    ['p-inline', 'padding-inline'],
+    ['p-block', 'padding-block'],
+];
+const logicalInsets = [
+    ['inset-inline', 'inset-inline'],
+    ['inset-block', 'inset-block'],
+];
+const insetValues = [
+    ['0', '0'],
+    ['50', '50%'],
+    ['100', '100%'],
+    ['auto', 'auto'],
+];
+
+for (const [prefix, prop] of logicalSpacing) {
+    for (const [scale, value] of scales) {
+        const className = `${prefix}-${scale}`;
+        const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*${prop}:\\s*${value.replace('.', '\\.')}\\s*!important`);
+        if (!pattern.test(css)) failures.push(`${className} must set ${prop}: ${value} !important`);
+    }
+}
+
+for (const [prefix, prop] of logicalInsets) {
+    for (const [scale, value] of insetValues) {
+        const className = `${prefix}-${scale}`;
+        const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*${prop}:\\s*${value}\\s*!important`);
+        if (!pattern.test(css)) failures.push(`${className} must set ${prop}: ${value} !important`);
+    }
+}
+
 if (!/\.sm\\:gap-0\s*\{/.test(css)) failures.push('Responsive .sm\\:gap-0 class is missing.');
 if (!/\.sm\\:aspect-square\s*\{/.test(css)) failures.push('Responsive .sm\\:aspect-square class is missing.');
 if (!/\.sm\\:object-cover\s*\{/.test(css)) failures.push('Responsive .sm\\:object-cover class is missing.');
 if (!/\.sm\\:line-clamp-2\s*\{/.test(css)) failures.push('Responsive .sm\\:line-clamp-2 class is missing.');
 if (!/\.sm\\:truncate\s*\{/.test(css)) failures.push('Responsive .sm\\:truncate class is missing.');
+if (!/\.sm\\:m-inline-0\s*\{/.test(css)) failures.push('Responsive .sm\\:m-inline-0 class is missing.');
+if (!/\.sm\\:inset-inline-0\s*\{/.test(css)) failures.push('Responsive .sm\\:inset-inline-0 class is missing.');
 
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, 44 logical classes and responsive variants.`);

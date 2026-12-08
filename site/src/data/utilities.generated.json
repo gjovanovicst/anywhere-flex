@@ -13049,6 +13049,62 @@
     "responsive": true,
     "state": null
   },
+  "inset-block-0": {
+    "declarations": [
+      "inset-block: 0 !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "inset-block-100": {
+    "declarations": [
+      "inset-block: 100% !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "inset-block-50": {
+    "declarations": [
+      "inset-block: 50% !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "inset-block-auto": {
+    "declarations": [
+      "inset-block: auto !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "inset-inline-0": {
+    "declarations": [
+      "inset-inline: 0 !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "inset-inline-100": {
+    "declarations": [
+      "inset-inline: 100% !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "inset-inline-50": {
+    "declarations": [
+      "inset-inline: 50% !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "inset-inline-auto": {
+    "declarations": [
+      "inset-inline: auto !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
   "justify-content-around": {
     "declarations": [
       "justify-content: space-around !important"
@@ -15069,6 +15125,62 @@
     "responsive": false,
     "state": null
   },
+  "lg:inset-block-0": {
+    "declarations": [
+      "inset-block: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:inset-block-100": {
+    "declarations": [
+      "inset-block: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:inset-block-50": {
+    "declarations": [
+      "inset-block: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:inset-block-auto": {
+    "declarations": [
+      "inset-block: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:inset-inline-0": {
+    "declarations": [
+      "inset-inline: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:inset-inline-100": {
+    "declarations": [
+      "inset-inline: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:inset-inline-50": {
+    "declarations": [
+      "inset-inline: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:inset-inline-auto": {
+    "declarations": [
+      "inset-inline: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "lg:justify-content-around": {
     "declarations": [
       "justify-content: space-around !important"
@@ -15281,6 +15393,132 @@
   "lg:m-auto": {
     "declarations": [
       "margin: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-0": {
+    "declarations": [
+      "margin-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-1": {
+    "declarations": [
+      "margin-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-2": {
+    "declarations": [
+      "margin-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-3": {
+    "declarations": [
+      "margin-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-4": {
+    "declarations": [
+      "margin-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-5": {
+    "declarations": [
+      "margin-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-6": {
+    "declarations": [
+      "margin-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-7": {
+    "declarations": [
+      "margin-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-block-8": {
+    "declarations": [
+      "margin-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-0": {
+    "declarations": [
+      "margin-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-1": {
+    "declarations": [
+      "margin-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-2": {
+    "declarations": [
+      "margin-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-3": {
+    "declarations": [
+      "margin-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-4": {
+    "declarations": [
+      "margin-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-5": {
+    "declarations": [
+      "margin-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-6": {
+    "declarations": [
+      "margin-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-7": {
+    "declarations": [
+      "margin-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:m-inline-8": {
+    "declarations": [
+      "margin-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -16141,6 +16379,132 @@
   "lg:p-8": {
     "declarations": [
       "padding: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-0": {
+    "declarations": [
+      "padding-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-1": {
+    "declarations": [
+      "padding-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-2": {
+    "declarations": [
+      "padding-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-3": {
+    "declarations": [
+      "padding-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-4": {
+    "declarations": [
+      "padding-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-5": {
+    "declarations": [
+      "padding-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-6": {
+    "declarations": [
+      "padding-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-7": {
+    "declarations": [
+      "padding-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-block-8": {
+    "declarations": [
+      "padding-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-0": {
+    "declarations": [
+      "padding-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-1": {
+    "declarations": [
+      "padding-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-2": {
+    "declarations": [
+      "padding-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-3": {
+    "declarations": [
+      "padding-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-4": {
+    "declarations": [
+      "padding-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-5": {
+    "declarations": [
+      "padding-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-6": {
+    "declarations": [
+      "padding-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-7": {
+    "declarations": [
+      "padding-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:p-inline-8": {
+    "declarations": [
+      "padding-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -17448,6 +17812,132 @@
   "m-auto": {
     "declarations": [
       "margin: auto !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-0": {
+    "declarations": [
+      "margin-block: 0rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-1": {
+    "declarations": [
+      "margin-block: 0.25rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-2": {
+    "declarations": [
+      "margin-block: 0.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-3": {
+    "declarations": [
+      "margin-block: 1rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-4": {
+    "declarations": [
+      "margin-block: 1.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-5": {
+    "declarations": [
+      "margin-block: 2rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-6": {
+    "declarations": [
+      "margin-block: 3rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-7": {
+    "declarations": [
+      "margin-block: 4rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-block-8": {
+    "declarations": [
+      "margin-block: 5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-0": {
+    "declarations": [
+      "margin-inline: 0rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-1": {
+    "declarations": [
+      "margin-inline: 0.25rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-2": {
+    "declarations": [
+      "margin-inline: 0.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-3": {
+    "declarations": [
+      "margin-inline: 1rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-4": {
+    "declarations": [
+      "margin-inline: 1.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-5": {
+    "declarations": [
+      "margin-inline: 2rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-6": {
+    "declarations": [
+      "margin-inline: 3rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-7": {
+    "declarations": [
+      "margin-inline: 4rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "m-inline-8": {
+    "declarations": [
+      "margin-inline: 5rem !important"
     ],
     "responsive": true,
     "state": null
@@ -19528,6 +20018,62 @@
     "responsive": false,
     "state": null
   },
+  "md:inset-block-0": {
+    "declarations": [
+      "inset-block: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:inset-block-100": {
+    "declarations": [
+      "inset-block: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:inset-block-50": {
+    "declarations": [
+      "inset-block: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:inset-block-auto": {
+    "declarations": [
+      "inset-block: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:inset-inline-0": {
+    "declarations": [
+      "inset-inline: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:inset-inline-100": {
+    "declarations": [
+      "inset-inline: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:inset-inline-50": {
+    "declarations": [
+      "inset-inline: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:inset-inline-auto": {
+    "declarations": [
+      "inset-inline: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "md:justify-content-around": {
     "declarations": [
       "justify-content: space-around !important"
@@ -19740,6 +20286,132 @@
   "md:m-auto": {
     "declarations": [
       "margin: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-0": {
+    "declarations": [
+      "margin-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-1": {
+    "declarations": [
+      "margin-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-2": {
+    "declarations": [
+      "margin-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-3": {
+    "declarations": [
+      "margin-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-4": {
+    "declarations": [
+      "margin-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-5": {
+    "declarations": [
+      "margin-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-6": {
+    "declarations": [
+      "margin-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-7": {
+    "declarations": [
+      "margin-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-block-8": {
+    "declarations": [
+      "margin-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-0": {
+    "declarations": [
+      "margin-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-1": {
+    "declarations": [
+      "margin-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-2": {
+    "declarations": [
+      "margin-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-3": {
+    "declarations": [
+      "margin-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-4": {
+    "declarations": [
+      "margin-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-5": {
+    "declarations": [
+      "margin-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-6": {
+    "declarations": [
+      "margin-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-7": {
+    "declarations": [
+      "margin-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:m-inline-8": {
+    "declarations": [
+      "margin-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -20600,6 +21272,132 @@
   "md:p-8": {
     "declarations": [
       "padding: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-0": {
+    "declarations": [
+      "padding-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-1": {
+    "declarations": [
+      "padding-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-2": {
+    "declarations": [
+      "padding-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-3": {
+    "declarations": [
+      "padding-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-4": {
+    "declarations": [
+      "padding-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-5": {
+    "declarations": [
+      "padding-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-6": {
+    "declarations": [
+      "padding-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-7": {
+    "declarations": [
+      "padding-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-block-8": {
+    "declarations": [
+      "padding-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-0": {
+    "declarations": [
+      "padding-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-1": {
+    "declarations": [
+      "padding-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-2": {
+    "declarations": [
+      "padding-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-3": {
+    "declarations": [
+      "padding-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-4": {
+    "declarations": [
+      "padding-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-5": {
+    "declarations": [
+      "padding-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-6": {
+    "declarations": [
+      "padding-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-7": {
+    "declarations": [
+      "padding-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:p-inline-8": {
+    "declarations": [
+      "padding-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -22523,6 +23321,132 @@
   "p-8": {
     "declarations": [
       "padding: 5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-0": {
+    "declarations": [
+      "padding-block: 0rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-1": {
+    "declarations": [
+      "padding-block: 0.25rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-2": {
+    "declarations": [
+      "padding-block: 0.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-3": {
+    "declarations": [
+      "padding-block: 1rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-4": {
+    "declarations": [
+      "padding-block: 1.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-5": {
+    "declarations": [
+      "padding-block: 2rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-6": {
+    "declarations": [
+      "padding-block: 3rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-7": {
+    "declarations": [
+      "padding-block: 4rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-block-8": {
+    "declarations": [
+      "padding-block: 5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-0": {
+    "declarations": [
+      "padding-inline: 0rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-1": {
+    "declarations": [
+      "padding-inline: 0.25rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-2": {
+    "declarations": [
+      "padding-inline: 0.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-3": {
+    "declarations": [
+      "padding-inline: 1rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-4": {
+    "declarations": [
+      "padding-inline: 1.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-5": {
+    "declarations": [
+      "padding-inline: 2rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-6": {
+    "declarations": [
+      "padding-inline: 3rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-7": {
+    "declarations": [
+      "padding-inline: 4rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "p-inline-8": {
+    "declarations": [
+      "padding-inline: 5rem !important"
     ],
     "responsive": true,
     "state": null
@@ -25055,6 +25979,62 @@
     "responsive": false,
     "state": null
   },
+  "sm:inset-block-0": {
+    "declarations": [
+      "inset-block: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:inset-block-100": {
+    "declarations": [
+      "inset-block: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:inset-block-50": {
+    "declarations": [
+      "inset-block: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:inset-block-auto": {
+    "declarations": [
+      "inset-block: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:inset-inline-0": {
+    "declarations": [
+      "inset-inline: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:inset-inline-100": {
+    "declarations": [
+      "inset-inline: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:inset-inline-50": {
+    "declarations": [
+      "inset-inline: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:inset-inline-auto": {
+    "declarations": [
+      "inset-inline: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "sm:justify-content-around": {
     "declarations": [
       "justify-content: space-around !important"
@@ -25267,6 +26247,132 @@
   "sm:m-auto": {
     "declarations": [
       "margin: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-0": {
+    "declarations": [
+      "margin-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-1": {
+    "declarations": [
+      "margin-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-2": {
+    "declarations": [
+      "margin-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-3": {
+    "declarations": [
+      "margin-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-4": {
+    "declarations": [
+      "margin-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-5": {
+    "declarations": [
+      "margin-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-6": {
+    "declarations": [
+      "margin-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-7": {
+    "declarations": [
+      "margin-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-block-8": {
+    "declarations": [
+      "margin-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-0": {
+    "declarations": [
+      "margin-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-1": {
+    "declarations": [
+      "margin-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-2": {
+    "declarations": [
+      "margin-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-3": {
+    "declarations": [
+      "margin-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-4": {
+    "declarations": [
+      "margin-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-5": {
+    "declarations": [
+      "margin-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-6": {
+    "declarations": [
+      "margin-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-7": {
+    "declarations": [
+      "margin-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:m-inline-8": {
+    "declarations": [
+      "margin-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -26127,6 +27233,132 @@
   "sm:p-8": {
     "declarations": [
       "padding: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-0": {
+    "declarations": [
+      "padding-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-1": {
+    "declarations": [
+      "padding-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-2": {
+    "declarations": [
+      "padding-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-3": {
+    "declarations": [
+      "padding-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-4": {
+    "declarations": [
+      "padding-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-5": {
+    "declarations": [
+      "padding-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-6": {
+    "declarations": [
+      "padding-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-7": {
+    "declarations": [
+      "padding-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-block-8": {
+    "declarations": [
+      "padding-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-0": {
+    "declarations": [
+      "padding-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-1": {
+    "declarations": [
+      "padding-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-2": {
+    "declarations": [
+      "padding-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-3": {
+    "declarations": [
+      "padding-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-4": {
+    "declarations": [
+      "padding-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-5": {
+    "declarations": [
+      "padding-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-6": {
+    "declarations": [
+      "padding-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-7": {
+    "declarations": [
+      "padding-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:p-inline-8": {
+    "declarations": [
+      "padding-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -31015,6 +32247,62 @@
     "responsive": false,
     "state": null
   },
+  "xl:inset-block-0": {
+    "declarations": [
+      "inset-block: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:inset-block-100": {
+    "declarations": [
+      "inset-block: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:inset-block-50": {
+    "declarations": [
+      "inset-block: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:inset-block-auto": {
+    "declarations": [
+      "inset-block: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:inset-inline-0": {
+    "declarations": [
+      "inset-inline: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:inset-inline-100": {
+    "declarations": [
+      "inset-inline: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:inset-inline-50": {
+    "declarations": [
+      "inset-inline: 50% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:inset-inline-auto": {
+    "declarations": [
+      "inset-inline: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "xl:justify-content-around": {
     "declarations": [
       "justify-content: space-around !important"
@@ -31227,6 +32515,132 @@
   "xl:m-auto": {
     "declarations": [
       "margin: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-0": {
+    "declarations": [
+      "margin-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-1": {
+    "declarations": [
+      "margin-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-2": {
+    "declarations": [
+      "margin-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-3": {
+    "declarations": [
+      "margin-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-4": {
+    "declarations": [
+      "margin-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-5": {
+    "declarations": [
+      "margin-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-6": {
+    "declarations": [
+      "margin-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-7": {
+    "declarations": [
+      "margin-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-block-8": {
+    "declarations": [
+      "margin-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-0": {
+    "declarations": [
+      "margin-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-1": {
+    "declarations": [
+      "margin-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-2": {
+    "declarations": [
+      "margin-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-3": {
+    "declarations": [
+      "margin-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-4": {
+    "declarations": [
+      "margin-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-5": {
+    "declarations": [
+      "margin-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-6": {
+    "declarations": [
+      "margin-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-7": {
+    "declarations": [
+      "margin-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:m-inline-8": {
+    "declarations": [
+      "margin-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -32087,6 +33501,132 @@
   "xl:p-8": {
     "declarations": [
       "padding: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-0": {
+    "declarations": [
+      "padding-block: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-1": {
+    "declarations": [
+      "padding-block: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-2": {
+    "declarations": [
+      "padding-block: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-3": {
+    "declarations": [
+      "padding-block: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-4": {
+    "declarations": [
+      "padding-block: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-5": {
+    "declarations": [
+      "padding-block: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-6": {
+    "declarations": [
+      "padding-block: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-7": {
+    "declarations": [
+      "padding-block: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-block-8": {
+    "declarations": [
+      "padding-block: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-0": {
+    "declarations": [
+      "padding-inline: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-1": {
+    "declarations": [
+      "padding-inline: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-2": {
+    "declarations": [
+      "padding-inline: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-3": {
+    "declarations": [
+      "padding-inline: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-4": {
+    "declarations": [
+      "padding-inline: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-5": {
+    "declarations": [
+      "padding-inline: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-6": {
+    "declarations": [
+      "padding-inline: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-7": {
+    "declarations": [
+      "padding-inline: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:p-inline-8": {
+    "declarations": [
+      "padding-inline: 5rem !important"
     ],
     "responsive": false,
     "state": null
