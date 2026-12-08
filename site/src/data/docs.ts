@@ -136,9 +136,9 @@ const layout: DocPage[] = [
                 title: 'Block vs inline',
                 description: 'Block elements take the full row; inline elements sit next to each other.',
                 code: `<div class="w-full">
-  <div class="block p-2 mb-2 bg-blue-100 border-round">block</div>
-  <span class="inline p-2 bg-green-100 border-round">inline</span>
-  <span class="inline p-2 bg-green-100 border-round">inline</span>
+  <div class="block p-2 mb-2 bg-blue-100 text-gray-900 border-round">block</div>
+  <span class="inline p-2 bg-green-100 text-gray-900 border-round">inline</span>
+  <span class="inline p-2 bg-green-100 text-gray-900 border-round">inline</span>
 </div>`,
             },
             {
@@ -1322,10 +1322,10 @@ const effects: DocPage[] = [
             {
                 title: 'Opacity steps',
                 code: `<div class="flex flex-wrap">
-  <div class="w-6rem h-6rem m-2 bg-blue-500 border-round flex align-items-center justify-content-center text-white font-bold opacity-100">100%</div>
-  <div class="w-6rem h-6rem m-2 bg-blue-500 border-round flex align-items-center justify-content-center text-white font-bold opacity-70">70%</div>
-  <div class="w-6rem h-6rem m-2 bg-blue-500 border-round flex align-items-center justify-content-center text-white font-bold opacity-40">40%</div>
-  <div class="w-6rem h-6rem m-2 bg-blue-500 border-round flex align-items-center justify-content-center text-white font-bold opacity-10">10%</div>
+  <div class="text-center m-2"><div class="w-6rem h-4rem bg-blue-500 border-round opacity-100"></div><span class="text-sm font-semibold">100%</span></div>
+  <div class="text-center m-2"><div class="w-6rem h-4rem bg-blue-500 border-round opacity-70"></div><span class="text-sm font-semibold">70%</span></div>
+  <div class="text-center m-2"><div class="w-6rem h-4rem bg-blue-500 border-round opacity-40"></div><span class="text-sm font-semibold">40%</span></div>
+  <div class="text-center m-2"><div class="w-6rem h-4rem bg-blue-500 border-round opacity-10"></div><span class="text-sm font-semibold">10%</span></div>
 </div>`,
             },
         ],
@@ -1345,7 +1345,7 @@ const transitions: DocPage[] = [
             {
                 title: 'Hover transition',
                 code: `<div class="flex flex-wrap">
-  <div class="w-8rem h-6rem m-2 bg-blue-500 border-round transition-colors transition-duration-300 hover:bg-cyan-500"></div>
+  <div class="w-8rem h-6rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-300 hover:bg-cyan-800"></div>
   <div class="w-8rem h-6rem m-2 bg-blue-500 border-round transition-none hover:bg-cyan-500"></div>
 </div>`,
             },
@@ -1364,9 +1364,9 @@ const transitions: DocPage[] = [
             {
                 title: 'Durations',
                 code: `<div class="flex flex-wrap">
-  <div class="w-8rem h-5rem m-2 bg-blue-500 border-round transition-colors transition-duration-100 hover:bg-cyan-500">100ms</div>
-  <div class="w-8rem h-5rem m-2 bg-blue-500 border-round transition-colors transition-duration-300 hover:bg-cyan-500">300ms</div>
-  <div class="w-8rem h-5rem m-2 bg-blue-500 border-round transition-colors transition-duration-1000 hover:bg-cyan-500">1000ms</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-100 hover:bg-cyan-800">100ms</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-300 hover:bg-cyan-800">300ms</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-1000 hover:bg-cyan-800">1000ms</div>
 </div>`,
             },
         ],
@@ -1383,8 +1383,8 @@ const transitions: DocPage[] = [
             {
                 title: 'Curves',
                 code: `<div class="flex flex-wrap">
-  <div class="w-8rem h-5rem m-2 bg-blue-500 border-round transition-colors transition-duration-500 transition-linear hover:bg-cyan-500">linear</div>
-  <div class="w-8rem h-5rem m-2 bg-blue-500 border-round transition-colors transition-duration-500 transition-ease-out hover:bg-cyan-500">ease-out</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-500 transition-linear hover:bg-cyan-800">linear</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-500 transition-ease-out hover:bg-cyan-800">ease-out</div>
 </div>`,
             },
         ],
@@ -1401,8 +1401,8 @@ const transitions: DocPage[] = [
             {
                 title: 'Staggered cards',
                 code: `<div class="flex flex-wrap">
-  <div class="w-8rem h-5rem m-2 bg-blue-500 border-round transition-colors transition-duration-300 transition-delay-100 hover:bg-cyan-500">100ms</div>
-  <div class="w-8rem h-5rem m-2 bg-blue-500 border-round transition-colors transition-duration-300 transition-delay-300 hover:bg-cyan-500">300ms</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-300 transition-delay-100 hover:bg-cyan-800">100ms</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round transition-colors transition-duration-300 transition-delay-300 hover:bg-cyan-800">300ms</div>
 </div>`,
             },
         ],
@@ -1422,9 +1422,9 @@ const animations: DocPage[] = [
             {
                 title: 'Entrance animations',
                 code: `<div class="flex flex-wrap">
-  <div class="w-8rem h-6rem m-2 bg-blue-500 border-round fadein">fadein</div>
-  <div class="w-8rem h-6rem m-2 bg-cyan-500 border-round fadeinup">fadeinup</div>
-  <div class="w-8rem h-6rem m-2 bg-blue-500 border-round scalein">scalein</div>
+  <div class="w-8rem h-6rem m-2 bg-blue-700 text-white border-round fadein">fadein</div>
+  <div class="w-8rem h-6rem m-2 bg-cyan-800 text-white border-round fadeinup">fadeinup</div>
+  <div class="w-8rem h-6rem m-2 bg-blue-700 text-white border-round scalein">scalein</div>
 </div>`,
             },
         ],
@@ -1441,7 +1441,7 @@ const animations: DocPage[] = [
         demos: [
             {
                 title: 'Duration',
-                code: `<div class="w-8rem h-6rem bg-blue-500 border-round fadein animation-duration-1000 flex align-items-center justify-content-center text-white font-bold">1000ms</div>`,
+                code: `<div class="w-8rem h-6rem bg-blue-700 text-white border-round fadein animation-duration-1000 flex align-items-center justify-content-center text-white font-bold">1000ms</div>`,
             },
         ],
     }),
@@ -1457,7 +1457,7 @@ const animations: DocPage[] = [
             {
                 title: 'Stagger',
                 code: `<div class="flex flex-wrap">
-  <div class="w-8rem h-6rem m-2 bg-blue-500 border-round fadein animation-delay-100"></div>
+  <div class="w-8rem h-6rem m-2 bg-blue-700 text-white border-round fadein animation-delay-100"></div>
   <div class="w-8rem h-6rem m-2 bg-cyan-500 border-round fadein animation-delay-300"></div>
 </div>`,
             },
@@ -1474,7 +1474,7 @@ const animations: DocPage[] = [
         demos: [
             {
                 title: 'Repeat twice',
-                code: `<div class="w-8rem h-6rem bg-blue-500 border-round fadein animation-duration-500 animation-iteration-2"></div>`,
+                code: `<div class="w-8rem h-6rem bg-blue-700 text-white border-round fadein animation-duration-500 animation-iteration-2"></div>`,
             },
         ],
     }),
@@ -1489,7 +1489,7 @@ const animations: DocPage[] = [
         demos: [
             {
                 title: 'Ease out',
-                code: `<div class="w-8rem h-6rem bg-blue-500 border-round fadein animation-duration-500 animation-ease-out"></div>`,
+                code: `<div class="w-8rem h-6rem bg-blue-700 text-white border-round fadein animation-duration-500 animation-ease-out"></div>`,
             },
         ],
     }),
@@ -1504,7 +1504,7 @@ const animations: DocPage[] = [
         demos: [
             {
                 title: 'Fill forwards',
-                code: `<div class="w-8rem h-6rem bg-blue-500 border-round fadein animation-duration-500 animation-fill-forwards"></div>`,
+                code: `<div class="w-8rem h-6rem bg-blue-700 text-white border-round fadein animation-duration-500 animation-fill-forwards"></div>`,
             },
         ],
     }),
@@ -1557,8 +1557,8 @@ const transforms: DocPage[] = [
             {
                 title: 'Rotate',
                 code: `<div class="flex align-items-center">
-  <div class="w-6rem h-6rem m-2 bg-blue-500 border-round flex align-items-center justify-content-center text-white font-bold rotate-45">45</div>
-  <div class="w-6rem h-6rem m-2 bg-cyan-500 border-round flex align-items-center justify-content-center text-white font-bold rotate-90">90</div>
+  <div class="w-6rem h-6rem m-2 bg-blue-700 border-round flex align-items-center justify-content-center text-white font-bold rotate-45">45</div>
+  <div class="w-6rem h-6rem m-2 bg-cyan-800 border-round flex align-items-center justify-content-center text-white font-bold rotate-90">90</div>
 </div>`,
             },
         ],
@@ -1645,8 +1645,8 @@ const interactivity: DocPage[] = [
             {
                 title: 'Selection',
                 code: `<div class="w-full">
-  <div class="select-none p-2 bg-blue-100 border-round mb-2">This text cannot be selected.</div>
-  <div class="select-all p-2 bg-cyan-100 border-round">Click once to select everything.</div>
+  <div class="select-none p-2 bg-blue-100 text-gray-900 border-round mb-2">This text cannot be selected.</div>
+  <div class="select-all p-2 bg-cyan-100 text-gray-900 border-round">Click once to select everything.</div>
 </div>`,
             },
         ],

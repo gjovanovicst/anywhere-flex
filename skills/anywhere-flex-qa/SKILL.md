@@ -30,7 +30,7 @@ npm run test:e2e
 npm run test:lighthouse
 ```
 
-The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. The same suite runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. Lighthouse audits the home page and two content pages; accessibility/SEO/performance are blocking and best practices are a warning. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
+The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. The same suite runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. The full route sweep covers the home page and all 74 documentation routes at desktop width in both light and dark themes. The text-color reference intentionally renders low-contrast utilities, so its `color-contrast` rule is the only documented exception. Lighthouse audits the home page and two content pages; accessibility/SEO/performance are blocking and best practices are a warning. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
 
 ## Production base path
 
