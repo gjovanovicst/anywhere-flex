@@ -101,6 +101,7 @@ On PowerShell use `$env:GITHUB_TOKEN = gh auth token` before the command.
 - `changelog:unreleased` updates the `## [Unreleased]` section.
 - `generate-changelog` renders the dated release section.
 - Release checklist: close the milestone, run the release script, review `CHANGELOG.md`, tag, create the GitHub release, publish npm only if the package changed.
+- `.github/workflows/release.yml` handles tag-driven publishing with npm provenance; `NPM_TOKEN` is a repository secret and `dry_run` defaults to true for manual runs.
 
 ## Environment notes (Windows)
 

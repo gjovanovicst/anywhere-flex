@@ -1,0 +1,134 @@
+name: Release
+
+on:
+    push:
+        tags: ['v*']
+    workflow_dispatch:
+        inputs:
+            version:
+                description: Version without the v prefix (for example 1.3.0)
+                required: true
+                type: string
+            dry_run:
+                description: Build and validate without publishing
+                required: true
+                default: true
+                type: boolean
+
+permissions:
+    contents: write
+    id-token: write
+
+jobs:
+    release:
+        name: Build, publish and release
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  registry-url: https://registry.npmjs.org
+                  cache: npm
+                  cache-dependency-path: |
+                      package-lock.json
+                      site/package-lock.json
+
+            - name: Resolve version
+              shell: bash
+              run: |
+                  INPUT_VERSION="${{ inputs.version }}"
+                  if [ -n "$INPUT_VERSION" ]; then
+                    VERSION="${INPUT_VERSION#v}"
+                    TAG="v${VERSION}"
+                    DRY_RUN="${{ inputs.dry_run }}"
+                  else
+                    TAG="${GITHUB_REF_NAME}"
+                    VERSION="${TAG#v}"
+                    DRY_RUN="false"
+                  fi
+                  if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                    echo "Invalid version: $VERSION" >&2
+                    exit 1
+                  fi
+                  PACKAGE_VERSION=$(node -p "require('./package.json').version")
+                  if [ "$PACKAGE_VERSION" != "$VERSION" ]; then
+                    echo "package.json is $PACKAGE_VERSION but release is $VERSION" >&2
+                    exit 1
+                  fi
+                  echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+                  echo "TAG=$TAG" >> "$GITHUB_ENV"
+                  echo "DRY_RUN=$DRY_RUN" >> "$GITHUB_ENV"
+
+            - name: Install library dependencies
+              run: npm ci --ignore-scripts
+
+            - name: Install site dependencies
+              run: npm ci --prefix site
+
+            - name: Build and verify library
+              run: npm run build-lib
+
+            - name: Verify utility CSS
+              run: npm run test:css
+
+            - name: Verify class snapshot
+              run: npm run test:snapshot
+
+            - name: Build and verify documentation
+              run: npm run build-site
+              env:
+                  PUBLIC_BASE_PATH: /anywhere-flex/
+
+            - name: Check for duplicate npm version
+              shell: bash
+              run: |
+                  if npm view "@anywhere-ui/flex@${VERSION}" version >/dev/null 2>&1; then
+                    echo "@anywhere-ui/flex@${VERSION} already exists on npm" >&2
+                    if [ "$DRY_RUN" != "true" ]; then exit 1; fi
+                  fi
+
+            - name: Check for duplicate GitHub release
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  if gh release view "$TAG" >/dev/null 2>&1; then
+                    echo "GitHub release $TAG already exists" >&2
+                    if [ "$DRY_RUN" != "true" ]; then exit 1; fi
+                  fi
+
+            - name: Publish to npm
+              if: env.DRY_RUN != 'true'
+              working-directory: dist/lib
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+              run: npm publish --access public --provenance
+
+            - name: Create GitHub release
+              if: env.DRY_RUN != 'true'
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  node scripts/extract-release-notes.mjs "$VERSION" release-notes.md
+                  if [ "${{ github.event_name }}" = "push" ]; then
+                    gh release create "$TAG" --verify-tag --title "AnywhereFlex $VERSION" --notes-file release-notes.md
+                  else
+                    gh release create "$TAG" --target "$GITHUB_SHA" --title "AnywhereFlex $VERSION" --notes-file release-notes.md
+                  fi
+
+            - name: Summarize
+              shell: bash
+              run: |
+                  {
+                    echo "### AnywhereFlex $VERSION"
+                    echo ""
+                    echo "- Tag: \`$TAG\`"
+                    echo "- Dry run: \`$DRY_RUN\`"
+                    echo "- npm publish: $([ "$DRY_RUN" = "true" ] && echo skipped || echo 'provenance publish')"
+                    echo "- GitHub release: $([ "$DRY_RUN" = "true" ] && echo skipped || echo created)"
+                  } >> "$GITHUB_STEP_SUMMARY"

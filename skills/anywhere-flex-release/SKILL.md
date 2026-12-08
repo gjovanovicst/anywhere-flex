@@ -44,16 +44,23 @@ Use `npm run changelog:unreleased -- --dry-run` to preview.
    GITHUB_TOKEN=$(gh auth token) npm run generate-changelog
    ```
 3. Review `CHANGELOG.md` and the generated date.
-4. Commit the changelog, tag the version, push the tag and create the GitHub release:
+4. Commit the changelog and merge it before tagging.
+5. Run the **Release** GitHub Actions workflow, or push the tag manually:
    ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.3.0
+   git push origin v1.3.0
    ```
-   Extract the `## [v1.1.0]` section from `CHANGELOG.md` into a temporary notes file, review it, then:
-   ```bash
-   gh release create v1.1.0 --notes-file release-notes.md
-   ```
-5. Publish npm only if the library package changed.
+   The workflow verifies the package version, builds/tests, checks for duplicate npm/GitHub releases, publishes with provenance, and creates the GitHub release from the generated changelog section.
+6. For a manual dry run, use **Run workflow** with the version and `dry_run: true`.
+7. Publish npm only if the library package changed.
+
+## Release workflow setup
+
+- Add a repository secret `NPM_TOKEN` with publish rights to `@anywhere-ui/flex`.
+- Keep `id-token: write` enabled for npm provenance.
+- The workflow is tag-driven (`v*`) or manual with a version input.
+- Manual runs default to `dry_run: true`.
+- Do not run two releases for the same version; the workflow rejects duplicates.
 
 ## Guardrails
 

@@ -24,7 +24,8 @@
         "test:lighthouse": "npm --prefix site run test:lighthouse",
         "snapshot:update": "node scripts/check-class-snapshot.mjs --update",
         "changelog:unreleased": "node scripts/changelog-unreleased.mjs",
-        "generate-changelog": "node scripts/changelog-unreleased.mjs --release"
+        "generate-changelog": "node scripts/changelog-unreleased.mjs --release",
+        "release:notes": "node scripts/extract-release-notes.mjs"
     },
     "keywords": [
         "grid",

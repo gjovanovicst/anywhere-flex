@@ -116,6 +116,8 @@ GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased
 GITHUB_TOKEN=$(gh auth token) npm run generate-changelog
 ```
 
+Tag-driven publishing is handled by `.github/workflows/release.yml`. The workflow needs an `NPM_TOKEN` repository secret with publish rights to `@anywhere-ui/flex`; `id-token: write` is already declared for npm provenance. Use **Run workflow** with `dry_run: true` to validate a version before publishing.
+
 See [CHANGELOG.md](CHANGELOG.md). Do not edit it by hand.
 
 ## AI-assisted development
