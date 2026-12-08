@@ -2157,3 +2157,9 @@ select.inputfield {
         transition-duration: 0.01ms !important;
     }
 }
+
+@media (forced-colors: active) {
+    .site-header {
+        border-bottom: 1px solid CanvasText !important;
+    }
+}
