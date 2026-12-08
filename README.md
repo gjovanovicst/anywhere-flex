@@ -101,7 +101,7 @@ npm run build-lib
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Every release-note-worthy change needs an issue in the open milestone; the changelog is generated from closed issues.
 
 - [Roadmap](ROADMAP.md)
-- [1.2.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/3)
+- [1.3.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/4)
 - [Governance](GOVERNANCE.md)
 - [Maintainers](MAINTAINERS.md)
 - [Support](SUPPORT.md)
@@ -127,6 +127,8 @@ The repository includes [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), GitHub C
 - `skills/anywhere-flex-qa` — build, links, accessibility and responsive checks
 
 AI tools must follow the same PR, verification and approval rules as human contributors.
+
+Machine-readable documentation is available at `/llms.txt` and `/llms-full.txt` after a build.
 
 ## License
 
