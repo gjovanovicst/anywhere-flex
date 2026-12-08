@@ -81,6 +81,7 @@ npm run build-lib
 | `npm run test:snapshot` | Check the compiled class list against the committed snapshot |
 | `npm run snapshot:update` | Update the class snapshot after an intentional class change |
 | `npm run test:e2e` | Run the Playwright and axe layout checks |
+| `npm run test:lighthouse` | Run the Lighthouse performance and accessibility budgets |
 | `npm run generate-changelog` | Render the release section from the open milestone |
 
 ## Repository layout

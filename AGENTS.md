@@ -56,6 +56,7 @@ npm run build-lib
 npm run test:css
 npm run test:snapshot
 npm run test:e2e
+npm run test:lighthouse
 ```
 
 Changelog and release helpers:
