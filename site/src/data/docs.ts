@@ -52,6 +52,12 @@ const marginClasses = [
     ),
 ];
 
+const gapClasses = [
+    ...spacingScales.map((scale) => `gap-${scale}`),
+    ...spacingScales.map((scale) => `gap-x-${scale}`),
+    ...spacingScales.map((scale) => `gap-y-${scale}`),
+];
+
 const widthClasses = [
     'w-full',
     'w-screen',
@@ -565,6 +571,42 @@ const spacing: DocPage[] = [
             },
         ],
         notes: ['Negative margins use a leading dash, for example `-mt-2`. Auto margins are available for every direction.'],
+    }),
+    page({
+        slug: 'spacing/gap',
+        title: 'Gap',
+        description: 'Set the space between flex and grid items with gap, row-gap and column-gap.',
+        group: 'spacing',
+        order: 3,
+        intro: 'Gap utilities set the space between items without adding outer margin. Use gap for both axes, gap-x for columns and gap-y for rows. The scale matches padding and margin, and every class has responsive prefixes.',
+        classes: gapClasses,
+        demos: [
+            {
+                title: 'Flex gap',
+                description: 'One class spaces every item in the row, including wrapped lines.',
+                code: `<div class="flex flex-wrap gap-3 w-full">
+  <div class="p-3 bg-blue-500 text-white border-round text-sm">gap-3</div>
+  <div class="p-3 bg-cyan-500 text-white border-round text-sm">gap-3</div>
+  <div class="p-3 bg-blue-500 text-white border-round text-sm">gap-3</div>
+  <div class="p-3 bg-cyan-500 text-white border-round text-sm">gap-3</div>
+</div>`,
+            },
+            {
+                title: 'Rows and columns',
+                description: 'Use gap-x and gap-y when the horizontal and vertical rhythm should differ.',
+                code: `<div class="flex flex-wrap gap-x-4 gap-y-2 w-full">
+  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-x-4</div>
+  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-y-2</div>
+  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-y-2</div>
+  <div class="w-10rem p-2 bg-blue-100 border-round text-sm">gap-y-2</div>
+  <div class="w-10rem p-2 bg-cyan-100 border-round text-sm">gap-y-2</div>
+</div>`,
+            },
+        ],
+        notes: ['Gap does not add space around the outside of the container. Use padding or margin on the container when it needs its own inset.'],
     }),
 ];
 

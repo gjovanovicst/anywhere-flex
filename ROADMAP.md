@@ -13,11 +13,19 @@ Tracked in the [1.1.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - AI agent instructions and reusable project skills.
 - First GitHub Pages deployment from the new workflow.
 
-Remaining 1.1.0 work: deploy the site (#18), final content/accessibility review (#19), cut the GitHub release (#20), publish the library package (#21) and add library CI (#22).
+## 1.2.0 — Modern layout utilities
 
-## Next
+Tracked in the [1.2.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/3).
 
-- Publish `@anywhere-ui/flex` 1.1.0 with Sass sources and a dark theme.
+- Gap, row-gap and column-gap utilities.
+- Aspect-ratio utilities.
+- Object-fit and object-position utilities.
+- Line-clamp and truncate utilities.
+- RTL-aware logical margin, padding and inset utilities.
+- Layout patterns guide, CSS/visual regression tests and the 1.2.0 release.
+
+## Later
+
 - A standalone playground page and a generated cheatsheet.
 - Versioned documentation when a second library major/minor needs it.
 - Search analytics and page feedback.

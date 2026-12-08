@@ -1,0 +1,14 @@
+$gaps: ();
+$gaps-x: ();
+$gaps-y: ();
+
+@for $i from 0 through length($space-scales) - 1 {
+    $value: $spacer * nth($space-scales, $i + 1);
+    $gaps: map-merge($gaps, ('gap-#{$i}': $value));
+    $gaps-x: map-merge($gaps-x, ('gap-x-#{$i}': $value));
+    $gaps-y: map-merge($gaps-y, ('gap-y-#{$i}': $value));
+}
+
+@include style-class('gap', $gaps, true);
+@include style-class('column-gap', $gaps-x, true);
+@include style-class('row-gap', $gaps-y, true);

@@ -20,6 +20,7 @@
         "dev-site": "npm --prefix site run dev",
         "build-site": "node site/scripts/copy-vendor.mjs && npm --prefix site run build",
         "check:docs": "npm --prefix site run check:docs",
+        "test:css": "node scripts/check-css.mjs",
         "changelog:unreleased": "node scripts/changelog-unreleased.mjs",
         "generate-changelog": "node scripts/changelog-unreleased.mjs --release",
         "lint": "eslint 'src/**/*.js' || true",

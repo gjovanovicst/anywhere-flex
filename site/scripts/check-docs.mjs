@@ -23,11 +23,11 @@ const files = walk(dist);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 const docsHtml = htmlFiles.filter((file) => file.includes(`${path.sep}docs${path.sep}`));
 
-if (htmlFiles.length < 68) {
-    errors.push(`Expected at least 68 HTML files, found ${htmlFiles.length}.`);
+if (htmlFiles.length < 69) {
+    errors.push(`Expected at least 69 HTML files, found ${htmlFiles.length}.`);
 }
 
-const expectedDocs = 66;
+const expectedDocs = 67;
 if (docsHtml.length !== expectedDocs) {
     errors.push(`Expected ${expectedDocs} documentation pages, found ${docsHtml.length}.`);
 }
@@ -99,8 +99,8 @@ if (!fs.existsSync(searchPath)) {
     errors.push('search-index.json is missing.');
 } else {
     const index = JSON.parse(fs.readFileSync(searchPath, 'utf8'));
-    if (!Array.isArray(index) || index.length < 66) {
-        errors.push(`Search index should contain at least 66 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
+    if (!Array.isArray(index) || index.length < 67) {
+        errors.push(`Search index should contain at least 67 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
     }
 }
 
@@ -109,8 +109,8 @@ if (!fs.existsSync(sitemapPath)) {
     errors.push('sitemap.xml is missing.');
 } else {
     const urls = [...fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    if (urls.length !== 67) {
-        errors.push(`Sitemap should contain 67 URLs, found ${urls.length}.`);
+    if (urls.length !== 68) {
+        errors.push(`Sitemap should contain 68 URLs, found ${urls.length}.`);
     }
 }
 
