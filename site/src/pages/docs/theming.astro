@@ -101,7 +101,8 @@ const darkTheme = `[data-theme='dark'] {
 </html>`} file="index.html" lang="html" />
         <p class="doc-p">The theme only overrides variables inside <span class="chip">[data-theme='dark']</span>, so the same utility classes render both modes. Use the block below only when you need custom dark values.</p>
         <CodeBlock code={darkTheme} file="theme-dark.css" lang="css" />
-        <p class="doc-p">This documentation site uses the published dark theme. The theme toggle in the header switches the <span class="chip">data-theme</span> attribute and stores the choice in local storage.</p>
+        <p class="doc-p">This documentation site uses the published dark theme. The header toggle cycles through <b>Light</b>, <b>Dark</b> and <b>System</b>. System follows <span class="chip">prefers-color-scheme</span> and updates live; the choice is stored in local storage.</p>
+        <p class="doc-p">The resolved mode is written to <span class="chip">data-theme</span> (<span class="chip">light</span> or <span class="chip">dark</span>), while the preference is kept in <span class="chip">data-theme-mode</span> (<span class="chip">light</span>, <span class="chip">dark</span> or <span class="chip">system</span>).</p>
     </section>
 
     <section id="palette">

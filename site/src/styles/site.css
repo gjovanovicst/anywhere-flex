@@ -350,6 +350,19 @@ svg {
     display: none;
 }
 
+.theme-toggle .system {
+    display: none;
+}
+
+[data-theme-mode='system'] .theme-toggle .sun,
+[data-theme-mode='system'] .theme-toggle .moon {
+    display: none;
+}
+
+[data-theme-mode='system'] .theme-toggle .system {
+    display: block;
+}
+
 .btn {
     display: inline-flex;
     align-items: center;

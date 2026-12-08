@@ -11,7 +11,7 @@ AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI an
 - **Zero runtime dependencies**
 - **Responsive prefixes**: `sm:`, `md:`, `lg:`, `xl:`
 - **Theme-native**: consumes Anywhere UI color and surface variables
-- **Light and dark** documentation, with copy-ready examples
+- **Light, dark and system** documentation, with copy-ready examples
 
 ## Install
 
