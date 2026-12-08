@@ -52,6 +52,9 @@ jobs:
             - name: Build library CSS
               run: npm run build-lib
 
+            - name: Check utility CSS
+              run: npm run test:css
+
             - name: Regenerate utility manifest
               run: node site/scripts/build-utilities.mjs
 

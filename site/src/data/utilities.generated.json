@@ -9576,6 +9576,195 @@
     "responsive": false,
     "state": null
   },
+  "gap-0": {
+    "declarations": [
+      "gap: 0rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-1": {
+    "declarations": [
+      "gap: 0.25rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-3": {
+    "declarations": [
+      "gap: 1rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-5": {
+    "declarations": [
+      "gap: 2rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-7": {
+    "declarations": [
+      "gap: 4rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-8": {
+    "declarations": [
+      "gap: 5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-0": {
+    "declarations": [
+      "column-gap: 0rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-1": {
+    "declarations": [
+      "column-gap: 0.25rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-2": {
+    "declarations": [
+      "column-gap: 0.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-3": {
+    "declarations": [
+      "column-gap: 1rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-4": {
+    "declarations": [
+      "column-gap: 1.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-5": {
+    "declarations": [
+      "column-gap: 2rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-6": {
+    "declarations": [
+      "column-gap: 3rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-7": {
+    "declarations": [
+      "column-gap: 4rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-x-8": {
+    "declarations": [
+      "column-gap: 5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-0": {
+    "declarations": [
+      "row-gap: 0rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-1": {
+    "declarations": [
+      "row-gap: 0.25rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-2": {
+    "declarations": [
+      "row-gap: 0.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-3": {
+    "declarations": [
+      "row-gap: 1rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-4": {
+    "declarations": [
+      "row-gap: 1.5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-5": {
+    "declarations": [
+      "row-gap: 2rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-6": {
+    "declarations": [
+      "row-gap: 3rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-7": {
+    "declarations": [
+      "row-gap: 4rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
+  "gap-y-8": {
+    "declarations": [
+      "row-gap: 5rem !important"
+    ],
+    "responsive": true,
+    "state": null
+  },
   "grid": {
     "declarations": [
       "display: flex",
@@ -14362,6 +14551,195 @@
     "responsive": false,
     "state": null
   },
+  "lg:gap-0": {
+    "declarations": [
+      "gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-1": {
+    "declarations": [
+      "gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-3": {
+    "declarations": [
+      "gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-5": {
+    "declarations": [
+      "gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-7": {
+    "declarations": [
+      "gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-8": {
+    "declarations": [
+      "gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-0": {
+    "declarations": [
+      "column-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-1": {
+    "declarations": [
+      "column-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-2": {
+    "declarations": [
+      "column-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-3": {
+    "declarations": [
+      "column-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-4": {
+    "declarations": [
+      "column-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-5": {
+    "declarations": [
+      "column-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-6": {
+    "declarations": [
+      "column-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-7": {
+    "declarations": [
+      "column-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-x-8": {
+    "declarations": [
+      "column-gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-0": {
+    "declarations": [
+      "row-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-1": {
+    "declarations": [
+      "row-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-2": {
+    "declarations": [
+      "row-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-3": {
+    "declarations": [
+      "row-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-4": {
+    "declarations": [
+      "row-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-5": {
+    "declarations": [
+      "row-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-6": {
+    "declarations": [
+      "row-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-7": {
+    "declarations": [
+      "row-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "lg:gap-y-8": {
+    "declarations": [
+      "row-gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "lg:h-10rem": {
     "declarations": [
       "height: 10rem !important"
@@ -18334,6 +18712,195 @@
   "md:font-semibold": {
     "declarations": [
       "font-weight: 600 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-0": {
+    "declarations": [
+      "gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-1": {
+    "declarations": [
+      "gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-3": {
+    "declarations": [
+      "gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-5": {
+    "declarations": [
+      "gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-7": {
+    "declarations": [
+      "gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-8": {
+    "declarations": [
+      "gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-0": {
+    "declarations": [
+      "column-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-1": {
+    "declarations": [
+      "column-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-2": {
+    "declarations": [
+      "column-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-3": {
+    "declarations": [
+      "column-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-4": {
+    "declarations": [
+      "column-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-5": {
+    "declarations": [
+      "column-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-6": {
+    "declarations": [
+      "column-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-7": {
+    "declarations": [
+      "column-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-x-8": {
+    "declarations": [
+      "column-gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-0": {
+    "declarations": [
+      "row-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-1": {
+    "declarations": [
+      "row-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-2": {
+    "declarations": [
+      "row-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-3": {
+    "declarations": [
+      "row-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-4": {
+    "declarations": [
+      "row-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-5": {
+    "declarations": [
+      "row-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-6": {
+    "declarations": [
+      "row-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-7": {
+    "declarations": [
+      "row-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "md:gap-y-8": {
+    "declarations": [
+      "row-gap: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -23356,6 +23923,195 @@
   "sm:font-semibold": {
     "declarations": [
       "font-weight: 600 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-0": {
+    "declarations": [
+      "gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-1": {
+    "declarations": [
+      "gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-3": {
+    "declarations": [
+      "gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-5": {
+    "declarations": [
+      "gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-7": {
+    "declarations": [
+      "gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-8": {
+    "declarations": [
+      "gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-0": {
+    "declarations": [
+      "column-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-1": {
+    "declarations": [
+      "column-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-2": {
+    "declarations": [
+      "column-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-3": {
+    "declarations": [
+      "column-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-4": {
+    "declarations": [
+      "column-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-5": {
+    "declarations": [
+      "column-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-6": {
+    "declarations": [
+      "column-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-7": {
+    "declarations": [
+      "column-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-x-8": {
+    "declarations": [
+      "column-gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-0": {
+    "declarations": [
+      "row-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-1": {
+    "declarations": [
+      "row-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-2": {
+    "declarations": [
+      "row-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-3": {
+    "declarations": [
+      "row-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-4": {
+    "declarations": [
+      "row-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-5": {
+    "declarations": [
+      "row-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-6": {
+    "declarations": [
+      "row-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-7": {
+    "declarations": [
+      "row-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "sm:gap-y-8": {
+    "declarations": [
+      "row-gap: 5rem !important"
     ],
     "responsive": false,
     "state": null
@@ -28900,6 +29656,195 @@
   "xl:font-semibold": {
     "declarations": [
       "font-weight: 600 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-0": {
+    "declarations": [
+      "gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-1": {
+    "declarations": [
+      "gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-3": {
+    "declarations": [
+      "gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-5": {
+    "declarations": [
+      "gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-7": {
+    "declarations": [
+      "gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-8": {
+    "declarations": [
+      "gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-0": {
+    "declarations": [
+      "column-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-1": {
+    "declarations": [
+      "column-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-2": {
+    "declarations": [
+      "column-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-3": {
+    "declarations": [
+      "column-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-4": {
+    "declarations": [
+      "column-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-5": {
+    "declarations": [
+      "column-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-6": {
+    "declarations": [
+      "column-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-7": {
+    "declarations": [
+      "column-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-x-8": {
+    "declarations": [
+      "column-gap: 5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-0": {
+    "declarations": [
+      "row-gap: 0rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-1": {
+    "declarations": [
+      "row-gap: 0.25rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-2": {
+    "declarations": [
+      "row-gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-3": {
+    "declarations": [
+      "row-gap: 1rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-4": {
+    "declarations": [
+      "row-gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-5": {
+    "declarations": [
+      "row-gap: 2rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-6": {
+    "declarations": [
+      "row-gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-7": {
+    "declarations": [
+      "row-gap: 4rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "xl:gap-y-8": {
+    "declarations": [
+      "row-gap: 5rem !important"
     ],
     "responsive": false,
     "state": null
