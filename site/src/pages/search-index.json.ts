@@ -17,6 +17,13 @@ const guides = [
         url: '/docs/theming/',
         keywords: ['theme', 'css variables', 'colors', 'dark mode', 'surface'],
     },
+    {
+        title: 'Layout Patterns',
+        group: 'Getting started',
+        description: 'Copy-ready dashboard, media card, pricing and settings patterns built with AnywhereFlex.',
+        url: '/docs/patterns/layouts/',
+        keywords: ['patterns', 'dashboard', 'media card', 'pricing', 'settings', 'rtl'],
+    },
 ];
 
 const pages = docPages.map((page) => ({
