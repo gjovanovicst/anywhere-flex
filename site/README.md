@@ -29,6 +29,21 @@ PUBLIC_BASE_PATH=/anywhere-flex/ npm run build
 
 The output is written to `dist/`.
 
+## Tests
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
+
+The compiled class-list snapshot is checked from the repository root:
+
+```bash
+npm run test:snapshot
+```
+
 ## Content
 
 - `src/pages/index.astro` — home page.

@@ -78,6 +78,9 @@ npm run build-lib
 | `npm run build-site` | Build the site and run `check-docs` |
 | `npm run check:docs` | Verify the existing `site/dist` build |
 | `npm run test:css` | Assert the compiled layout utility groups |
+| `npm run test:snapshot` | Check the compiled class list against the committed snapshot |
+| `npm run snapshot:update` | Update the class snapshot after an intentional class change |
+| `npm run test:e2e` | Run the Playwright layout smoke tests |
 | `npm run lint` | ESLint over `src/**/*.js` |
 | `npm run generate-changelog` | Render the release section from the open milestone |
 

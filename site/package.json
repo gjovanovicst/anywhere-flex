@@ -8,9 +8,13 @@
         "build": "node scripts/clean.mjs && node scripts/copy-vendor.mjs && astro build && node scripts/check-docs.mjs",
         "preview": "astro preview",
         "check:docs": "node scripts/check-docs.mjs",
+        "test:e2e": "playwright test",
         "utilities": "node scripts/build-utilities.mjs"
     },
     "dependencies": {
         "astro": "5.18.2"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.65.2"
     }
 }
