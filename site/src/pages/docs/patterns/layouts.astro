@@ -1,0 +1,155 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import Demo from '../../../components/Demo.astro';
+
+const patternImage =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%23dbeafe'/%3E%3Ccircle cx='640' cy='120' r='64' fill='%232563eb'/%3E%3Cpath d='M0 360 220 180 420 340 580 220 800 390V450H0Z' fill='%231e40af'/%3E%3C/svg%3E";
+
+const dashboard = `<div class="flex flex-column md:flex-row gap-4 w-full">
+  <aside class="w-full md:w-14rem surface-card border-round border-1 surface-border p-3">
+    <div class="font-bold mb-3">Workspace</div>
+    <div class="flex flex-column gap-1 text-sm">
+      <span class="p-2 border-round bg-blue-500 text-white">Overview</span>
+      <span class="p-2 border-round">Projects</span>
+      <span class="p-2 border-round">Settings</span>
+    </div>
+  </aside>
+  <main class="flex-1 surface-card border-round border-1 surface-border p-4">
+    <div class="flex align-items-center justify-content-between gap-3 mb-4">
+      <div>
+        <div class="text-xs font-semibold text-primary">THIS WEEK</div>
+        <div class="text-3xl font-bold">24 builds</div>
+      </div>
+      <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 border-round">+18%</span>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <div class="w-10rem p-3 surface-100 border-round">
+        <div class="text-xs">Passing</div>
+        <div class="text-xl font-bold">21</div>
+      </div>
+      <div class="w-10rem p-3 surface-100 border-round">
+        <div class="text-xs">Warnings</div>
+        <div class="text-xl font-bold">2</div>
+      </div>
+      <div class="w-10rem p-3 surface-100 border-round">
+        <div class="text-xs">Failed</div>
+        <div class="text-xl font-bold">1</div>
+      </div>
+    </div>
+  </main>
+</div>`;
+
+const mediaCard = `<div class="w-18rem surface-card border-round border-1 surface-border overflow-hidden">
+  <div class="aspect-video overflow-hidden">
+    <img class="w-full h-full object-cover" src="${patternImage}" alt="Blue landscape illustration" />
+  </div>
+  <div class="p-3">
+    <div class="text-xs font-semibold text-primary mb-1">FIELD NOTES</div>
+    <h3 class="text-lg font-bold mb-1">Shipping a smaller layout layer</h3>
+    <p class="text-sm line-clamp-2">A compact card keeps the image proportional and the summary to two lines, so a grid of cards stays even.</p>
+  </div>
+</div>`;
+
+const pricing = `<div class="flex flex-wrap gap-4 w-full">
+  <div class="flex-1 w-14rem surface-card border-round border-1 surface-border p-4">
+    <div class="text-xs font-semibold text-primary">STARTER</div>
+    <div class="text-3xl font-bold mt-2">$0</div>
+    <p class="text-sm mt-2 mb-3">For a first prototype.</p>
+    <ul class="list-disc pl-4 text-sm">
+      <li>All utility classes</li>
+      <li>Light and dark themes</li>
+    </ul>
+  </div>
+  <div class="flex-1 w-14rem surface-card border-round border-1 surface-border p-4 bg-blue-500 text-white">
+    <div class="text-xs font-semibold">TEAM</div>
+    <div class="text-3xl font-bold mt-2">$12</div>
+    <p class="text-sm mt-2 mb-3">For a growing product team.</p>
+    <ul class="list-disc pl-4 text-sm">
+      <li>Everything in Starter</li>
+      <li>Sass customization</li>
+    </ul>
+  </div>
+  <div class="flex-1 w-14rem surface-card border-round border-1 surface-border p-4">
+    <div class="text-xs font-semibold text-primary">STUDIO</div>
+    <div class="text-3xl font-bold mt-2">$29</div>
+    <p class="text-sm mt-2 mb-3">For multiple client projects.</p>
+    <ul class="list-disc pl-4 text-sm">
+      <li>Everything in Team</li>
+      <li>Priority support</li>
+    </ul>
+  </div>
+</div>`;
+
+const settings = `<form class="w-20rem p-inline-4 p-block-3 surface-card border-round border-1 surface-border" dir="rtl">
+  <div class="field">
+    <label for="pattern-name">Display name</label>
+    <input id="pattern-name" class="inputfield w-full" value="Ada Lovelace" />
+  </div>
+  <div class="field">
+    <label for="pattern-email">Email</label>
+    <input id="pattern-email" class="inputfield w-full" value="ada@example.com" />
+  </div>
+  <div class="flex justify-content-end gap-2">
+    <button type="button" class="px-3 py-2 surface-card border-round border-1 surface-border">Cancel</button>
+    <button type="button" class="px-3 py-2 bg-blue-500 text-white border-round">Save</button>
+  </div>
+</form>`;
+---
+
+<DocsLayout
+    title="Layout Patterns"
+    description="Copy-ready dashboard, media card, pricing and settings patterns built with AnywhereFlex."
+    current="/docs/patterns/layouts/"
+    groupLabel="Getting started"
+    prev={{ title: 'Theming', href: '/docs/theming/' }}
+    next={{ title: 'Display', href: '/docs/layout/display/' }}
+    toc={[
+        { id: 'overview', label: 'Overview' },
+        { id: 'dashboard', label: 'Dashboard shell' },
+        { id: 'media', label: 'Media card' },
+        { id: 'pricing', label: 'Pricing grid' },
+        { id: 'settings', label: 'Settings form' },
+        { id: 'notes', label: 'Notes' },
+    ]}
+>
+    <section id="overview">
+        <h2 class="doc-h2">Layout patterns</h2>
+        <p class="doc-p">These patterns combine the utility groups in a real interface. Every preview is also the code you can copy into a page. They are starting points, not a component library.</p>
+        <div class="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+            <div><b>Responsive by default.</b> Resize the examples or switch the documentation theme to check the layout in both modes.</div>
+        </div>
+    </section>
+
+    <section id="dashboard">
+        <h2 class="doc-h2">Dashboard shell</h2>
+        <p class="doc-p">A sidebar and a content panel share one flex container. On small screens the sidebar stacks above the content; on medium screens it becomes a fixed-width column.</p>
+        <Demo title="Dashboard shell" code={dashboard} />
+    </section>
+
+    <section id="media">
+        <h2 class="doc-h2">Media card</h2>
+        <p class="doc-p">The image reserves a 16:9 box, fills it with <span class="chip">object-cover</span> and the summary is clamped to two lines. This keeps a grid of cards visually even.</p>
+        <Demo title="Media card" code={mediaCard} />
+    </section>
+
+    <section id="pricing">
+        <h2 class="doc-h2">Pricing grid</h2>
+        <p class="doc-p">Three cards share a wrapping flex row with a consistent gap. The middle card uses the primary background to mark the recommended plan.</p>
+        <Demo title="Pricing grid" code={pricing} />
+    </section>
+
+    <section id="settings">
+        <h2 class="doc-h2">Settings form</h2>
+        <p class="doc-p">Logical padding keeps the form inset correct in RTL. Labels are associated with their fields, and the actions use a small gap.</p>
+        <Demo title="Settings form" code={settings} />
+    </section>
+
+    <section id="notes">
+        <h2 class="doc-h2">Notes</h2>
+        <div class="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+            <div>Use these patterns as a baseline, then replace the copy, colors and spacing with your product tokens. Do not copy a pattern without testing its focus order and narrow viewport.</div>
+        </div>
+    </section>
+</DocsLayout>

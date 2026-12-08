@@ -282,7 +282,7 @@ const layout: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Logical utilities follow the writing mode: inline is the text direction and block is the flow direction. Use them instead of duplicating left and right rules for RTL.'],
+        notes: ['Logical utilities follow the writing mode: inline is the text direction and block is the flow direction. Use them instead of duplicating left and right rules for RTL.', 'See the <a href="../../patterns/layouts/">layout patterns guide</a> for complete examples.'],
     }),
 ];
 
@@ -673,7 +673,7 @@ const spacing: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Gap does not add space around the outside of the container. Use padding or margin on the container when it needs its own inset.'],
+        notes: ['Gap does not add space around the outside of the container. Use padding or margin on the container when it needs its own inset.', 'See the <a href="../../patterns/layouts/">layout patterns guide</a> for complete examples.'],
     }),
 ];
 
@@ -825,7 +825,7 @@ const sizing: DocPage[] = [
 <div class="w-16rem aspect-auto p-3 surface-card border-round border-1 surface-border text-sm">Content decides the height.</div>`,
             },
         ],
-        notes: ['The ratio needs at least one constrained axis. Pair aspect utilities with a width or height class, and use aspect-auto to remove a ratio.'],
+        notes: ['The ratio needs at least one constrained axis. Pair aspect utilities with a width or height class, and use aspect-auto to remove a ratio.', 'See the <a href="../../patterns/layouts/">layout patterns guide</a> for complete examples.'],
     }),
     page({
         slug: 'sizing/object-fit',
@@ -891,7 +891,7 @@ const sizing: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Object fit only affects replaced content such as img, video and canvas. Pair it with a constrained width and height, and use object-position to choose the visible crop.'],
+        notes: ['Object fit only affects replaced content such as img, video and canvas. Pair it with a constrained width and height, and use object-position to choose the visible crop.', 'See the <a href="../../patterns/layouts/">layout patterns guide</a> for complete examples.'],
     }),
 ];
 
@@ -1132,7 +1132,7 @@ const typography: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['truncate is single-line only. The multi-line utilities use the -webkit-box implementation for broad browser support and include overflow hidden. Use line-clamp-none to restore normal flow.'],
+        notes: ['truncate is single-line only. The multi-line utilities use the -webkit-box implementation for broad browser support and include overflow hidden. Use line-clamp-none to restore normal flow.', 'See the <a href="../../patterns/layouts/">layout patterns guide</a> for complete examples.'],
     }),
 ];
 

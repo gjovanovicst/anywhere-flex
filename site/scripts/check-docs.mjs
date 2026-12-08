@@ -23,11 +23,11 @@ const files = walk(dist);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 const docsHtml = htmlFiles.filter((file) => file.includes(`${path.sep}docs${path.sep}`));
 
-if (htmlFiles.length < 73) {
-    errors.push(`Expected at least 73 HTML files, found ${htmlFiles.length}.`);
+if (htmlFiles.length < 74) {
+    errors.push(`Expected at least 74 HTML files, found ${htmlFiles.length}.`);
 }
 
-const expectedDocs = 71;
+const expectedDocs = 72;
 if (docsHtml.length !== expectedDocs) {
     errors.push(`Expected ${expectedDocs} documentation pages, found ${docsHtml.length}.`);
 }
@@ -99,8 +99,8 @@ if (!fs.existsSync(searchPath)) {
     errors.push('search-index.json is missing.');
 } else {
     const index = JSON.parse(fs.readFileSync(searchPath, 'utf8'));
-    if (!Array.isArray(index) || index.length < 71) {
-        errors.push(`Search index should contain at least 71 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
+    if (!Array.isArray(index) || index.length < 72) {
+        errors.push(`Search index should contain at least 72 entries, found ${Array.isArray(index) ? index.length : 'not an array'}.`);
     }
 }
 
@@ -109,8 +109,8 @@ if (!fs.existsSync(sitemapPath)) {
     errors.push('sitemap.xml is missing.');
 } else {
     const urls = [...fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    if (urls.length !== 72) {
-        errors.push(`Sitemap should contain 72 URLs, found ${urls.length}.`);
+    if (urls.length !== 73) {
+        errors.push(`Sitemap should contain 73 URLs, found ${urls.length}.`);
     }
 }
 
@@ -129,12 +129,17 @@ for (const file of docsHtml) {
     }
 }
 
-const resolveTarget = (url) => {
+const resolveTarget = (url, fromFile) => {
     let clean = url.split('#')[0].split('?')[0];
     if (!clean || clean === '/') return path.join(dist, 'index.html');
-    if (base !== '/' && clean.startsWith(base)) clean = clean.slice(base.length);
-    clean = clean.replace(/^\//, '');
-    const target = path.join(dist, clean);
+    let rootRelative = clean.startsWith('/');
+    if (base !== '/' && clean.startsWith(base)) {
+        clean = clean.slice(base.length);
+        rootRelative = true;
+    }
+    const target = rootRelative
+        ? path.join(dist, clean.replace(/^\//, ''))
+        : path.resolve(path.dirname(fromFile), clean);
     if (clean.endsWith('/')) return path.join(target, 'index.html');
     if (path.extname(clean)) return target;
     return path.join(target, 'index.html');
@@ -150,7 +155,7 @@ for (const file of htmlFiles) {
             errors.push(`${path.relative(dist, file)}: unresolved template in "${url}".`);
             continue;
         }
-        const target = resolveTarget(url);
+        const target = resolveTarget(url, file);
         if (!fs.existsSync(target)) {
             errors.push(`${path.relative(dist, file)}: broken link "${url}".`);
         }
