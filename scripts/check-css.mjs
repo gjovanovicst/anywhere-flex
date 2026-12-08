@@ -145,9 +145,29 @@ if (!/\.sr-only-focusable:not\(:focus\):not\(:focus-within\)\s*\{[^}]*position:\
     failures.push('.sr-only-focusable must be hidden until focused');
 }
 
+const focusRingBase = [
+    ['.focus-ring', '--focus-ring-color', 'var\\(--primary-color\\)'],
+    ['.focus-ring-inset', '--focus-ring-offset', '-2px'],
+    ['.focus-ring-contrast', '--focus-ring-color', 'var\\(--text-color\\)'],
+];
+for (const [selector, property, value] of focusRingBase) {
+    const pattern = new RegExp(`\\${selector}\\s*\\{[^}]*${property}:\\s*${value}`);
+    if (!pattern.test(css)) failures.push(`${selector} must use ${property}: ${value}`);
+}
+for (const selector of ['.focus-ring:focus-visible', '.focus-ring-inset:focus-visible', '.focus-ring-contrast:focus-visible']) {
+    const pattern = new RegExp(`${selector.replaceAll('.', '\\.')}[^}]*outline:\\s*2px`);
+    if (!pattern.test(css)) failures.push(`${selector} must set a 2px outline`);
+}
+if (!/\.focus-ring-none:focus-visible\s*\{[^}]*outline:\s*none\s*!important/.test(css)) {
+    failures.push('.focus-ring-none must remove the outline only when explicitly used');
+}
+if (!/@media \(forced-colors: active\)[\s\S]*outline-color:\s*CanvasText\s*!important/.test(css)) {
+    failures.push('Focus rings must use CanvasText in forced-colors mode');
+}
+
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, 44 logical classes, 3 accessibility classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);

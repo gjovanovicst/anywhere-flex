@@ -6641,6 +6641,72 @@
     "responsive": true,
     "state": null
   },
+  "focus-ring": {
+    "declarations": [
+      "--focus-ring-color: var(--primary-color)",
+      "--focus-ring-offset: 2px"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "focus-ring-contrast": {
+    "declarations": [
+      "--focus-ring-color: var(--text-color)",
+      "--focus-ring-offset: 2px"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "focus-ring-contrast:focus-visible": {
+    "declarations": [
+      "outline: 2px solid var(--focus-ring-color) !important",
+      "outline-offset: var(--focus-ring-offset) !important",
+      "outline-color: CanvasText !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "focus-ring-inset": {
+    "declarations": [
+      "--focus-ring-color: var(--primary-color)",
+      "--focus-ring-offset: -2px"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "focus-ring-inset:focus-visible": {
+    "declarations": [
+      "outline: 2px solid var(--focus-ring-color) !important",
+      "outline-offset: var(--focus-ring-offset) !important",
+      "outline-color: CanvasText !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "focus-ring-none": {
+    "declarations": [
+      "--focus-ring-color: transparent",
+      "--focus-ring-offset: 0"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "focus-ring-none:focus-visible": {
+    "declarations": [
+      "outline: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "focus-ring:focus-visible": {
+    "declarations": [
+      "outline: 2px solid var(--focus-ring-color) !important",
+      "outline-offset: var(--focus-ring-offset) !important",
+      "outline-color: CanvasText !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "focus:bg-black-alpha-10:focus": {
     "declarations": [
       "background-color: rgba(0,0,0,0.1) !important"

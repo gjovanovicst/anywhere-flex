@@ -92,6 +92,7 @@ const logicalInsetClasses = ['inset-inline', 'inset-block'].flatMap((prefix) =>
 const logicalClasses = [...logicalSpacingClasses, ...logicalInsetClasses];
 
 const screenReaderClasses = ['sr-only', 'not-sr-only', 'sr-only-focusable'];
+const focusRingClasses = ['focus-ring', 'focus-ring-inset', 'focus-ring-contrast', 'focus-ring-none'];
 
 const demoPortrait =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Crect width='300' height='600' fill='%23cffafe'/%3E%3Ccircle cx='150' cy='180' r='80' fill='%230e7490'/%3E%3Cpath d='M0 480 100 320 190 470 240 400 300 500V600H0Z' fill='%23155e75'/%3E%3C/svg%3E";
@@ -1678,6 +1679,36 @@ const interactivity: DocPage[] = [
             },
         ],
         notes: ['Do not hide content that is required to understand the page. Use sr-only for a redundant visual label, and always test the focusable variant with a keyboard.'],
+    }),
+    page({
+        slug: 'interactivity/focus-ring',
+        title: 'Focus Ring',
+        description: 'Add a visible, theme-aware focus indicator for keyboard users.',
+        group: 'interactivity',
+        order: 7,
+        intro: 'Focus rings appear only with :focus-visible, so pointer clicks do not add noise while keyboard navigation stays visible. The ring color follows the theme and falls back to the system canvas color in forced-colors mode.',
+        classes: focusRingClasses,
+        demos: [
+            {
+                title: 'Buttons',
+                description: 'Use the default ring, an inset ring or the high-contrast variant.',
+                code: `<div class="flex flex-wrap gap-3 w-full">
+  <button type="button" class="focus-ring px-3 py-2 bg-blue-700 text-white border-round">focus-ring</button>
+  <button type="button" class="focus-ring-inset px-3 py-2 bg-cyan-800 text-white border-round">focus-ring-inset</button>
+  <button type="button" class="focus-ring-contrast px-3 py-2 surface-card border-round border-1 surface-border">focus-ring-contrast</button>
+</div>`,
+            },
+            {
+                title: 'Input and opt-out',
+                description: 'Pair a ring with a form control. Only use focus-ring-none when an equivalent indicator exists.',
+                code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <label for="focus-demo" class="block text-sm font-semibold mb-1">Project name</label>
+  <input id="focus-demo" class="inputfield focus-ring w-full" value="AnywhereFlex" />
+  <button type="button" class="focus-ring-none mt-3 px-3 py-2 bg-blue-700 text-white border-round">Custom indicator elsewhere</button>
+</div>`,
+            },
+        ],
+        notes: ['Never remove the focus indicator without providing an equally visible custom state. Test with Tab, Shift+Tab and a high-contrast theme.'],
     }),
 ];
 
