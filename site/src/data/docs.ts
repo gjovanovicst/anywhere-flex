@@ -91,6 +91,8 @@ const logicalInsetClasses = ['inset-inline', 'inset-block'].flatMap((prefix) =>
 );
 const logicalClasses = [...logicalSpacingClasses, ...logicalInsetClasses];
 
+const screenReaderClasses = ['sr-only', 'not-sr-only', 'sr-only-focusable'];
+
 const demoPortrait =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Crect width='300' height='600' fill='%23cffafe'/%3E%3Ccircle cx='150' cy='180' r='80' fill='%230e7490'/%3E%3Cpath d='M0 480 100 320 190 470 240 400 300 500V600H0Z' fill='%23155e75'/%3E%3C/svg%3E";
 
@@ -1645,6 +1647,37 @@ const interactivity: DocPage[] = [
 </div>`,
             },
         ],
+    }),
+    page({
+        slug: 'interactivity/screen-reader',
+        title: 'Screen Reader',
+        description: 'Hide content visually while keeping it available to assistive technology.',
+        group: 'interactivity',
+        order: 6,
+        intro: 'Screen-reader utilities separate the visual presentation from the accessible name. Use sr-only for icon-only labels, sr-only-focusable for skip links, and not-sr-only to restore the normal box.',
+        classes: screenReaderClasses,
+        demos: [
+            {
+                title: 'Icon-only button',
+                description: 'The button shows a symbol; the accessible name is provided by sr-only.',
+                code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <button type="button" class="px-3 py-2 bg-blue-700 text-white border-round">
+    <span class="sr-only">Open settings</span>
+    <span aria-hidden="true">⚙</span>
+  </button>
+  <p class="text-sm mt-2">Focus the button and inspect its accessible name.</p>
+</div>`,
+            },
+            {
+                title: 'Focusable skip link',
+                description: 'The link is hidden until it receives keyboard focus.',
+                code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <a class="sr-only-focusable px-3 py-2 bg-blue-700 text-white border-round" href="#main">Skip to content</a>
+  <p class="text-sm mt-2">Press Tab to reveal the skip link.</p>
+</div>`,
+            },
+        ],
+        notes: ['Do not hide content that is required to understand the page. Use sr-only for a redundant visual label, and always test the focusable variant with a keyboard.'],
     }),
 ];
 
