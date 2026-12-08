@@ -1,0 +1,9 @@
+$aspect-ratios: (
+    'aspect-square': unquote('1 / 1'),
+    'aspect-video': unquote('16 / 9'),
+    'aspect-4x3': unquote('4 / 3'),
+    'aspect-21x9': unquote('21 / 9'),
+    'aspect-auto': auto,
+);
+
+@include style-class('aspect-ratio', $aspect-ratios, true);
