@@ -36,7 +36,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
+The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. It also runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
 
 The compiled class-list snapshot is checked from the repository root:
 

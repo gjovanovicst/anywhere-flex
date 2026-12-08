@@ -30,10 +30,10 @@ const spacingScales = ['0', '1', '2', '3', '4', '5', '6', '7', '8'];
 const spacingDirections = ['', 't', 'r', 'b', 'l', 'x', 'y'];
 
 const tile = (label: string | number, height = 'h-4rem', extra = '') =>
-    `<div class="w-4rem ${height} flex align-items-center justify-content-center bg-blue-500 text-white border-round font-bold m-1 ${extra}">${label}</div>`;
+    `<div class="w-4rem ${height} flex align-items-center justify-content-center bg-blue-700 text-white border-round font-bold m-1 ${extra}">${label}</div>`;
 
 const tileCyan = (label: string | number, height = 'h-4rem', extra = '') =>
-    `<div class="w-4rem ${height} flex align-items-center justify-content-center bg-cyan-500 text-white border-round font-bold m-1 ${extra}">${label}</div>`;
+    `<div class="w-4rem ${height} flex align-items-center justify-content-center bg-cyan-800 text-white border-round font-bold m-1 ${extra}">${label}</div>`;
 
 const row = (classes: string, count = 3, height = '170px', variant = tile) =>
     `<div class="flex ${classes} w-full" style="height: ${height}">${Array.from({ length: count }, (_, index) => variant(index + 1)).join('')}</div>`;
@@ -203,8 +203,8 @@ const layout: DocPage[] = [
                 title: 'Relative parent, absolute child',
                 description: 'The parent establishes the coordinate system; the child is placed in the corner.',
                 code: `<div class="relative w-full h-10rem surface-card border-round border-1 surface-border">
-  <div class="absolute top-0 right-0 m-2 px-2 py-1 bg-blue-500 text-white border-round text-sm font-bold">absolute</div>
-  <div class="absolute bottom-0 left-0 m-2 px-2 py-1 bg-cyan-500 text-white border-round text-sm font-bold">bottom-left</div>
+  <div class="absolute top-0 right-0 m-2 px-2 py-1 bg-blue-700 text-white border-round text-sm font-bold">absolute</div>
+  <div class="absolute bottom-0 left-0 m-2 px-2 py-1 bg-cyan-800 text-white border-round text-sm font-bold">bottom-left</div>
 </div>`,
             },
         ],
@@ -227,8 +227,8 @@ const layout: DocPage[] = [
                 title: 'Pin to edges',
                 description: 'Combine inset utilities with absolute positioning.',
                 code: `<div class="relative w-full h-10rem surface-card border-round border-1 surface-border">
-  <div class="absolute top-0 left-0 m-2 px-2 py-1 bg-blue-500 text-white border-round text-sm">top-0 left-0</div>
-  <div class="absolute bottom-0 right-0 m-2 px-2 py-1 bg-cyan-500 text-white border-round text-sm">bottom-0 right-0</div>
+  <div class="absolute top-0 left-0 m-2 px-2 py-1 bg-blue-700 text-white border-round text-sm">top-0 left-0</div>
+  <div class="absolute bottom-0 right-0 m-2 px-2 py-1 bg-cyan-800 text-white border-round text-sm">bottom-0 right-0</div>
 </div>`,
             },
         ],
@@ -274,11 +274,11 @@ const layout: DocPage[] = [
                 title: 'Logical insets',
                 description: 'inset-inline spans the inline edges; inset-block spans the block edges.',
                 code: `<div class="relative h-12rem surface-100 border-round overflow-hidden">
-  <div class="absolute inset-inline-0 top-0 p-2 bg-blue-500 text-white text-sm">inset-inline-0</div>
+  <div class="absolute inset-inline-0 top-0 p-2 bg-blue-700 text-white text-sm">inset-inline-0</div>
   <div class="absolute inset-block-0 left-0 w-2rem bg-cyan-500"></div>
 </div>
 <div dir="rtl" class="relative h-8rem surface-100 border-round overflow-hidden mt-2">
-  <div class="absolute inset-inline-0 top-0 p-2 bg-blue-500 text-white text-sm">RTL inset-inline-0</div>
+  <div class="absolute inset-inline-0 top-0 p-2 bg-blue-700 text-white text-sm">RTL inset-inline-0</div>
 </div>`,
             },
         ],
@@ -331,17 +331,17 @@ const flexbox: DocPage[] = [
             {
                 title: 'Equal widths',
                 code: `<div class="flex w-full">
-  <div class="flex-1 m-1 p-2 bg-blue-500 text-white border-round text-center">flex-1</div>
-  <div class="flex-1 m-1 p-2 bg-cyan-500 text-white border-round text-center">flex-1</div>
-  <div class="flex-1 m-1 p-2 bg-blue-500 text-white border-round text-center">flex-1</div>
+  <div class="flex-1 m-1 p-2 bg-blue-700 text-white border-round text-center">flex-1</div>
+  <div class="flex-1 m-1 p-2 bg-cyan-800 text-white border-round text-center">flex-1</div>
+  <div class="flex-1 m-1 p-2 bg-blue-700 text-white border-round text-center">flex-1</div>
 </div>`,
             },
             {
                 title: 'Fixed and auto',
                 description: 'flex-none keeps its content width; flex-auto absorbs the remaining space.',
                 code: `<div class="flex w-full">
-  <div class="flex-none m-1 p-2 bg-blue-500 text-white border-round">flex-none</div>
-  <div class="flex-auto m-1 p-2 bg-cyan-500 text-white border-round">flex-auto</div>
+  <div class="flex-none m-1 p-2 bg-blue-700 text-white border-round">flex-none</div>
+  <div class="flex-auto m-1 p-2 bg-cyan-800 text-white border-round">flex-auto</div>
 </div>`,
             },
         ],
@@ -377,8 +377,8 @@ const flexbox: DocPage[] = [
             {
                 title: 'Keep an item fixed',
                 code: `<div class="flex w-full">
-  <div class="flex-shrink-0 w-10rem m-1 p-2 bg-blue-500 text-white border-round">Do not shrink</div>
-  <div class="flex-shrink-1 flex-1 m-1 p-2 bg-cyan-500 text-white border-round">This item shrinks</div>
+  <div class="flex-shrink-0 w-10rem m-1 p-2 bg-blue-700 text-white border-round">Do not shrink</div>
+  <div class="flex-shrink-1 flex-1 m-1 p-2 bg-cyan-800 text-white border-round">This item shrinks</div>
 </div>`,
             },
         ],
@@ -525,15 +525,15 @@ const grid: DocPage[] = [
             {
                 title: 'Three equal columns',
                 code: `<div class="grid w-full">
-  <div class="col-12 md:col-4"><div class="p-3 bg-blue-500 text-white border-round text-center">col-12 md:col-4</div></div>
-  <div class="col-12 md:col-4"><div class="p-3 bg-cyan-500 text-white border-round text-center">col-12 md:col-4</div></div>
-  <div class="col-12 md:col-4"><div class="p-3 bg-blue-500 text-white border-round text-center">col-12 md:col-4</div></div>
+  <div class="col-12 md:col-4"><div class="p-3 bg-blue-700 text-white border-round text-center">col-12 md:col-4</div></div>
+  <div class="col-12 md:col-4"><div class="p-3 bg-cyan-800 text-white border-round text-center">col-12 md:col-4</div></div>
+  <div class="col-12 md:col-4"><div class="p-3 bg-blue-700 text-white border-round text-center">col-12 md:col-4</div></div>
 </div>`,
             },
             {
                 title: 'Offset',
                 code: `<div class="grid w-full">
-  <div class="col-6 col-offset-3"><div class="p-3 bg-cyan-500 text-white border-round text-center">col-6 col-offset-3</div></div>
+  <div class="col-6 col-offset-3"><div class="p-3 bg-cyan-800 text-white border-round text-center">col-6 col-offset-3</div></div>
 </div>`,
             },
         ],
@@ -604,8 +604,8 @@ const spacing: DocPage[] = [
             {
                 title: 'Axis and direction',
                 code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
-  <div class="px-4 py-2 bg-blue-500 text-white border-round text-sm">px-4 py-2</div>
-  <div class="pt-4 pl-6 mt-2 bg-cyan-500 text-white border-round text-sm">pt-4 pl-6</div>
+  <div class="px-4 py-2 bg-blue-700 text-white border-round text-sm">px-4 py-2</div>
+  <div class="pt-4 pl-6 mt-2 bg-cyan-800 text-white border-round text-sm">pt-4 pl-6</div>
 </div>`,
             },
         ],
@@ -633,7 +633,7 @@ const spacing: DocPage[] = [
                 description: 'ml-auto pushes the last item to the right edge.',
                 code: `<div class="flex align-items-center w-full p-2 surface-card border-round border-1 surface-border">
   <div class="font-bold">Title</div>
-  <div class="ml-auto px-2 py-1 bg-blue-500 text-white border-round text-sm">ml-auto</div>
+  <div class="ml-auto px-2 py-1 bg-blue-700 text-white border-round text-sm">ml-auto</div>
 </div>`,
             },
         ],
@@ -652,10 +652,10 @@ const spacing: DocPage[] = [
                 title: 'Flex gap',
                 description: 'One class spaces every item in the row, including wrapped lines.',
                 code: `<div class="flex flex-wrap gap-3 w-full">
-  <div class="p-3 bg-blue-500 text-white border-round text-sm">gap-3</div>
-  <div class="p-3 bg-cyan-500 text-white border-round text-sm">gap-3</div>
-  <div class="p-3 bg-blue-500 text-white border-round text-sm">gap-3</div>
-  <div class="p-3 bg-cyan-500 text-white border-round text-sm">gap-3</div>
+  <div class="p-3 bg-blue-700 text-white border-round text-sm">gap-3</div>
+  <div class="p-3 bg-cyan-800 text-white border-round text-sm">gap-3</div>
+  <div class="p-3 bg-blue-700 text-white border-round text-sm">gap-3</div>
+  <div class="p-3 bg-cyan-800 text-white border-round text-sm">gap-3</div>
 </div>`,
             },
             {
@@ -690,9 +690,9 @@ const sizing: DocPage[] = [
             {
                 title: 'Percentage widths',
                 code: `<div class="w-full">
-  <div class="w-12 p-2 mb-2 bg-blue-500 text-white border-round text-sm">w-12</div>
-  <div class="w-6 p-2 mb-2 bg-cyan-500 text-white border-round text-sm">w-6</div>
-  <div class="w-3 p-2 bg-blue-500 text-white border-round text-sm">w-3</div>
+  <div class="w-12 p-2 mb-2 bg-blue-700 text-white border-round text-sm">w-12</div>
+  <div class="w-6 p-2 mb-2 bg-cyan-800 text-white border-round text-sm">w-6</div>
+  <div class="w-3 p-2 bg-blue-700 text-white border-round text-sm">w-3</div>
 </div>`,
             },
             {
@@ -813,9 +813,9 @@ const sizing: DocPage[] = [
                 title: 'Common ratios',
                 description: 'Square avatars, widescreen media and classic photo frames.',
                 code: `<div class="flex flex-wrap align-items-end gap-4 w-full">
-  <div class="w-8rem aspect-square bg-blue-500 text-white border-round flex align-items-center justify-content-center text-sm">1 / 1</div>
-  <div class="w-16rem aspect-video bg-cyan-500 text-white border-round flex align-items-center justify-content-center text-sm">16 / 9</div>
-  <div class="w-12rem aspect-4x3 bg-blue-500 text-white border-round flex align-items-center justify-content-center text-sm">4 / 3</div>
+  <div class="w-8rem aspect-square bg-blue-700 text-white border-round flex align-items-center justify-content-center text-sm">1 / 1</div>
+  <div class="w-16rem aspect-video bg-cyan-800 text-white border-round flex align-items-center justify-content-center text-sm">16 / 9</div>
+  <div class="w-12rem aspect-4x3 bg-blue-700 text-white border-round flex align-items-center justify-content-center text-sm">4 / 3</div>
 </div>`,
             },
             {
@@ -1150,9 +1150,9 @@ const background: DocPage[] = [
             {
                 title: 'Color cards',
                 code: `<div class="grid w-full">
-  <div class="col-12 md:col-4"><div class="p-3 bg-blue-500 text-white border-round">bg-blue-500</div></div>
-  <div class="col-12 md:col-4"><div class="p-3 bg-cyan-500 text-white border-round">bg-cyan-500</div></div>
-  <div class="col-12 md:col-4"><div class="p-3 bg-green-500 text-white border-round">bg-green-500</div></div>
+  <div class="col-12 md:col-4"><div class="p-3 bg-blue-500 text-gray-900 border-round">bg-blue-500</div></div>
+  <div class="col-12 md:col-4"><div class="p-3 bg-cyan-500 text-gray-900 border-round">bg-cyan-500</div></div>
+  <div class="col-12 md:col-4"><div class="p-3 bg-green-500 text-gray-900 border-round">bg-green-500</div></div>
 </div>`,
             },
         ],
@@ -1588,9 +1588,9 @@ const interactivity: DocPage[] = [
             {
                 title: 'Cursors',
                 code: `<div class="flex flex-wrap">
-  <div class="w-8rem h-5rem m-2 bg-blue-500 text-white border-round flex align-items-center justify-content-center cursor-pointer">pointer</div>
-  <div class="w-8rem h-5rem m-2 bg-cyan-500 text-white border-round flex align-items-center justify-content-center cursor-wait">wait</div>
-  <div class="w-8rem h-5rem m-2 bg-blue-500 text-white border-round flex align-items-center justify-content-center cursor-move">move</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round flex align-items-center justify-content-center cursor-pointer">pointer</div>
+  <div class="w-8rem h-5rem m-2 bg-cyan-800 text-white border-round flex align-items-center justify-content-center cursor-wait">wait</div>
+  <div class="w-8rem h-5rem m-2 bg-blue-700 text-white border-round flex align-items-center justify-content-center cursor-move">move</div>
 </div>`,
             },
         ],
@@ -1622,7 +1622,7 @@ const interactivity: DocPage[] = [
             {
                 title: 'Disabled interaction',
                 code: `<div class="relative">
-  <button class="px-3 py-2 bg-blue-500 text-white border-round" type="button">Clickable</button>
+  <button class="px-3 py-2 bg-blue-700 text-white border-round" type="button">Clickable</button>
   <div class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: rgba(37,99,235,.12)"></div>
 </div>`,
             },

@@ -10,7 +10,7 @@ AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI an
 | --- | --- | --- |
 | Utility library (Sass) | `src/styles/lib/` | Published as `@anywhere-ui/flex` |
 | Documentation site | `site/` | Public site, built with Astro 5 |
-| Tests | `tests/`, `site/tests/` | Class snapshot and Playwright checks |
+| Tests | `tests/`, `site/tests/` | Class snapshot, Playwright layout and axe accessibility checks |
 | Library build output | `dist/lib/` | Generated, git-ignored |
 | Site build output | `site/dist/` | Generated, git-ignored |
 
