@@ -47,6 +47,13 @@ Tracked in the [1.4.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - Add an accessibility guide.
 - Add visual regression snapshots for key pages.
 
+## 1.4.1 — sr-only-focusable hotfix
+
+Tracked in the [1.4.1 milestone](https://github.com/adaleks/anywhere-flex/milestone/6).
+
+- Keep `.hidden` authoritative when combined with `.sr-only-focusable`.
+- Add a regression test for the combined classes.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.

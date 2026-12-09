@@ -2,6 +2,14 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.4.1](https://github.com/adaleks/anywhere-flex/tree/v1.4.1) (09/12/2026)
+
+ **Fixed Bugs:**
+
+- Fix sr-only-focusable overriding hidden display [#80](https://github.com/adaleks/anywhere-flex/issues/80)
+
+---
+
 ## [v1.4.0](https://github.com/adaleks/anywhere-flex/tree/v1.4.0) (09/12/2026)
 
  **Implemented New Features and Enhancements:**
