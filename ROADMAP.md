@@ -36,12 +36,22 @@ Tracked in the [1.3.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - Generate `llms.txt` and `llms-full.txt`.
 - Automate releases with GitHub Actions and npm provenance.
 
+## 1.4.0 — Accessibility hardening
+
+Tracked in the [1.4.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/5).
+
+- Add `sr-only` and focus-visible ring utilities.
+- Respect `prefers-reduced-motion`.
+- Extend axe coverage to every route and both themes.
+- Audit forced-colors and Windows High Contrast.
+- Add an accessibility guide.
+- Add visual regression snapshots for key pages.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.
 - Versioned documentation when a second library major/minor needs it.
 - Search analytics and page feedback.
-- Expand automated accessibility and visual-regression coverage.
 
 ## Not planned
 

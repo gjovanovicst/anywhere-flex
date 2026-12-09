@@ -2,6 +2,26 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.4.0](https://github.com/adaleks/anywhere-flex/tree/v1.4.0) (09/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Add sr-only and not-sr-only utilities [#64](https://github.com/adaleks/anywhere-flex/issues/64)
+- Respect prefers-reduced-motion in animations and transitions [#65](https://github.com/adaleks/anywhere-flex/issues/65)
+- Add focus-visible ring utilities [#66](https://github.com/adaleks/anywhere-flex/issues/66)
+
+ **Documentation:**
+
+- Add an accessibility guide [#69](https://github.com/adaleks/anywhere-flex/issues/69)
+
+ **Community and Open Source:**
+
+- Extend axe checks to every documentation route and both themes [#67](https://github.com/adaleks/anywhere-flex/issues/67)
+- Add a forced-colors and Windows High Contrast audit [#68](https://github.com/adaleks/anywhere-flex/issues/68)
+- Add visual regression screenshots for key documentation pages [#70](https://github.com/adaleks/anywhere-flex/issues/70)
+
+---
+
 ## [v1.3.0](https://github.com/adaleks/anywhere-flex/tree/v1.3.0) (08/12/2026)
 
  **Implemented New Features and Enhancements:**

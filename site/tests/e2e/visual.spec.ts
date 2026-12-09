@@ -20,6 +20,7 @@ for (const { name, path } of pages) {
             fullPage: true,
             animations: 'disabled',
             caret: 'hide',
+            mask: [page.locator('[data-screenshot-mask]')],
             maxDiffPixelRatio: 0.02,
             threshold: 0.2,
         });
