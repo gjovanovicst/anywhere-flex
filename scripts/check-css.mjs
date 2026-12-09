@@ -144,6 +144,12 @@ if (!/\.not-sr-only\s*\{[^}]*position:\s*static\s*!important/.test(css)) {
 if (!/\.sr-only-focusable:not\(:focus\):not\(:focus-within\)\s*\{[^}]*position:\s*absolute\s*!important/.test(css)) {
     failures.push('.sr-only-focusable must be hidden until focused');
 }
+if (!/\.sr-only-focusable\s*\{[^}]*--sr-only-focusable:\s*1/.test(css)) {
+    failures.push('.sr-only-focusable needs a non-display manifest marker');
+}
+if (/\.sr-only-focusable\s*\{[^}]*display:/.test(css)) {
+    failures.push('.sr-only-focusable must not override caller display utilities');
+}
 
 const focusRingBase = [
     ['.focus-ring', '--focus-ring-color', 'var\\(--primary-color\\)'],
