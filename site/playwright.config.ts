@@ -7,9 +7,12 @@ export default defineConfig({
     retries: process.env.CI ? 2 : 0,
     workers: process.env.CI ? 1 : undefined,
     reporter: process.env.CI ? 'github' : 'list',
+    snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}{ext}',
     use: {
         baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4322/anywhere-flex/',
         trace: 'retain-on-failure',
+        locale: 'en-US',
+        timezoneId: 'Europe/Belgrade',
     },
     projects: [
         {
