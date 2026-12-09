@@ -10,7 +10,8 @@
         "check:docs": "node scripts/check-docs.mjs",
         "test:e2e": "playwright test",
         "test:lighthouse": "lhci autorun --config=./lighthouserc.cjs",
-        "utilities": "node scripts/build-utilities.mjs"
+        "utilities": "node scripts/build-utilities.mjs",
+        "test:visual": "playwright test visual.spec.ts"
     },
     "dependencies": {
         "astro": "5.18.2"
