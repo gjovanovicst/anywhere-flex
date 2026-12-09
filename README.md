@@ -31,9 +31,9 @@ import '@anywhere-ui/flex/themes/any-blue-dark.css';
 Or use a CDN:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.3.0/anywhere-flex.min.css" />
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.3.0/themes/any-blue.css" />
-<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.3.0/themes/any-blue-dark.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.4.0/anywhere-flex.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.4.0/themes/any-blue.css" />
+<link rel="stylesheet" href="https://unpkg.com/@anywhere-ui/flex@1.4.0/themes/any-blue-dark.css" />
 ```
 
 The package includes compiled CSS, the light/dark themes and the Sass source under `scss/`. Import the Sass entry to customize spacing, breakpoints or theme tokens.
@@ -101,7 +101,7 @@ npm run build-lib
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Every release-note-worthy change needs an issue in the open milestone; the changelog is generated from closed issues.
 
 - [Roadmap](ROADMAP.md)
-- [1.3.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/4)
+- [1.4.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/5)
 - [Governance](GOVERNANCE.md)
 - [Maintainers](MAINTAINERS.md)
 - [Support](SUPPORT.md)
