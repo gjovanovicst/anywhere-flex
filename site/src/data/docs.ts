@@ -1679,8 +1679,16 @@ const interactivity: DocPage[] = [
   <p class="text-sm mt-2">Press Tab to reveal the skip link.</p>
 </div>`,
             },
+            {
+                title: 'Hidden stays hidden',
+                description: 'The hidden utility must win when both classes are present.',
+                code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <a class="hidden sr-only-focusable px-3 py-2 bg-blue-700 text-white border-round" href="#main">Hidden skip link</a>
+  <p class="text-sm">This link must not be reachable with Tab.</p>
+</div>`,
+            },
         ],
-        notes: ['Do not hide content that is required to understand the page. Use sr-only for a redundant visual label, and always test the focusable variant with a keyboard. See the <a href="../../accessibility/">accessibility guide</a> for labeling and keyboard patterns.'],
+        notes: ['Do not hide content that is required to understand the page. Use sr-only for a redundant visual label, and always test the focusable variant with a keyboard. Combining hidden with sr-only-focusable keeps the element hidden. See the <a href="../../accessibility/">accessibility guide</a> for labeling and keyboard patterns.'],
     }),
     page({
         slug: 'interactivity/focus-ring',

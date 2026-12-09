@@ -32,8 +32,9 @@
     @include sr-only-reset;
 }
 
+/* Marker only: the class must not override a caller's display utility. */
 .sr-only-focusable {
-    display: inline-block !important;
+    --sr-only-focusable: 1;
 }
 
 .sr-only-focusable:not(:focus):not(:focus-within) {
