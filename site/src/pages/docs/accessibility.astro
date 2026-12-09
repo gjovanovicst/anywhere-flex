@@ -1,0 +1,78 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+
+const iconButton = `<button type="button" class="focus-ring px-3 py-2 bg-blue-700 text-white border-round">
+  <span class="sr-only">Add project</span>
+  <span aria-hidden="true">+</span>
+</button>`;
+
+const skipLink = `<a class="sr-only-focusable px-3 py-2 bg-blue-700 text-white border-round" href="#main">
+  Skip to content
+</a>`;
+const formField = `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <label for="project-name" class="block text-sm font-semibold mb-1">Project name</label>
+  <input id="project-name" class="inputfield focus-ring w-full" value="AnywhereFlex" />
+</div>`;
+---
+
+<DocsLayout
+    title="Accessibility"
+    description="Build keyboard-friendly, readable interfaces with AnywhereFlex utilities."
+    current="/docs/accessibility/"
+    groupLabel="Getting started"
+    toc={[
+        { id: 'keyboard', label: 'Keyboard and focus' },
+        { id: 'names', label: 'Names and labels' },
+        { id: 'motion', label: 'Motion' },
+        { id: 'contrast', label: 'Contrast and forced colors' },
+        { id: 'testing', label: 'Testing' },
+    ]}
+>
+    <p class="doc-lead">Accessibility is part of the layout, not a separate layer. These patterns cover the pieces utilities can support: visible focus, accessible names, reduced motion, contrast and system color modes.</p>
+
+    <section id="keyboard">
+        <h2 class="doc-h2">Keyboard and focus</h2>
+        <p class="doc-p">Every interactive element needs a visible focus state. Use <span class="chip">focus-ring</span> with <span class="chip">:focus-visible</span> so keyboard users see the ring while pointer clicks stay quiet. Never remove an outline unless an equally visible custom indicator replaces it.</p>
+        <Demo title="Focus ring" code={iconButton} />
+        <p class="doc-p">A skip link lets keyboard users jump past repeated navigation. Keep it visually hidden until it receives focus instead of removing it from the document.</p>
+        <Demo title="Focusable skip link" code={skipLink} />
+        <p class="doc-p">Test every flow with <b>Tab</b>, <b>Shift+Tab</b>, <b>Enter</b> and <b>Space</b>. The focus order should follow the reading order and no control should lose its indicator.</p>
+    </section>
+
+    <section id="names">
+        <h2 class="doc-h2">Names and labels</h2>
+        <p class="doc-p">Icon-only controls still need an accessible name. Pair <span class="chip">sr-only</span> with <span class="chip">aria-hidden</span> on the decorative glyph; do not hide the only label from assistive technology.</p>
+        <Demo title="Icon-only button" code={iconButton} />
+        <p class="doc-p">Visible form labels are better than placeholders. Connect a <span class="chip">label</span> to its input with <span class="chip">for</span> and <span class="chip">id</span>, then add a focus ring to the control.</p>
+        <Demo title="Labeled input" code={formField} />
+        <CodeBlock code={`<label for="project-name">Project name</label>
+<input id="project-name" class="focus-ring" />`} file="form.html" lang="html" />
+    </section>
+
+    <section id="motion">
+        <h2 class="doc-h2">Motion</h2>
+        <p class="doc-p">The library collapses animation and transition durations when <span class="chip">prefers-reduced-motion: reduce</span> is active. Do not re-enable decorative motion for those users; reserve larger movement for intentional, user-triggered transitions.</p>
+        <p class="doc-p">Keep feedback understandable without motion. A state change should still have a visible color, border or text cue when the animation is removed.</p>
+    </section>
+
+    <section id="contrast">
+        <h2 class="doc-h2">Contrast and forced colors</h2>
+        <p class="doc-p">Aim for WCAG AA contrast in both themes. Light surfaces need dark text; dark surfaces need light text. Do not rely on subtle gray-on-gray labels for essential information.</p>
+        <p class="doc-p">In Windows High Contrast and other forced-colors modes, test that borders, focus rings and selected states remain visible. The documented focus utilities switch to <span class="chip">CanvasText</span>, and the header keeps a visible boundary.</p>
+        <p class="doc-p">Dark mode is a theme, not a contrast exemption. Recheck cards, code blocks, disabled controls and colored demo blocks in both themes.</p>
+    </section>
+
+    <section id="testing">
+        <h2 class="doc-h2">Testing</h2>
+        <p class="doc-p">The documentation site runs axe over the home page and all documentation routes in light and dark themes, plus a forced-colors audit. The Playwright suite also covers keyboard focus, reduced motion and the skip-link pattern.</p>
+        <p class="doc-p">For your own project, combine automated checks with a short keyboard walkthrough and a screen-reader smoke test. Automated tools catch contrast and markup issues; they cannot judge whether the reading order makes sense.</p>
+        <ul class="doc-list">
+            <li>Run axe with the WCAG 2.1 A/AA tags on every page.</li>
+            <li>Check focus visibility with <span class="chip">?theme=light</span> and <span class="chip">?theme=dark</span>.</li>
+            <li>Repeat the walkthrough with forced colors enabled.</li>
+            <li>Disable motion at the OS level and confirm the interface still communicates state.</li>
+        </ul>
+    </section>
+</DocsLayout>

@@ -1350,7 +1350,7 @@ const transitions: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['When prefers-reduced-motion is set, transition durations and delays are reduced to 0.01ms so state changes remain instant without removing the behavior.'],
+        notes: ['When prefers-reduced-motion is set, transition durations and delays are reduced to 0.01ms so state changes remain instant without removing the behavior. Read the <a href="../../accessibility/">accessibility guide</a> for motion and forced-colors guidance.'],
     }),
     page({
         slug: 'transitions/duration',
@@ -1428,7 +1428,7 @@ const animations: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['When prefers-reduced-motion is set, the library reduces animation durations, delays and iteration counts. Override that media block only for intentional, user-triggered motion.'],
+        notes: ['When prefers-reduced-motion is set, the library reduces animation durations, delays and iteration counts. Override that media block only for intentional, user-triggered motion. Read the <a href="../../accessibility/">accessibility guide</a> for motion and forced-colors guidance.'],
     }),
     page({
         slug: 'animations/duration',
@@ -1680,7 +1680,7 @@ const interactivity: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Do not hide content that is required to understand the page. Use sr-only for a redundant visual label, and always test the focusable variant with a keyboard.'],
+        notes: ['Do not hide content that is required to understand the page. Use sr-only for a redundant visual label, and always test the focusable variant with a keyboard. See the <a href="../../accessibility/">accessibility guide</a> for labeling and keyboard patterns.'],
     }),
     page({
         slug: 'interactivity/focus-ring',
@@ -1710,7 +1710,7 @@ const interactivity: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Never remove the focus indicator without providing an equally visible custom state. Test with Tab, Shift+Tab and a high-contrast theme.'],
+        notes: ['Never remove the focus indicator without providing an equally visible custom state. Test with Tab, Shift+Tab and a high-contrast theme. See the <a href="../../accessibility/">accessibility guide</a> for the full keyboard checklist.'],
     }),
 ];
 

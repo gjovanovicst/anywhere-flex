@@ -11,6 +11,7 @@ const routes = [
     '/docs/getting-started/',
     '/docs/theming/',
     '/docs/patterns/layouts/',
+    '/docs/accessibility/',
     ...docPages.map((page) => `/docs/${page.slug}/`),
 ];
 

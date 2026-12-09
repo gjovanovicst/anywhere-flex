@@ -24,6 +24,13 @@ const guides = [
         url: '/docs/patterns/layouts/',
         keywords: ['patterns', 'dashboard', 'media card', 'pricing', 'settings', 'rtl'],
     },
+    {
+        title: 'Accessibility',
+        group: 'Getting started',
+        description: 'Keyboard, focus, labels, reduced motion, contrast and forced-colors guidance.',
+        url: '/docs/accessibility/',
+        keywords: ['accessibility', 'a11y', 'keyboard', 'focus', 'skip link', 'screen reader', 'contrast', 'reduced motion', 'forced colors'],
+    },
 ];
 
 const pages = docPages.map((page) => ({

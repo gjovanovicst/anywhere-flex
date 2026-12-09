@@ -34,4 +34,16 @@ export const guides = [
             'Settings form uses logical inline/block padding and labeled fields for RTL.',
         ],
     },
+    {
+        title: 'Accessibility',
+        description: 'Keyboard, focus, labels, reduced motion, contrast and forced-colors guidance.',
+        url: '/docs/accessibility/',
+        body: [
+            'Use focus-ring with :focus-visible and never remove the outline without an equivalent indicator.',
+            'Use sr-only for icon-only control names and sr-only-focusable for skip links.',
+            'The library collapses animation and transition durations under prefers-reduced-motion.',
+            'Test both themes and forced-colors mode; focus utilities use CanvasText.',
+            'Run axe with WCAG 2.1 A/AA tags and complete a keyboard walkthrough.',
+        ],
+    },
 ];
