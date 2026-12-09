@@ -38,21 +38,6 @@ jobs:
               working-directory: site
               run: npx playwright install --with-deps chromium
 
-            - name: Generate visual baselines
-              if: github.head_ref == 'release/1.4.0'
-              working-directory: site
-              run: npx playwright test visual.spec.ts --update-snapshots
-              env:
-                  PUBLIC_BASE_PATH: /anywhere-flex/
-
-            - name: Upload visual baselines
-              if: always() && github.head_ref == 'release/1.4.0'
-              uses: actions/upload-artifact@v4
-              with:
-                  name: visual-baselines
-                  path: site/tests/e2e/__screenshots__
-                  if-no-files-found: ignore
-
             - name: Run Playwright smoke tests
               working-directory: site
               run: npm run test:e2e
