@@ -55,6 +55,14 @@ jobs:
                   name: lighthouse-reports
                   path: site/.lighthouseci
 
+            - name: Upload Playwright results
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-results
+                  path: site/test-results
+                  if-no-files-found: ignore
+
     library:
         name: Build library and verify vendored assets
         runs-on: ubuntu-latest
