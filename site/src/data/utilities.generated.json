@@ -28599,6 +28599,76 @@
     "responsive": false,
     "state": null
   },
+  "snap-align-none": {
+    "declarations": [
+      "scroll-snap-align: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-always": {
+    "declarations": [
+      "scroll-snap-stop: always !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-both": {
+    "declarations": [
+      "scroll-snap-type: both mandatory !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-center": {
+    "declarations": [
+      "scroll-snap-align: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-end": {
+    "declarations": [
+      "scroll-snap-align: end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-none": {
+    "declarations": [
+      "scroll-snap-type: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-normal": {
+    "declarations": [
+      "scroll-snap-stop: normal !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-start": {
+    "declarations": [
+      "scroll-snap-align: start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-x": {
+    "declarations": [
+      "scroll-snap-type: x mandatory !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "snap-y": {
+    "declarations": [
+      "scroll-snap-type: y mandatory !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "sr-only": {
     "declarations": [
       "position: absolute !important",

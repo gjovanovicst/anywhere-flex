@@ -14,8 +14,8 @@ npm run check:docs
 
 `build-site` prints the number of HTML files, docs pages and sitemap URLs. `check-docs` validates:
 
-- 79 content pages / 78 docs routes / 80 HTML files (including 404);
-- 79 sitemap URLs and 78 search entries;
+- 80 content pages / 79 docs routes / 81 HTML files (including 404);
+- 80 sitemap URLs and 79 search entries;
 - title, description, canonical and `h1` on every non-404 page;
 - internal links and CSS assets (including the font);
 - no placeholder, old-package or competitor-brand strings;
@@ -30,7 +30,7 @@ npm run test:e2e
 npm run test:lighthouse
 ```
 
-The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. The same suite runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. The full route sweep covers the home page and all 78 documentation routes at desktop width in both light and dark themes. The text-color reference intentionally renders low-contrast utilities, so its `color-contrast` rule is the only documented exception. A forced-colors audit checks the home page, gap page and patterns guide for visible boundaries and focus outlines. Visual regression snapshots for home, gap and patterns live in `site/tests/e2e/__screenshots__/visual.spec.ts/`; they use a fixed locale/timezone and a 0.02 pixel ratio, and baselines are generated on Linux. Update them intentionally with `npx playwright test visual.spec.ts --update-snapshots` in the same environment. Lighthouse audits the home page and two content pages; accessibility/SEO/performance are blocking and best practices are a warning. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
+The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. The same suite runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. The full route sweep covers the home page and all 79 documentation routes at desktop width in both light and dark themes. The text-color reference intentionally renders low-contrast utilities, so its `color-contrast` rule is the only documented exception. A forced-colors audit checks the home page, gap page and patterns guide for visible boundaries and focus outlines. Visual regression snapshots for home, gap and patterns live in `site/tests/e2e/__screenshots__/visual.spec.ts/`; they use a fixed locale/timezone and a 0.02 pixel ratio, and baselines are generated on Linux. Update them intentionally with `npx playwright test visual.spec.ts --update-snapshots` in the same environment. Lighthouse audits the home page and two content pages; accessibility/SEO/performance are blocking and best practices are a warning. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
 
 ## Production base path
 

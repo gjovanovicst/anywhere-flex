@@ -86,6 +86,18 @@ const lineClampClasses = [
 const textWrapClasses = ['text-wrap-balance', 'text-wrap-pretty', 'text-wrap-wrap', 'text-wrap-nowrap'];
 const accentClasses = ['accent-auto', 'accent-primary', 'accent-current', 'accent-transparent'];
 const caretClasses = ['caret-auto', 'caret-primary', 'caret-current', 'caret-transparent'];
+const scrollSnapClasses = [
+    'snap-none',
+    'snap-x',
+    'snap-y',
+    'snap-both',
+    'snap-start',
+    'snap-end',
+    'snap-center',
+    'snap-align-none',
+    'snap-normal',
+    'snap-always',
+];
 
 const logicalSpacingClasses = ['m-inline', 'm-block', 'p-inline', 'p-block'].flatMap((prefix) =>
     spacingScales.map((scale) => `${prefix}-${scale}`)
@@ -1818,6 +1830,36 @@ const interactivity: DocPage[] = [
             },
         ],
         notes: ['The caret is visible only while the field is focused. Keep a visible focus ring and never use caret-transparent without an equivalent custom indicator. Verify the field in light, dark and forced-colors modes.'],
+    }),
+    page({
+        slug: 'interactivity/scroll-snap',
+        title: 'Scroll Snap',
+        description: 'Build keyboard-friendly horizontal and vertical snap carousels.',
+        group: 'interactivity',
+        order: 10,
+        intro: 'Scroll snap makes a scroll container settle on meaningful items. Put the snap type on the scrolling container and the align/stop utilities on its children.',
+        classes: scrollSnapClasses,
+        demos: [
+            {
+                title: 'Horizontal carousel',
+                description: 'Scroll horizontally with a trackpad or keyboard; each card snaps to the start of the container.',
+                code: `<div class="snap-x flex gap-3 overflow-x-auto p-2 w-full surface-100 border-round">
+  <div class="snap-start flex-none w-16rem p-3 bg-blue-700 text-white border-round">Overview</div>
+  <div class="snap-start flex-none w-16rem p-3 bg-cyan-800 text-white border-round">Activity</div>
+  <div class="snap-start snap-always flex-none w-16rem p-3 bg-blue-700 text-white border-round">Settings</div>
+</div>`,
+            },
+            {
+                title: 'Vertical list',
+                description: 'Snap rows in a constrained vertical scroller without hiding keyboard focus.',
+                code: `<div class="snap-y overflow-y-auto h-16rem w-full surface-100 border-round p-2">
+  <div class="snap-start h-6rem mb-2 p-3 surface-card border-round border-1 surface-border">Build passed</div>
+  <div class="snap-start h-6rem mb-2 p-3 surface-card border-round border-1 surface-border">Deploy queued</div>
+  <div class="snap-start h-6rem p-3 surface-card border-round border-1 surface-border">Release published</div>
+</div>`,
+            },
+        ],
+        notes: ['Mandatory snapping can make long content feel trapped; use snap-none or a proximity strategy when free scrolling matters more. Always test focus movement and keyboard scrolling inside the container.'],
     }),
 ];
 
