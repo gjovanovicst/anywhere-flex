@@ -1,0 +1,39 @@
+.snap-none {
+    scroll-snap-type: none !important;
+}
+
+.snap-x {
+    scroll-snap-type: x mandatory !important;
+}
+
+.snap-y {
+    scroll-snap-type: y mandatory !important;
+}
+
+.snap-both {
+    scroll-snap-type: both mandatory !important;
+}
+
+.snap-start {
+    scroll-snap-align: start !important;
+}
+
+.snap-end {
+    scroll-snap-align: end !important;
+}
+
+.snap-center {
+    scroll-snap-align: center !important;
+}
+
+.snap-align-none {
+    scroll-snap-align: none !important;
+}
+
+.snap-normal {
+    scroll-snap-stop: normal !important;
+}
+
+.snap-always {
+    scroll-snap-stop: always !important;
+}

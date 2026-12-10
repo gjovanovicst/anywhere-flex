@@ -210,9 +210,26 @@ for (const [className, value] of caretUtilities) {
     if (!pattern.test(css)) failures.push(`.${className} must set caret-color: ${value}`);
 }
 
+const scrollSnapUtilities = [
+    ['snap-none', 'scroll-snap-type', 'none'],
+    ['snap-x', 'scroll-snap-type', 'x mandatory'],
+    ['snap-y', 'scroll-snap-type', 'y mandatory'],
+    ['snap-both', 'scroll-snap-type', 'both mandatory'],
+    ['snap-start', 'scroll-snap-align', 'start'],
+    ['snap-end', 'scroll-snap-align', 'end'],
+    ['snap-center', 'scroll-snap-align', 'center'],
+    ['snap-align-none', 'scroll-snap-align', 'none'],
+    ['snap-normal', 'scroll-snap-stop', 'normal'],
+    ['snap-always', 'scroll-snap-stop', 'always'],
+];
+for (const [className, property, value] of scrollSnapUtilities) {
+    const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*${property}:\\s*${value}`);
+    if (!pattern.test(css)) failures.push(`.${className} must set ${property}: ${value}`);
+}
+
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, ${caretUtilities.length} caret classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, ${caretUtilities.length} caret classes, ${scrollSnapUtilities.length} scroll-snap classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
