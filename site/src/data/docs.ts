@@ -83,6 +83,8 @@ const lineClampClasses = [
     'line-clamp-none',
 ];
 
+const textWrapClasses = ['text-wrap-balance', 'text-wrap-pretty', 'text-wrap-wrap', 'text-wrap-nowrap'];
+
 const logicalSpacingClasses = ['m-inline', 'm-block', 'p-inline', 'p-block'].flatMap((prefix) =>
     spacingScales.map((scale) => `${prefix}-${scale}`)
 );
@@ -1136,6 +1138,40 @@ const typography: DocPage[] = [
             },
         ],
         notes: ['truncate is single-line only. The multi-line utilities use the -webkit-box implementation for broad browser support and include overflow hidden. Use line-clamp-none to restore normal flow.', 'See the <a href="../../patterns/layouts/">layout patterns guide</a> for complete examples.'],
+    }),
+    page({
+        slug: 'typography/text-wrap',
+        title: 'Text Wrap',
+        description: 'Improve wrapping for headings, paragraphs and compact UI copy.',
+        group: 'typography',
+        order: 13,
+        intro: 'Text wrap utilities map to the modern text-wrap property. Use balance for short headings, pretty for paragraphs, and nowrap only when the text must stay on one line.',
+        classes: textWrapClasses,
+        demos: [
+            {
+                title: 'Balanced heading',
+                description: 'Balance avoids an orphaned word in a short heading. Compare it with the default wrapping below.',
+                code: `<div class="flex flex-wrap gap-3 w-full">
+  <div class="w-18rem p-3 surface-card border-round border-1 surface-border">
+    <div class="text-xs font-semibold text-primary mb-1">BALANCED</div>
+    <h3 class="text-wrap-balance text-xl font-bold">Ship a layout that works anywhere</h3>
+  </div>
+  <div class="w-18rem p-3 surface-card border-round border-1 surface-border">
+    <div class="text-xs font-semibold text-primary mb-1">DEFAULT</div>
+    <h3 class="text-xl font-bold">Ship a layout that works anywhere</h3>
+  </div>
+</div>`,
+            },
+            {
+                title: 'Pretty paragraph',
+                description: 'Pretty is designed for body copy; nowrap is useful for short labels but should not hide long text.',
+                code: `<div class="w-20rem p-3 surface-card border-round border-1 surface-border">
+  <p class="text-wrap-pretty text-sm">A compact card reads more comfortably when the last line avoids a single lonely word and the paragraph keeps a steady rhythm.</p>
+  <p class="text-wrap-nowrap text-sm mt-2">This label stays on one line.</p>
+</div>`,
+            },
+        ],
+        notes: ['These utilities are progressive enhancements: browsers that do not support text-wrap keep their normal wrapping. Avoid text-wrap-nowrap on long content; use truncate or line-clamp when the copy must stay compact.'],
     }),
 ];
 

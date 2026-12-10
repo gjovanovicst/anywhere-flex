@@ -177,9 +177,20 @@ if (!/@media \(prefers-reduced-motion: reduce\)[\s\S]*transition-duration:\s*0\.
     failures.push('Reduced-motion media block must collapse transition durations');
 }
 
+const textWrapUtilities = [
+    ['text-wrap-balance', 'balance'],
+    ['text-wrap-pretty', 'pretty'],
+    ['text-wrap-wrap', 'wrap'],
+    ['text-wrap-nowrap', 'nowrap'],
+];
+for (const [className, value] of textWrapUtilities) {
+    const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*text-wrap:\\s*${value}`);
+    if (!pattern.test(css)) failures.push(`.${className} must set text-wrap: ${value}`);
+}
+
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
