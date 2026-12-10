@@ -6162,6 +6162,34 @@
     "responsive": false,
     "state": null
   },
+  "caret-auto": {
+    "declarations": [
+      "caret-color: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "caret-current": {
+    "declarations": [
+      "caret-color: currentColor !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "caret-primary": {
+    "declarations": [
+      "caret-color: var(--primary-color) !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "caret-transparent": {
+    "declarations": [
+      "caret-color: transparent !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "col": {
     "declarations": [
       "flex-grow: 1",
