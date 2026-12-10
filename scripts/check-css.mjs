@@ -199,9 +199,20 @@ for (const [className, value] of accentUtilities) {
     if (!pattern.test(css)) failures.push(`.${className} must set accent-color: ${value}`);
 }
 
+const caretUtilities = [
+    ['caret-auto', 'auto'],
+    ['caret-primary', 'var\\(--primary-color\\)'],
+    ['caret-current', 'currentColor'],
+    ['caret-transparent', 'transparent'],
+];
+for (const [className, value] of caretUtilities) {
+    const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*caret-color:\\s*${value}`);
+    if (!pattern.test(css)) failures.push(`.${className} must set caret-color: ${value}`);
+}
+
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, ${caretUtilities.length} caret classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);

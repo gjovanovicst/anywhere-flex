@@ -18,8 +18,8 @@ The public site is a static Astro site deployed to GitHub Pages under `/anywhere
 
 ## Current state
 
-- 78 content pages: 73 utility pages, 4 guides (Installation, Theming, Layout patterns, Accessibility) and the home page.
-- 77 documentation routes; 79 HTML files including `404.html`.
+- 79 content pages: 74 utility pages, 4 guides (Installation, Theming, Layout patterns, Accessibility) and the home page.
+- 78 documentation routes; 80 HTML files including `404.html`.
 - Search is a build-time JSON index (`site/src/pages/search-index.json.ts`) with a custom dialog.
 - Machine-readable docs are generated at `/llms.txt` and `/llms-full.txt`.
 - Light, dark and system themes use the published `any-blue` / `any-blue-dark` themes plus site tokens.

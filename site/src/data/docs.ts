@@ -85,6 +85,7 @@ const lineClampClasses = [
 
 const textWrapClasses = ['text-wrap-balance', 'text-wrap-pretty', 'text-wrap-wrap', 'text-wrap-nowrap'];
 const accentClasses = ['accent-auto', 'accent-primary', 'accent-current', 'accent-transparent'];
+const caretClasses = ['caret-auto', 'caret-primary', 'caret-current', 'caret-transparent'];
 
 const logicalSpacingClasses = ['m-inline', 'm-block', 'p-inline', 'p-block'].flatMap((prefix) =>
     spacingScales.map((scale) => `${prefix}-${scale}`)
@@ -1787,6 +1788,36 @@ const interactivity: DocPage[] = [
             },
         ],
         notes: ['Accent color affects browser-drawn controls only; fully custom controls need their own colors. Verify the selected state in light, dark and forced-colors modes, and keep a visible focus ring on the input.'],
+    }),
+    page({
+        slug: 'interactivity/caret-color',
+        title: 'Caret Color',
+        description: 'Match the text caret to the theme or a semantic state.',
+        group: 'interactivity',
+        order: 9,
+        intro: 'Caret color changes the blinking insertion point in text fields. Use the theme accent for consistency, currentColor to inherit from text, or transparent only when a custom caret is drawn elsewhere.',
+        classes: caretClasses,
+        demos: [
+            {
+                title: 'Text fields',
+                description: 'Focus each field to compare the caret color.',
+                code: `<div class="flex flex-column gap-3 w-full p-3 surface-card border-round border-1 surface-border">
+  <input class="inputfield caret-primary" value="caret-primary" aria-label="caret-primary example" />
+  <input class="inputfield caret-current text-primary" value="caret-current" aria-label="caret-current example" />
+  <input class="inputfield caret-auto" value="caret-auto" aria-label="caret-auto example" />
+  <input class="inputfield caret-transparent" value="caret-transparent" aria-label="caret-transparent example" />
+</div>`,
+            },
+            {
+                title: 'Textarea',
+                description: 'Use currentColor when the caret should follow the field text.',
+                code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <label for="caret-note" class="block text-sm font-semibold mb-1">Release note</label>
+  <textarea id="caret-note" class="inputfield caret-current w-full" rows="3">A shorter caret that follows the text color.</textarea>
+</div>`,
+            },
+        ],
+        notes: ['The caret is visible only while the field is focused. Keep a visible focus ring and never use caret-transparent without an equivalent custom indicator. Verify the field in light, dark and forced-colors modes.'],
     }),
 ];
 
