@@ -1843,7 +1843,7 @@ const interactivity: DocPage[] = [
             {
                 title: 'Horizontal carousel',
                 description: 'Scroll horizontally with a trackpad or keyboard; each card snaps to the start of the container.',
-                code: `<div class="snap-x flex gap-3 overflow-x-auto p-2 w-full surface-100 border-round">
+                code: `<div class="snap-x flex gap-3 overflow-x-auto p-2 w-full surface-100 border-round" tabindex="0" role="region" aria-label="Project carousel">
   <div class="snap-start flex-none w-16rem p-3 bg-blue-700 text-white border-round">Overview</div>
   <div class="snap-start flex-none w-16rem p-3 bg-cyan-800 text-white border-round">Activity</div>
   <div class="snap-start snap-always flex-none w-16rem p-3 bg-blue-700 text-white border-round">Settings</div>
@@ -1852,7 +1852,7 @@ const interactivity: DocPage[] = [
             {
                 title: 'Vertical list',
                 description: 'Snap rows in a constrained vertical scroller without hiding keyboard focus.',
-                code: `<div class="snap-y overflow-y-auto h-16rem w-full surface-100 border-round p-2">
+                code: `<div class="snap-y overflow-y-auto h-16rem w-full surface-100 border-round p-2" tabindex="0" role="region" aria-label="Deployment activity">
   <div class="snap-start h-6rem mb-2 p-3 surface-card border-round border-1 surface-border">Build passed</div>
   <div class="snap-start h-6rem mb-2 p-3 surface-card border-round border-1 surface-border">Deploy queued</div>
   <div class="snap-start h-6rem p-3 surface-card border-round border-1 surface-border">Release published</div>
