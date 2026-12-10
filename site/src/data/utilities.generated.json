@@ -449,6 +449,34 @@
     "responsive": true,
     "state": null
   },
+  "accent-auto": {
+    "declarations": [
+      "accent-color: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "accent-current": {
+    "declarations": [
+      "accent-color: currentColor !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "accent-primary": {
+    "declarations": [
+      "accent-color: var(--primary-color) !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "accent-transparent": {
+    "declarations": [
+      "accent-color: transparent !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "active:bg-black-alpha-10:active": {
     "declarations": [
       "background-color: rgba(0,0,0,0.1) !important"

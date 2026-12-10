@@ -84,6 +84,7 @@ const lineClampClasses = [
 ];
 
 const textWrapClasses = ['text-wrap-balance', 'text-wrap-pretty', 'text-wrap-wrap', 'text-wrap-nowrap'];
+const accentClasses = ['accent-auto', 'accent-primary', 'accent-current', 'accent-transparent'];
 
 const logicalSpacingClasses = ['m-inline', 'm-block', 'p-inline', 'p-block'].flatMap((prefix) =>
     spacingScales.map((scale) => `${prefix}-${scale}`)
@@ -1755,6 +1756,37 @@ const interactivity: DocPage[] = [
             },
         ],
         notes: ['Never remove the focus indicator without providing an equally visible custom state. Test with Tab, Shift+Tab and a high-contrast theme. See the <a href="../../accessibility/">accessibility guide</a> for the full keyboard checklist.'],
+    }),
+    page({
+        slug: 'interactivity/accent-color',
+        title: 'Accent Color',
+        description: 'Tint native checkboxes, radios, ranges and progress controls.',
+        group: 'interactivity',
+        order: 8,
+        intro: 'Accent color styles the browser-drawn parts of native controls. Use the theme accent for consistency, or currentColor when the control should follow its surrounding text.',
+        classes: accentClasses,
+        demos: [
+            {
+                title: 'Checkboxes and radios',
+                description: 'Native controls keep their platform behavior while picking up the theme accent.',
+                code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <label class="flex align-items-center gap-2 mb-2"><input type="checkbox" class="accent-primary" checked /> accent-primary checkbox</label>
+  <label class="flex align-items-center gap-2 mb-2"><input type="checkbox" class="accent-current" checked /> accent-current checkbox</label>
+  <label class="flex align-items-center gap-2 mb-2"><input type="checkbox" class="accent-auto" checked /> accent-auto checkbox</label>
+  <label class="flex align-items-center gap-2 mb-2"><input type="checkbox" class="accent-transparent" /> accent-transparent checkbox</label>
+  <label class="flex align-items-center gap-2"><input type="radio" name="accent-demo" class="accent-primary" checked /> accent-primary radio</label>
+</div>`,
+            },
+            {
+                title: 'Range input',
+                description: 'The range track and thumb follow the same accent.',
+                code: `<div class="w-full p-3 surface-card border-round border-1 surface-border">
+  <label for="accent-range" class="block text-sm font-semibold mb-1">Coverage</label>
+  <input id="accent-range" type="range" class="accent-primary w-full" min="0" max="100" value="64" />
+</div>`,
+            },
+        ],
+        notes: ['Accent color affects browser-drawn controls only; fully custom controls need their own colors. Verify the selected state in light, dark and forced-colors modes, and keep a visible focus ring on the input.'],
     }),
 ];
 
