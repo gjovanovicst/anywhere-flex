@@ -29728,6 +29728,34 @@
     "responsive": false,
     "state": null
   },
+  "text-wrap-balance": {
+    "declarations": [
+      "text-wrap: balance"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "text-wrap-nowrap": {
+    "declarations": [
+      "text-wrap: nowrap"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "text-wrap-pretty": {
+    "declarations": [
+      "text-wrap: pretty"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "text-wrap-wrap": {
+    "declarations": [
+      "text-wrap: wrap"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "text-xl": {
     "declarations": [
       "font-size: 1.25rem !important"
