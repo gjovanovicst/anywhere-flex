@@ -54,6 +54,16 @@ Tracked in the [1.4.1 milestone](https://github.com/adaleks/anywhere-flex/milest
 - Keep `.hidden` authoritative when combined with `.sr-only-focusable`.
 - Add a regression test for the combined classes.
 
+## 1.5.0 — Modern CSS utilities
+
+Tracked in the [1.5.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/7).
+
+- Container queries with `cq-*` variants.
+- Scroll-snap utilities.
+- Text-wrap, accent-color and caret-color utilities.
+- Subgrid helpers.
+- A modern CSS guide.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.
