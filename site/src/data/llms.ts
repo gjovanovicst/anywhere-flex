@@ -1,5 +1,5 @@
 export const siteSummary =
-    'AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI and static pages. It covers flexbox, grid, spacing, sizing, typography, backgrounds, borders, effects, transitions, animations, transforms and interactivity.';
+    'AnywhereFlex is a lightweight, framework-independent CSS utility framework for modern responsive interfaces. It covers flexbox, grid, spacing, sizing, typography, backgrounds, borders, effects, transitions, animations, transforms and interactivity, driven by themeable CSS variables.';
 
 export const guides = [
     {

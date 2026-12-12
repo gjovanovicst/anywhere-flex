@@ -1,6 +1,6 @@
 # AnywhereFlex
 
-AnywhereFlex is a lightweight responsive CSS utility library to accompany Anywhere UI libraries and static webpages as well.
+AnywhereFlex is a lightweight, framework-independent CSS utility framework for modern responsive interfaces.
 
 ## Installation
 
