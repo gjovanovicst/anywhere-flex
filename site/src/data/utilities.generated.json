@@ -9933,11 +9933,29 @@
     "responsive": false,
     "state": null
   },
+  "grid-cols-subgrid": {
+    "declarations": [
+      "display: grid !important",
+      "grid-template-columns: subgrid !important",
+      "grid-template-columns: repeat(auto-fit, minmax(0, 1fr))"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "grid-nogutter": {
     "declarations": [
       "margin-right: 0",
       "margin-left: 0",
       "margin-top: 0"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "grid-rows-subgrid": {
+    "declarations": [
+      "display: grid !important",
+      "grid-template-rows: subgrid !important",
+      "grid-template-rows: auto"
     ],
     "responsive": false,
     "state": null

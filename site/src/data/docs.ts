@@ -98,6 +98,7 @@ const scrollSnapClasses = [
     'snap-normal',
     'snap-always',
 ];
+const subgridClasses = ['grid-cols-subgrid', 'grid-rows-subgrid'];
 
 const logicalSpacingClasses = ['m-inline', 'm-block', 'p-inline', 'p-block'].flatMap((prefix) =>
     spacingScales.map((scale) => `${prefix}-${scale}`)
@@ -598,6 +599,43 @@ const grid: DocPage[] = [
             'The `.inputfield` class is part of the documentation shell, not the utility library. Use your own form control styles in production.',
             '`formgrid` is a modifier used together with `.grid`; it does not emit styles on its own. Combine them as `class="formgrid grid"`.',
         ],
+    }),
+    page({
+        slug: 'grid/subgrid',
+        title: 'Subgrid',
+        description: 'Align nested grid items to the tracks of a parent CSS grid.',
+        group: 'grid',
+        order: 3,
+        intro: 'Subgrid lets a nested grid reuse its parent tracks. The parent must be a CSS grid; the existing .grid class is a flexbox 12-column helper, so use display: grid on a custom parent container.',
+        classes: subgridClasses,
+        demos: [
+            {
+                title: 'Column alignment',
+                description: 'The nested row spans all three parent columns and its cells align to the parent tracks.',
+                code: `<div class="w-full surface-card border-round border-1 surface-border p-3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem;">
+  <div class="text-xs font-semibold text-primary">Metric</div>
+  <div class="text-xs font-semibold text-primary">Q1</div>
+  <div class="text-xs font-semibold text-primary">Q2</div>
+  <div class="grid-cols-subgrid" style="grid-column:1/-1;gap:0.75rem;">
+    <div class="surface-100 p-2 border-round">Revenue</div>
+    <div class="surface-100 p-2 border-round">$42k</div>
+    <div class="surface-100 p-2 border-round">$51k</div>
+  </div>
+</div>`,
+            },
+            {
+                title: 'Row alignment',
+                description: 'Nested rows can share the parent row tracks instead of guessing their heights.',
+                code: `<div class="w-full surface-card border-round border-1 surface-border p-3" style="display:grid;grid-template-rows:auto auto auto;gap:0.5rem;">
+  <div class="text-xs font-semibold text-primary">Activity</div>
+  <div class="grid-rows-subgrid" style="grid-row:2/-1;gap:0.5rem;">
+    <div class="surface-100 p-2 border-round">Build passed</div>
+    <div class="surface-100 p-2 border-round">Deploy queued</div>
+  </div>
+</div>`,
+            },
+        ],
+        notes: ['Subgrid support varies by browser; the utilities include a fallback that keeps the nested element a normal grid. The parent must use CSS grid, not the flexbox .grid helper. Test rows and columns in the browsers you support before relying on exact track alignment.'],
     }),
 ];
 
