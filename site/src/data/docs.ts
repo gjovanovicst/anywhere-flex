@@ -99,6 +99,44 @@ const scrollSnapClasses = [
     'snap-always',
 ];
 const subgridClasses = ['grid-cols-subgrid', 'grid-rows-subgrid'];
+const containerQueryUtilities = [
+    'block',
+    'flex',
+    'hidden',
+    'inline',
+    'inline-flex',
+    'flex-row',
+    'flex-column',
+    'flex-wrap',
+    'flex-nowrap',
+    'align-items-start',
+    'align-items-center',
+    'align-items-end',
+    'justify-content-start',
+    'justify-content-center',
+    'justify-content-end',
+    'justify-content-between',
+    'gap-0',
+    'gap-2',
+    'gap-4',
+    'gap-6',
+    'w-full',
+    'w-auto',
+    'p-0',
+    'p-2',
+    'p-4',
+];
+const containerClasses = [
+    'container-type-inline-size',
+    'container-type-size',
+    'container-type-normal',
+    'container-name-card',
+    'container-name-sidebar',
+    'container-name-main',
+    ...['sm', 'md', 'lg', 'xl'].flatMap((breakpoint) =>
+        containerQueryUtilities.map((name) => 'cq-' + breakpoint + ':' + name)
+    ),
+];
 
 const logicalSpacingClasses = ['m-inline', 'm-block', 'p-inline', 'p-block'].flatMap((prefix) =>
     spacingScales.map((scale) => `${prefix}-${scale}`)
@@ -636,6 +674,50 @@ const grid: DocPage[] = [
             },
         ],
         notes: ['Subgrid support varies by browser; the utilities include a fallback that keeps the nested element a normal grid. The parent must use CSS grid, not the flexbox .grid helper. Test rows and columns in the browsers you support before relying on exact track alignment.'],
+    }),
+    page({
+        slug: 'grid/container-queries',
+        title: 'Container Queries',
+        description: 'Make components respond to their container instead of the viewport.',
+        group: 'grid',
+        order: 4,
+        intro: 'Container queries let a component change layout based on its own width. Mark a wrapper with container-type-inline-size, then use cq-sm:, cq-md:, cq-lg: or cq-xl: variants on its children.',
+        classes: containerClasses,
+        demos: [
+            {
+                title: 'Narrow and wide containers',
+                description: 'Both components start as a column. Only the wide container crosses the 576px container breakpoint and switches to a row.',
+                code: `<div class="flex flex-column gap-4 w-full">
+  <div class="container-type-inline-size w-14rem p-3 surface-card border-round border-1 surface-border">
+    <div class="text-xs font-semibold text-primary mb-2">NARROW</div>
+    <div class="flex flex-column gap-2 cq-sm:flex-row cq-sm:align-items-center">
+      <span class="p-2 surface-100 border-round">Build</span>
+      <span class="p-2 surface-100 border-round">24 passing</span>
+    </div>
+  </div>
+  <div class="w-full overflow-x-auto" tabindex="0" role="region" aria-label="Wide container example">
+    <div class="container-type-inline-size container-name-card p-3 surface-card border-round border-1 surface-border" style="width:40rem">
+      <div class="text-xs font-semibold text-primary mb-2">WIDE · NAMED CARD</div>
+      <div class="flex flex-column gap-2 cq-sm:flex-row cq-sm:align-items-center cq-sm:justify-content-between cq-sm:gap-4">
+        <span class="p-2 surface-100 border-round">Build</span>
+        <span class="p-2 surface-100 border-round">24 passing</span>
+        <span class="p-2 surface-100 border-round">Ready to deploy</span>
+      </div>
+    </div>
+  </div>
+</div>`,
+            },
+            {
+                title: 'Container padding step',
+                description: 'Container variants can adjust spacing without a viewport media query.',
+                code: `<div class="container-type-inline-size w-full p-3 surface-card border-round border-1 surface-border">
+  <div class="p-2 cq-md:p-4 surface-100 border-round">
+    This panel uses p-2 in a narrow container and p-4 once the container is at least 768px wide.
+  </div>
+</div>`,
+            },
+        ],
+        notes: ['Container variants use the same 576/768/992/1200 thresholds as viewport variants, but the cq- prefix makes the query scope explicit. Without container query support the base classes still apply; use viewport variants as a fallback. Named containers can be targeted from custom CSS with @container card (...).'],
     }),
 ];
 

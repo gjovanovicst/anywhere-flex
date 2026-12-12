@@ -236,9 +236,28 @@ for (const [className, property, value] of subgridUtilities) {
     if (!pattern.test(css)) failures.push(`.${className} must set ${property}: ${value}`);
 }
 
+const containerUtilities = [
+    ['container-type-inline-size', 'container-type', 'inline-size'],
+    ['container-type-size', 'container-type', 'size'],
+    ['container-type-normal', 'container-type', 'normal'],
+    ['container-name-card', 'container-name', 'card'],
+    ['container-name-sidebar', 'container-name', 'sidebar'],
+    ['container-name-main', 'container-name', 'main'],
+];
+for (const [className, property, value] of containerUtilities) {
+    const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*${property}:\\s*${value}`);
+    if (!pattern.test(css)) failures.push(`.${className} must set ${property}: ${value}`);
+}
+if (!/@container \(min-width: 576px\)[\s\S]*\.cq-sm\\:flex-row\s*\{[^}]*flex-direction:\s*row/.test(css)) {
+    failures.push('cq-sm:flex-row container variant is missing');
+}
+if (!/@container \(min-width: 768px\)[\s\S]*\.cq-md\\:p-4\s*\{[^}]*padding:\s*1\.5rem/.test(css)) {
+    failures.push('cq-md:p-4 container variant is missing');
+}
+
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, ${caretUtilities.length} caret classes, ${scrollSnapUtilities.length} scroll-snap classes, ${subgridUtilities.length} subgrid classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, ${caretUtilities.length} caret classes, ${scrollSnapUtilities.length} scroll-snap classes, ${subgridUtilities.length} subgrid classes, 6 container classes and container variants, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
