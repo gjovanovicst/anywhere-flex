@@ -5,12 +5,13 @@
 [![CI](https://github.com/adaleks/anywhere-flex/actions/workflows/ci.yml/badge.svg)](https://github.com/adaleks/anywhere-flex/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-live-2563eb.svg)](https://adaleks.github.io/anywhere-flex/)
 
-AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI and static web pages. It provides flexbox, grid, spacing, sizing, typography, borders, effects and motion utilities driven by themeable CSS variables.
+AnywhereFlex is a lightweight, framework-independent CSS utility framework for modern responsive interfaces. It provides flexbox, grid, spacing, sizing, typography, borders, effects and motion utilities driven by themeable CSS variables.
 
 - **25 KB gzipped** for the full build
 - **Zero runtime dependencies**
 - **Responsive prefixes**: `sm:`, `md:`, `lg:`, `xl:`
-- **Theme-native**: consumes Anywhere UI color and surface variables
+- **Framework-independent**: works in Angular, React, Vue or plain HTML, with optional Anywhere UI integration
+- **Theme-native**: driven by CSS variables; can reuse Anywhere UI color and surface tokens
 - **Light, dark and system** documentation, with copy-ready examples
 
 ## Install

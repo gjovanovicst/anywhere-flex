@@ -1,7 +1,7 @@
 {
     "name": "@anywhere-ui/flex",
     "version": "1.5.0",
-    "description": "AnywhereFlex is a lightweight responsive CSS utility library to accompany Anywhere UI libraries and static webpages as well.",
+    "description": "AnywhereFlex is a lightweight, framework-independent CSS utility framework for modern responsive interfaces.",
     "style": "anywhere-flex.css",
     "sass": "scss/anywhere-flex.scss",
     "files": [

@@ -4,7 +4,7 @@ Guidance for AI coding agents and human contributors working in this repository.
 
 ## What this project is
 
-AnywhereFlex is a lightweight, responsive CSS utility library for Anywhere UI and static web pages. The repository contains:
+AnywhereFlex is a lightweight, framework-independent CSS utility framework for modern responsive interfaces. The repository contains:
 
 | Part | Path | Status |
 | --- | --- | --- |
