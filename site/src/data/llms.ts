@@ -11,6 +11,7 @@ export const guides = [
             'Load anywhere-flex.css and themes/any-blue.css. Add themes/any-blue-dark.css and data-theme="dark" for dark mode.',
             'CDN examples are pinned to the current package version.',
             'The package includes the scss/ entry point for spacing, breakpoint and theme customization.',
+            'Framework setup examples cover Vite, Angular CLI, React, Vue and plain HTML.',
         ],
     },
     {

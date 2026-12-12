@@ -27,15 +27,51 @@ const scss = `@import '@anywhere-ui/flex/scss/anywhere-flex';
 @import '@anywhere-ui/flex/scss/themes/any-blue-dark';`;
 const purge = `// Example: keep only the classes used in your project
 npx purgecss --css anywhere-flex.min.css --content "src/**/*.{html,js,jsx,ts,tsx,vue}" --output dist/`;
+
+const vitePlain = `npm create vite@latest my-app -- --template vanilla-ts
+cd my-app
+npm install
+npm install @anywhere-ui/flex`;
+const vitePlainEntry = `// src/main.ts
+import '@anywhere-ui/flex/anywhere-flex.css';
+import '@anywhere-ui/flex/themes/any-blue.css';
+import '@anywhere-ui/flex/themes/any-blue-dark.css';`;
+const reactEntry = `// src/main.jsx
+import '@anywhere-ui/flex/anywhere-flex.css';
+import '@anywhere-ui/flex/themes/any-blue.css';
+import '@anywhere-ui/flex/themes/any-blue-dark.css';`;
+const vueEntry = `// src/main.ts
+import '@anywhere-ui/flex/anywhere-flex.css';
+import '@anywhere-ui/flex/themes/any-blue.css';
+import '@anywhere-ui/flex/themes/any-blue-dark.css';`;
+const angularJson = `{
+  "projects": {
+    "my-app": {
+      "architect": {
+        "build": {
+          "options": {
+            "styles": [
+              "node_modules/@anywhere-ui/flex/anywhere-flex.css",
+              "node_modules/@anywhere-ui/flex/themes/any-blue.css",
+              "node_modules/@anywhere-ui/flex/themes/any-blue-dark.css",
+              "src/styles.css"
+            ]
+          }
+        }
+      }
+    }
+  }
+}`;
 ---
 
 <DocsLayout
     title="Installation"
-    description="Install AnywhereFlex from npm or load it from a CDN, then add a theme."
+    description="Install AnywhereFlex with npm or a CDN, and set it up in Vite, Angular, React, Vue or plain HTML."
     current="/docs/getting-started/"
     groupLabel="Getting started"
     toc={[
         { id: 'npm', label: 'npm' },
+        { id: 'frameworks', label: 'Framework setup' },
         { id: 'cdn', label: 'CDN' },
         { id: 'themes', label: 'Themes' },
         { id: 'sass', label: 'Sass source' },
@@ -52,6 +88,38 @@ npx purgecss --css anywhere-flex.min.css --content "src/**/*.{html,js,jsx,ts,tsx
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
             <div><b>Package name.</b> The old <span class="chip">anywhere-flex</span> package does not exist. Use the scoped <span class="chip">@anywhere-ui/flex</span> package.</div>
         </div>
+    </section>
+
+    <section id="frameworks">
+        <h2 class="doc-h2">Framework setup</h2>
+        <p class="doc-p">AnywhereFlex is framework-independent. These paths load the compiled CSS and the default theme; add the dark theme only when the app uses <span class="chip">data-theme="dark"</span>.</p>
+
+        <h3 class="doc-h3">Vite</h3>
+        <CodeBlock code={vitePlain} file="Terminal" lang="bash" />
+        <CodeBlock code={vitePlainEntry} file="src/main.ts" lang="ts" />
+
+        <h3 class="doc-h3">Angular CLI</h3>
+        <CodeBlock code={`npx @angular/cli new my-app
+cd my-app
+npm install @anywhere-ui/flex`} file="Terminal" lang="bash" />
+        <p class="doc-p">Add the package styles to the existing <span class="chip">styles</span> array in <span class="chip">angular.json</span>:</p>
+        <CodeBlock code={angularJson} file="angular.json" lang="json" />
+
+        <h3 class="doc-h3">React</h3>
+        <CodeBlock code={`npm create vite@latest my-app -- --template react
+cd my-app
+npm install
+npm install @anywhere-ui/flex`} file="Terminal" lang="bash" />
+        <CodeBlock code={reactEntry} file="src/main.jsx" lang="jsx" />
+
+        <h3 class="doc-h3">Vue</h3>
+        <CodeBlock code={`npm create vite@latest my-app -- --template vue
+cd my-app
+npm install
+npm install @anywhere-ui/flex`} file="Terminal" lang="bash" />
+        <CodeBlock code={vueEntry} file="src/main.ts" lang="ts" />
+
+        <p class="doc-p">For a static page, use the <a href="#cdn">CDN section</a>. For build-time spacing or breakpoint changes, use the <a href="#sass">Sass source</a>.</p>
     </section>
 
     <section id="cdn">
