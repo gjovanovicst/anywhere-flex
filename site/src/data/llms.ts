@@ -46,4 +46,16 @@ export const guides = [
             'Run axe with WCAG 2.1 A/AA tags and complete a keyboard walkthrough.',
         ],
     },
+    {
+        title: 'Modern CSS',
+        description: 'Container queries, scroll snap, text-wrap, native control colors and subgrid.',
+        url: '/docs/modern-css/',
+        body: [
+            'Container queries use container-type-inline-size and cq-sm/md/lg/xl variants.',
+            'Scroll snap puts snap-x/y/both on the container and snap-start/end/center on its children.',
+            'Text-wrap balance suits headings; pretty suits paragraphs.',
+            'Accent and caret colors follow the theme on native controls and text fields.',
+            'Subgrid requires a CSS grid parent, not the flexbox .grid helper.',
+        ],
+    },
 ];
