@@ -1,0 +1,21 @@
+.grid-cols-subgrid {
+    display: grid !important;
+    grid-template-columns: subgrid !important;
+}
+
+.grid-rows-subgrid {
+    display: grid !important;
+    grid-template-rows: subgrid !important;
+}
+
+@supports not (grid-template-columns: subgrid) {
+    .grid-cols-subgrid {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+}
+
+@supports not (grid-template-rows: subgrid) {
+    .grid-rows-subgrid {
+        grid-template-rows: auto;
+    }
+}

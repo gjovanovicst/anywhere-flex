@@ -227,9 +227,18 @@ for (const [className, property, value] of scrollSnapUtilities) {
     if (!pattern.test(css)) failures.push(`.${className} must set ${property}: ${value}`);
 }
 
+const subgridUtilities = [
+    ['grid-cols-subgrid', 'grid-template-columns', 'subgrid'],
+    ['grid-rows-subgrid', 'grid-template-rows', 'subgrid'],
+];
+for (const [className, property, value] of subgridUtilities) {
+    const pattern = new RegExp(`\\.${className}\\s*\\{[^}]*${property}:\\s*${value}`);
+    if (!pattern.test(css)) failures.push(`.${className} must set ${property}: ${value}`);
+}
+
 if (failures.length) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
 }
 
-console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, ${caretUtilities.length} caret classes, ${scrollSnapUtilities.length} scroll-snap classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
+console.log(`CSS checks passed: ${groups.length * scales.length} gap classes, ${aspects.length} aspect ratios, ${objectFits.length + objectPositions.length} object classes, 8 line-clamp classes, ${textWrapUtilities.length} text-wrap classes, ${accentUtilities.length} accent classes, ${caretUtilities.length} caret classes, ${scrollSnapUtilities.length} scroll-snap classes, ${subgridUtilities.length} subgrid classes, 44 logical classes, 7 accessibility/focus classes and responsive variants.`);
