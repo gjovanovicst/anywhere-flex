@@ -1,0 +1,74 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+    title="Why AnywhereFlex"
+    description="What the utility layer covers, what stays in component libraries, and how to adopt it."
+    current="/docs/why-anywhereflex/"
+    groupLabel="Getting started"
+    toc={[
+        { id: 'coverage', label: 'What it covers' },
+        { id: 'boundaries', label: 'What stays in components' },
+        { id: 'responsive', label: 'Responsive model' },
+        { id: 'theming', label: 'Theming' },
+        { id: 'accessibility', label: 'Accessibility' },
+        { id: 'adoption', label: 'Adoption checklist' },
+    ]}
+>
+    <p class="doc-lead">AnywhereFlex is a small CSS layer for layout, spacing and presentation. It is designed to sit beside a component library, not to replace one.</p>
+
+    <section id="coverage">
+        <h2 class="doc-h2">What it covers</h2>
+        <p class="doc-p">The library provides utility classes for flexbox, the 12-column grid, spacing, sizing, typography, backgrounds, borders, effects, motion and interactivity. Responsive prefixes and container-query variants let the same class layer adapt without extra CSS files.</p>
+        <ul class="doc-list">
+            <li>Layout and alignment for pages and components.</li>
+            <li>Spacing, sizing and responsive display changes.</li>
+            <li>Typography, color, surface and border utilities.</li>
+            <li>Focus, screen-reader and reduced-motion helpers.</li>
+        </ul>
+    </section>
+
+    <section id="boundaries">
+        <h2 class="doc-h2">What stays in components</h2>
+        <p class="doc-p">Utilities are best at composition: arranging regions, setting rhythm and handling small responsive changes. Complex controls still belong in a component library.</p>
+        <ul class="doc-list">
+            <li>Dialogs, menus, date pickers and other stateful widgets.</li>
+            <li>Keyboard interaction, focus trapping and ARIA behavior.</li>
+            <li>Application state, data fetching and validation.</li>
+            <li>Design-system decisions that need a shared component API.</li>
+        </ul>
+        <p class="doc-p">Use utilities at the edges of a component, or inside a component that already owns its behavior. Do not reimplement a widget only to avoid writing component CSS.</p>
+    </section>
+
+    <section id="responsive">
+        <h2 class="doc-h2">Responsive model</h2>
+        <p class="doc-p">Viewport prefixes (<span class="chip">sm:</span>, <span class="chip">md:</span>, <span class="chip">lg:</span>, <span class="chip">xl:</span>) are the default. Container variants (<span class="chip">cq-sm:</span> and up) let a card respond to its own width when the layout is composed from reusable panels.</p>
+        <p class="doc-p">There is no JavaScript runtime and no layout observer. The browser handles media and container queries directly.</p>
+    </section>
+
+    <section id="theming">
+        <h2 class="doc-h2">Theming</h2>
+        <p class="doc-p">Colors, surfaces and borders come from CSS variables. Include the bundled <span class="chip">any-blue</span> theme, define your own variables, or reuse Anywhere UI tokens when the app already has them. Light, dark and system modes are driven by attributes, not duplicated class sets.</p>
+        <p class="doc-p">Read the <a href="../theming/">theming guide</a> for the variable list and a custom theme example.</p>
+    </section>
+
+    <section id="accessibility">
+        <h2 class="doc-h2">Accessibility</h2>
+        <p class="doc-p">The package includes <span class="chip">focus-ring</span>, <span class="chip">sr-only</span>, <span class="chip">sr-only-focusable</span> and reduced-motion behavior. The documentation is checked with axe across every route in light and dark themes, plus forced-colors and visual regression audits.</p>
+        <p class="doc-p">Utilities can support accessible markup, but they cannot supply missing labels or keyboard behavior. Test the complete interface. See the <a href="../accessibility/">accessibility guide</a>.</p>
+    </section>
+
+    <section id="adoption">
+        <h2 class="doc-h2">Adoption checklist</h2>
+        <ol class="doc-list">
+            <li>Install <span class="chip">@anywhere-ui/flex</span> and load a theme.</li>
+            <li>Set up the page shell with flex, grid, spacing and responsive display utilities.</li>
+            <li>Keep complex widgets in your component library.</li>
+            <li>Use container variants for reusable cards and panels.</li>
+            <li>Verify focus, keyboard flow and both themes.</li>
+            <li>Purge unused classes before production.</li>
+        </ol>
+        <p class="doc-p">Start with <a href="../getting-started/">Installation</a>, then use the <a href="../modern-css/">modern CSS guide</a> for container queries, scroll snap and subgrid.</p>
+    </section>
+</DocsLayout>
