@@ -673,7 +673,7 @@ const grid: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Subgrid support varies by browser; the utilities include a fallback that keeps the nested element a normal grid. The parent must use CSS grid, not the flexbox .grid helper. Test rows and columns in the browsers you support before relying on exact track alignment.'],
+        notes: ['Subgrid support varies by browser; the utilities include a fallback that keeps the nested element a normal grid. The parent must use CSS grid, not the flexbox .grid helper. Test rows and columns in the browsers you support before relying on exact track alignment. See the <a href="../../modern-css/">modern CSS guide</a> for combined examples.'],
     }),
     page({
         slug: 'grid/container-queries',
@@ -717,7 +717,7 @@ const grid: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Container variants use the same 576/768/992/1200 thresholds as viewport variants, but the cq- prefix makes the query scope explicit. Without container query support the base classes still apply; use viewport variants as a fallback. Named containers can be targeted from custom CSS with @container card (...).'],
+        notes: ['Container variants use the same 576/768/992/1200 thresholds as viewport variants, but the cq- prefix makes the query scope explicit. Without container query support the base classes still apply; use viewport variants as a fallback. Named containers can be targeted from custom CSS with @container card (...). See the <a href="../../modern-css/">modern CSS guide</a> for combined examples.'],
     }),
 ];
 
@@ -1305,7 +1305,7 @@ const typography: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['These utilities are progressive enhancements: browsers that do not support text-wrap keep their normal wrapping. Avoid text-wrap-nowrap on long content; use truncate or line-clamp when the copy must stay compact.'],
+        notes: ['These utilities are progressive enhancements: browsers that do not support text-wrap keep their normal wrapping. Avoid text-wrap-nowrap on long content; use truncate or line-clamp when the copy must stay compact. See the <a href="../../modern-css/">modern CSS guide</a> for combined examples.'],
     }),
 ];
 
@@ -1919,7 +1919,7 @@ const interactivity: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Accent color affects browser-drawn controls only; fully custom controls need their own colors. Verify the selected state in light, dark and forced-colors modes, and keep a visible focus ring on the input.'],
+        notes: ['Accent color affects browser-drawn controls only; fully custom controls need their own colors. Verify the selected state in light, dark and forced-colors modes, and keep a visible focus ring on the input. See the <a href="../../modern-css/">modern CSS guide</a> for combined examples.'],
     }),
     page({
         slug: 'interactivity/caret-color',
@@ -1949,7 +1949,7 @@ const interactivity: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['The caret is visible only while the field is focused. Keep a visible focus ring and never use caret-transparent without an equivalent custom indicator. Verify the field in light, dark and forced-colors modes.'],
+        notes: ['The caret is visible only while the field is focused. Keep a visible focus ring and never use caret-transparent without an equivalent custom indicator. Verify the field in light, dark and forced-colors modes. See the <a href="../../modern-css/">modern CSS guide</a> for combined examples.'],
     }),
     page({
         slug: 'interactivity/scroll-snap',
@@ -1979,7 +1979,7 @@ const interactivity: DocPage[] = [
 </div>`,
             },
         ],
-        notes: ['Mandatory snapping can make long content feel trapped; use snap-none or a proximity strategy when free scrolling matters more. Always test focus movement and keyboard scrolling inside the container.'],
+        notes: ['Mandatory snapping can make long content feel trapped; use snap-none or a proximity strategy when free scrolling matters more. Always test focus movement and keyboard scrolling inside the container. See the <a href="../../modern-css/">modern CSS guide</a> for combined examples.'],
     }),
 ];
 

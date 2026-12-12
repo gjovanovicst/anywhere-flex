@@ -31,6 +31,13 @@ const guides = [
         url: '/docs/accessibility/',
         keywords: ['accessibility', 'a11y', 'keyboard', 'focus', 'skip link', 'screen reader', 'contrast', 'reduced motion', 'forced colors'],
     },
+    {
+        title: 'Modern CSS',
+        group: 'Getting started',
+        description: 'Container queries, scroll snap, text-wrap, native control colors and subgrid.',
+        url: '/docs/modern-css/',
+        keywords: ['container queries', 'scroll snap', 'text-wrap', 'accent-color', 'caret-color', 'subgrid', 'modern css'],
+    },
 ];
 
 const pages = docPages.map((page) => ({

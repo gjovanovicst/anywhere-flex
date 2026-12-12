@@ -1,0 +1,96 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+
+const containerExample = `<div class="container-type-inline-size w-full">
+  <div class="flex flex-column cq-sm:flex-row cq-sm:align-items-center cq-sm:gap-4">
+    <span>Build</span>
+    <span>24 passing</span>
+    <span>Ready to deploy</span>
+  </div>
+</div>`;
+
+const subgridExample = `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem">
+  <div>Metric</div>
+  <div>Q1</div>
+  <div>Q2</div>
+  <div class="grid-cols-subgrid" style="grid-column:1/-1;gap:0.75rem">
+    <div>Revenue</div>
+    <div>$42k</div>
+    <div>$51k</div>
+  </div>
+</div>`;
+---
+
+<DocsLayout
+    title="Modern CSS"
+    description="Use container queries, scroll snap, text-wrap, native control colors and subgrid together."
+    current="/docs/modern-css/"
+    groupLabel="Getting started"
+    toc={[
+        { id: 'container', label: 'Container queries' },
+        { id: 'snap', label: 'Scroll snap' },
+        { id: 'wrap', label: 'Text wrapping' },
+        { id: 'controls', label: 'Native controls' },
+        { id: 'subgrid', label: 'Subgrid' },
+        { id: 'support', label: 'Support and fallbacks' },
+    ]}
+>
+    <p class="doc-lead">Modern CSS lets a component respond to its own space, settle on meaningful scroll positions and align nested content without JavaScript. These utilities keep those capabilities in the same small class layer.</p>
+
+    <section id="container">
+        <h2 class="doc-h2">Container queries</h2>
+        <p class="doc-p">Mark a wrapper with <span class="chip">container-type-inline-size</span>, then use <span class="chip">cq-sm:</span>, <span class="chip">cq-md:</span>, <span class="chip">cq-lg:</span> or <span class="chip">cq-xl:</span> on its children. The breakpoint follows the container, not the viewport.</p>
+        <CodeBlock code={containerExample} file="card.html" lang="html" />
+        <p class="doc-p">Use <span class="chip">container-name-card</span> when a component needs a named container for custom <span class="chip">@container card (...)</span> rules. See the <a href="../grid/container-queries/">container queries reference</a> for the full variant list.</p>
+    </section>
+
+    <section id="snap">
+        <h2 class="doc-h2">Scroll snap</h2>
+        <p class="doc-p">Put the snap type on the scrolling container and the align/stop utilities on its children. The carousel below is keyboard-scrollable and does not trap focus.</p>
+        <Demo title="Snap carousel" code={`<div class="snap-x flex gap-3 overflow-x-auto p-2 w-full surface-100 border-round" tabindex="0" role="region" aria-label="Modern CSS carousel">
+  <div class="snap-start flex-none w-12rem p-3 bg-blue-700 text-white border-round">One</div>
+  <div class="snap-start flex-none w-12rem p-3 bg-cyan-800 text-white border-round">Two</div>
+  <div class="snap-start snap-always flex-none w-12rem p-3 bg-blue-700 text-white border-round">Three</div>
+</div>`} />
+        <p class="doc-p">Use <span class="chip">snap-none</span> inside a container that should scroll freely. See <a href="../interactivity/scroll-snap/">scroll snap</a> for align and stop options.</p>
+    </section>
+
+    <section id="wrap">
+        <h2 class="doc-h2">Text wrapping</h2>
+        <p class="doc-p">Balance short headings and keep paragraphs from leaving a lonely word. These are progressive enhancements; older browsers keep normal wrapping.</p>
+        <Demo title="Balanced heading" code={`<div class="w-18rem p-3 surface-card border-round border-1 surface-border">
+  <h3 class="text-wrap-balance text-xl font-bold">A layout layer that travels anywhere</h3>
+</div>`} />
+        <p class="doc-p">Use <span class="chip">text-wrap-nowrap</span> only for short labels; use <span class="chip">truncate</span> or <span class="chip">line-clamp-*</span> when the copy must stay compact. See <a href="../typography/text-wrap/">text wrap</a>.</p>
+    </section>
+
+    <section id="controls">
+        <h2 class="doc-h2">Native controls</h2>
+        <p class="doc-p">Native checkboxes, radios and ranges stay familiar when they inherit the theme accent. The caret can follow the text color in the same way.</p>
+        <Demo title="Accent and caret" code={`<div class="flex flex-column gap-3 w-full p-3 surface-card border-round border-1 surface-border">
+  <label class="flex align-items-center gap-2"><input type="checkbox" class="accent-primary" checked /> accent-primary</label>
+  <input class="inputfield caret-primary" value="caret-primary" aria-label="Caret color example" />
+</div>`} />
+        <p class="doc-p">Keep a visible focus ring on every control. See <a href="../interactivity/accent-color/">accent color</a> and <a href="../interactivity/caret-color/">caret color</a>.</p>
+    </section>
+
+    <section id="subgrid">
+        <h2 class="doc-h2">Subgrid</h2>
+        <p class="doc-p">Use <span class="chip">grid-cols-subgrid</span> or <span class="chip">grid-rows-subgrid</span> when a nested row must share its parent's tracks. The parent must be a CSS grid, not the flexbox <span class="chip">.grid</span> helper.</p>
+        <CodeBlock code={subgridExample} file="table.html" lang="html" />
+        <p class="doc-p">Subgrid has a normal-grid fallback. Test track alignment in the browsers you support; see <a href="../grid/subgrid/">subgrid</a>.</p>
+    </section>
+
+    <section id="support">
+        <h2 class="doc-h2">Support and fallbacks</h2>
+        <p class="doc-p">Container queries, subgrid and <span class="chip">text-wrap</span> are progressive enhancements. Start with the base layout, add the modern utility, and keep a viewport or normal-grid fallback where the layout would otherwise break.</p>
+        <ul class="doc-list">
+            <li>Test container variants by resizing the component, not just the browser.</li>
+            <li>Keep keyboard scrolling working inside snap regions.</li>
+            <li>Check accents and carets in light, dark and forced-colors modes.</li>
+            <li>Run the same page at 1440px and 500px.</li>
+        </ul>
+    </section>
+</DocsLayout>
