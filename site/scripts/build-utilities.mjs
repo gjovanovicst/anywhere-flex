@@ -85,13 +85,13 @@ function parseRules(input, responsive = false) {
         while (index < source.length && /\s/.test(source[index])) index += 1;
         if (index >= source.length) break;
 
-        if (source.startsWith('@media', index) || source.startsWith('@supports', index)) {
+        if (source.startsWith('@media', index) || source.startsWith('@supports', index) || source.startsWith('@container', index)) {
             const open = source.indexOf('{', index);
             if (open === -1) break;
             const close = findClosingBrace(source, open);
             if (close === -1) break;
             const inner = source.slice(open + 1, close);
-            parseRules(inner, source.startsWith('@media', index) ? true : responsive);
+            parseRules(inner, source.startsWith('@media', index) || source.startsWith('@container', index) ? true : responsive);
             index = close + 1;
             continue;
         }

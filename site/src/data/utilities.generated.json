@@ -6406,6 +6406,748 @@
     "responsive": true,
     "state": null
   },
+  "container-name-card": {
+    "declarations": [
+      "container-name: card !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "container-name-main": {
+    "declarations": [
+      "container-name: main !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "container-name-sidebar": {
+    "declarations": [
+      "container-name: sidebar !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "container-type-inline-size": {
+    "declarations": [
+      "container-type: inline-size !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "container-type-normal": {
+    "declarations": [
+      "container-type: normal !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "container-type-size": {
+    "declarations": [
+      "container-type: size !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:align-items-center": {
+    "declarations": [
+      "align-items: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:align-items-end": {
+    "declarations": [
+      "align-items: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:align-items-start": {
+    "declarations": [
+      "align-items: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:block": {
+    "declarations": [
+      "display: block !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:flex": {
+    "declarations": [
+      "display: flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:flex-column": {
+    "declarations": [
+      "flex-direction: column !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:flex-nowrap": {
+    "declarations": [
+      "flex-wrap: nowrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:flex-row": {
+    "declarations": [
+      "flex-direction: row !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:flex-wrap": {
+    "declarations": [
+      "flex-wrap: wrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:gap-0": {
+    "declarations": [
+      "gap: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:hidden": {
+    "declarations": [
+      "display: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:inline": {
+    "declarations": [
+      "display: inline !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:inline-flex": {
+    "declarations": [
+      "display: inline-flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:justify-content-between": {
+    "declarations": [
+      "justify-content: space-between !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:justify-content-center": {
+    "declarations": [
+      "justify-content: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:justify-content-end": {
+    "declarations": [
+      "justify-content: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:justify-content-start": {
+    "declarations": [
+      "justify-content: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:p-0": {
+    "declarations": [
+      "padding: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:p-2": {
+    "declarations": [
+      "padding: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:p-4": {
+    "declarations": [
+      "padding: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:w-auto": {
+    "declarations": [
+      "width: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-lg:w-full": {
+    "declarations": [
+      "width: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:align-items-center": {
+    "declarations": [
+      "align-items: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:align-items-end": {
+    "declarations": [
+      "align-items: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:align-items-start": {
+    "declarations": [
+      "align-items: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:block": {
+    "declarations": [
+      "display: block !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:flex": {
+    "declarations": [
+      "display: flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:flex-column": {
+    "declarations": [
+      "flex-direction: column !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:flex-nowrap": {
+    "declarations": [
+      "flex-wrap: nowrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:flex-row": {
+    "declarations": [
+      "flex-direction: row !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:flex-wrap": {
+    "declarations": [
+      "flex-wrap: wrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:gap-0": {
+    "declarations": [
+      "gap: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:hidden": {
+    "declarations": [
+      "display: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:inline": {
+    "declarations": [
+      "display: inline !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:inline-flex": {
+    "declarations": [
+      "display: inline-flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:justify-content-between": {
+    "declarations": [
+      "justify-content: space-between !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:justify-content-center": {
+    "declarations": [
+      "justify-content: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:justify-content-end": {
+    "declarations": [
+      "justify-content: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:justify-content-start": {
+    "declarations": [
+      "justify-content: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:p-0": {
+    "declarations": [
+      "padding: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:p-2": {
+    "declarations": [
+      "padding: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:p-4": {
+    "declarations": [
+      "padding: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:w-auto": {
+    "declarations": [
+      "width: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-md:w-full": {
+    "declarations": [
+      "width: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:align-items-center": {
+    "declarations": [
+      "align-items: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:align-items-end": {
+    "declarations": [
+      "align-items: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:align-items-start": {
+    "declarations": [
+      "align-items: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:block": {
+    "declarations": [
+      "display: block !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:flex": {
+    "declarations": [
+      "display: flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:flex-column": {
+    "declarations": [
+      "flex-direction: column !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:flex-nowrap": {
+    "declarations": [
+      "flex-wrap: nowrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:flex-row": {
+    "declarations": [
+      "flex-direction: row !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:flex-wrap": {
+    "declarations": [
+      "flex-wrap: wrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:gap-0": {
+    "declarations": [
+      "gap: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:hidden": {
+    "declarations": [
+      "display: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:inline": {
+    "declarations": [
+      "display: inline !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:inline-flex": {
+    "declarations": [
+      "display: inline-flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:justify-content-between": {
+    "declarations": [
+      "justify-content: space-between !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:justify-content-center": {
+    "declarations": [
+      "justify-content: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:justify-content-end": {
+    "declarations": [
+      "justify-content: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:justify-content-start": {
+    "declarations": [
+      "justify-content: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:p-0": {
+    "declarations": [
+      "padding: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:p-2": {
+    "declarations": [
+      "padding: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:p-4": {
+    "declarations": [
+      "padding: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:w-auto": {
+    "declarations": [
+      "width: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-sm:w-full": {
+    "declarations": [
+      "width: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:align-items-center": {
+    "declarations": [
+      "align-items: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:align-items-end": {
+    "declarations": [
+      "align-items: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:align-items-start": {
+    "declarations": [
+      "align-items: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:block": {
+    "declarations": [
+      "display: block !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:flex": {
+    "declarations": [
+      "display: flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:flex-column": {
+    "declarations": [
+      "flex-direction: column !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:flex-nowrap": {
+    "declarations": [
+      "flex-wrap: nowrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:flex-row": {
+    "declarations": [
+      "flex-direction: row !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:flex-wrap": {
+    "declarations": [
+      "flex-wrap: wrap !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:gap-0": {
+    "declarations": [
+      "gap: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:gap-2": {
+    "declarations": [
+      "gap: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:gap-4": {
+    "declarations": [
+      "gap: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:gap-6": {
+    "declarations": [
+      "gap: 3rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:hidden": {
+    "declarations": [
+      "display: none !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:inline": {
+    "declarations": [
+      "display: inline !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:inline-flex": {
+    "declarations": [
+      "display: inline-flex !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:justify-content-between": {
+    "declarations": [
+      "justify-content: space-between !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:justify-content-center": {
+    "declarations": [
+      "justify-content: center !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:justify-content-end": {
+    "declarations": [
+      "justify-content: flex-end !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:justify-content-start": {
+    "declarations": [
+      "justify-content: flex-start !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:p-0": {
+    "declarations": [
+      "padding: 0 !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:p-2": {
+    "declarations": [
+      "padding: 0.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:p-4": {
+    "declarations": [
+      "padding: 1.5rem !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:w-auto": {
+    "declarations": [
+      "width: auto !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
+  "cq-xl:w-full": {
+    "declarations": [
+      "width: 100% !important"
+    ],
+    "responsive": false,
+    "state": null
+  },
   "cursor-auto": {
     "declarations": [
       "cursor: auto !important"

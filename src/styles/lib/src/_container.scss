@@ -1,0 +1,63 @@
+.container-type-inline-size {
+    container-type: inline-size !important;
+}
+
+.container-type-size {
+    container-type: size !important;
+}
+
+.container-type-normal {
+    container-type: normal !important;
+}
+
+.container-name-card {
+    container-name: card !important;
+}
+
+.container-name-sidebar {
+    container-name: sidebar !important;
+}
+
+.container-name-main {
+    container-name: main !important;
+}
+
+$container-query-utilities: (
+    'block': (display: block),
+    'flex': (display: flex),
+    'hidden': (display: none),
+    'inline': (display: inline),
+    'inline-flex': (display: inline-flex),
+    'flex-row': (flex-direction: row),
+    'flex-column': (flex-direction: column),
+    'flex-wrap': (flex-wrap: wrap),
+    'flex-nowrap': (flex-wrap: nowrap),
+    'align-items-start': (align-items: flex-start),
+    'align-items-center': (align-items: center),
+    'align-items-end': (align-items: flex-end),
+    'justify-content-start': (justify-content: flex-start),
+    'justify-content-center': (justify-content: center),
+    'justify-content-end': (justify-content: flex-end),
+    'justify-content-between': (justify-content: space-between),
+    'gap-0': (gap: 0),
+    'gap-2': (gap: 0.5rem),
+    'gap-4': (gap: 1.5rem),
+    'gap-6': (gap: 3rem),
+    'w-full': (width: 100%),
+    'w-auto': (width: auto),
+    'p-0': (padding: 0),
+    'p-2': (padding: 0.5rem),
+    'p-4': (padding: 1.5rem),
+);
+
+@each $breakpoint, $width in $breakpoints {
+    @container (min-width: #{$width}) {
+        @each $name, $declarations in $container-query-utilities {
+            .cq-#{$breakpoint}\:#{$name} {
+                @each $property, $value in $declarations {
+                    #{$property}: #{$value} !important;
+                }
+            }
+        }
+    }
+}
