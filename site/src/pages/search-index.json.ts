@@ -38,6 +38,13 @@ const guides = [
         url: '/docs/modern-css/',
         keywords: ['container queries', 'scroll snap', 'text-wrap', 'accent-color', 'caret-color', 'subgrid', 'modern css'],
     },
+    {
+        title: 'Why AnywhereFlex',
+        group: 'Getting started',
+        description: 'What the utility layer covers, what stays in component libraries, and how to adopt it.',
+        url: '/docs/why-anywhereflex/',
+        keywords: ['why', 'overview', 'adoption', 'component library', 'utilities', 'theming', 'accessibility'],
+    },
 ];
 
 const pages = docPages.map((page) => ({

@@ -59,4 +59,16 @@ export const guides = [
             'Subgrid requires a CSS grid parent, not the flexbox .grid helper.',
         ],
     },
+    {
+        title: 'Why AnywhereFlex',
+        description: 'What the utility layer covers, what stays in component libraries, and how to adopt it.',
+        url: '/docs/why-anywhereflex/',
+        body: [
+            'Utilities cover layout, spacing, sizing, typography, backgrounds, borders, effects and motion.',
+            'Dialogs, menus, state and ARIA behavior stay in the component library.',
+            'Viewport prefixes and container variants handle responsive composition without JavaScript.',
+            'Theming uses CSS variables; Anywhere UI tokens are optional.',
+            'Start with Installation, keep complex widgets in components and test accessibility.',
+        ],
+    },
 ];
