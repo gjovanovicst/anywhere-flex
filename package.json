@@ -28,17 +28,29 @@
         "release:notes": "node scripts/extract-release-notes.mjs"
     },
     "keywords": [
+        "css",
+        "css-framework",
+        "css-utilities",
+        "utility-first",
+        "flexbox",
         "grid",
         "responsive",
-        "flex",
-        "css utility"
+        "layout",
+        "design-system",
+        "anywhere-ui"
     ],
     "devDependencies": {
         "sass": "^1.55.0"
     },
     "repository": {
         "type": "git",
-        "url": "git@github.com:adaleks/anywhere-flex"
+        "url": "git+https://github.com/adaleks/anywhere-flex.git"
     },
-    "homepage": "https://adaleks.github.io/anywhere-flex"
+    "homepage": "https://adaleks.github.io/anywhere-flex/",
+    "bugs": {
+        "url": "https://github.com/adaleks/anywhere-flex/issues"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
 }
