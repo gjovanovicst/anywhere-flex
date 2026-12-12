@@ -2,6 +2,23 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.5.0](https://github.com/adaleks/anywhere-flex/tree/v1.5.0) (12/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Add container query utilities [#83](https://github.com/adaleks/anywhere-flex/issues/83)
+- Add scroll-snap utilities [#84](https://github.com/adaleks/anywhere-flex/issues/84)
+- Add text-wrap utilities [#85](https://github.com/adaleks/anywhere-flex/issues/85)
+- Add accent-color utilities [#86](https://github.com/adaleks/anywhere-flex/issues/86)
+- Add caret-color utilities [#87](https://github.com/adaleks/anywhere-flex/issues/87)
+- Add subgrid support utilities [#88](https://github.com/adaleks/anywhere-flex/issues/88)
+
+ **Documentation:**
+
+- Add a modern CSS utilities guide [#89](https://github.com/adaleks/anywhere-flex/issues/89)
+
+---
+
 ## [v1.4.1](https://github.com/adaleks/anywhere-flex/tree/v1.4.1) (09/12/2026)
 
  **Fixed Bugs:**
