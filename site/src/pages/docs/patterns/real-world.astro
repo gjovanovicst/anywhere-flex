@@ -1,0 +1,159 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import Demo from '../../../components/Demo.astro';
+
+const admin = `<div class="flex flex-column md:flex-row gap-4 w-full">
+  <aside class="w-full md:w-12rem p-3 surface-card border-round border-1 surface-border">
+    <div class="font-bold mb-3">Workspace</div>
+    <div class="flex flex-column gap-1 text-sm">
+      <span class="p-2 border-round bg-blue-700 text-white">Overview</span>
+      <span class="p-2 border-round">Deployments</span>
+      <span class="p-2 border-round">Settings</span>
+    </div>
+  </aside>
+  <div class="flex-1 flex flex-column gap-3">
+    <div class="flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <div class="text-xs font-semibold text-primary">PRODUCTION</div>
+        <div class="text-2xl font-bold">All systems operational</div>
+      </div>
+      <button type="button" class="focus-ring px-3 py-2 bg-blue-700 text-white border-round">New deploy</button>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <div class="flex-1 w-10rem p-3 surface-card border-round border-1 surface-border">
+        <div class="text-xs">Passing</div>
+        <div class="text-xl font-bold">24</div>
+      </div>
+      <div class="flex-1 w-10rem p-3 surface-card border-round border-1 surface-border">
+        <div class="text-xs">Warnings</div>
+        <div class="text-xl font-bold">2</div>
+      </div>
+      <div class="flex-1 w-10rem p-3 surface-card border-round border-1 surface-border">
+        <div class="text-xs">Failed</div>
+        <div class="text-xl font-bold">0</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+const navigation = `<header class="w-full p-3 surface-card border-round border-1 surface-border">
+  <div class="flex flex-wrap align-items-center justify-content-between gap-3">
+    <a class="font-bold text-primary" href="#main">Northwind</a>
+    <nav class="flex flex-wrap gap-2 text-sm" aria-label="Workspace">
+      <a class="px-2 py-1 border-round hover:surface-100" href="#main">Overview</a>
+      <a class="px-2 py-1 border-round hover:surface-100" href="#main">Deployments</a>
+      <a class="px-2 py-1 border-round hover:surface-100" href="#main">Settings</a>
+    </nav>
+    <button type="button" class="focus-ring px-3 py-2 bg-blue-700 text-white border-round">Invite</button>
+  </div>
+</header>`;
+
+const table = `<div class="overflow-x-auto w-full" tabindex="0" role="region" aria-label="Recent deployments table">
+  <table class="w-full text-sm" style="border-collapse:collapse">
+    <thead>
+      <tr>
+        <th scope="col" class="text-left p-2 surface-100 border-1 surface-border">Service</th>
+        <th scope="col" class="text-left p-2 surface-100 border-1 surface-border">Status</th>
+        <th scope="col" class="text-left p-2 surface-100 border-1 surface-border">Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-2 border-1 surface-border">web</td>
+        <td class="p-2 border-1 surface-border font-semibold">Passed</td>
+        <td class="p-2 border-1 surface-border">1m 42s</td>
+      </tr>
+      <tr>
+        <td class="p-2 border-1 surface-border">api</td>
+        <td class="p-2 border-1 surface-border font-semibold">Passed</td>
+        <td class="p-2 border-1 surface-border">2m 08s</td>
+      </tr>
+      <tr>
+        <td class="p-2 border-1 surface-border">docs</td>
+        <td class="p-2 border-1 surface-border font-semibold">Warning</td>
+        <td class="p-2 border-1 surface-border">48s</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`;
+
+const auth = `<div class="flex justify-content-center w-full">
+  <form class="w-full p-4 surface-card border-round border-1 surface-border" style="max-width:24rem">
+    <h3 class="text-xl font-bold mb-1">Sign in to Northwind</h3>
+    <p class="text-sm mb-3">Use your workspace account.</p>
+    <div class="field">
+      <label for="pattern-email">Email</label>
+      <input id="pattern-email" class="inputfield focus-ring w-full" type="email" value="ada@example.com" />
+    </div>
+    <div class="field">
+      <label for="pattern-password">Password</label>
+      <input id="pattern-password" class="inputfield focus-ring w-full" type="password" value="correct-horse" />
+    </div>
+    <button type="button" class="focus-ring w-full px-3 py-2 bg-blue-700 text-white border-round">Sign in</button>
+  </form>
+</div>`;
+
+const cards = `<div class="w-full" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem">
+  <article class="p-3 surface-card border-round border-1 surface-border">
+    <div class="text-xs font-semibold text-primary mb-1">RELEASE</div>
+    <h3 class="text-lg font-bold mb-1">1.6.0 preview</h3>
+    <p class="text-sm line-clamp-2">Adoption and positioning updates are ready for review.</p>
+  </article>
+  <article class="p-3 surface-card border-round border-1 surface-border">
+    <div class="text-xs font-semibold text-primary mb-1">FIELD NOTES</div>
+    <h3 class="text-lg font-bold mb-1">Smaller layout layer</h3>
+    <p class="text-sm line-clamp-2">A compact utility layer keeps the page shell predictable.</p>
+  </article>
+  <article class="p-3 surface-card border-round border-1 surface-border">
+    <div class="text-xs font-semibold text-primary mb-1">GUIDE</div>
+    <h3 class="text-lg font-bold mb-1">Modern CSS</h3>
+    <p class="text-sm line-clamp-2">Container queries, scroll snap and subgrid in one place.</p>
+  </article>
+</div>`;
+---
+
+<DocsLayout
+    title="Real-World Patterns"
+    description="Copy-ready dashboard, navigation, table, auth and card layouts built with AnywhereFlex."
+    current="/docs/patterns/real-world/"
+    groupLabel="Getting started"
+    toc={[
+        { id: 'admin', label: 'Admin dashboard' },
+        { id: 'navigation', label: 'Responsive navigation' },
+        { id: 'table', label: 'Data table' },
+        { id: 'auth', label: 'Auth form' },
+        { id: 'cards', label: 'Card grid' },
+    ]}
+>
+    <p class="doc-lead">These patterns combine utilities into complete interfaces. Copy the markup, replace the content and keep the responsive classes that fit your shell.</p>
+
+    <section id="admin">
+        <h2 class="doc-h2">Admin dashboard</h2>
+        <p class="doc-p">A sidebar that stacks on mobile, a metric row and a clear primary action. Pair it with a component library for stateful widgets.</p>
+        <Demo title="Workspace dashboard" code={admin} />
+    </section>
+
+    <section id="navigation">
+        <h2 class="doc-h2">Responsive navigation</h2>
+        <p class="doc-p">A wrapping header keeps links and actions usable without JavaScript. At narrow widths the nav moves to its own row.</p>
+        <Demo title="Wrapping header" code={navigation} />
+    </section>
+
+    <section id="table">
+        <h2 class="doc-h2">Data table</h2>
+        <p class="doc-p">The table scrolls horizontally in narrow cards. The region is focusable so keyboard users can reach the scroll area.</p>
+        <Demo title="Deployments table" code={table} />
+    </section>
+
+    <section id="auth">
+        <h2 class="doc-h2">Auth form</h2>
+        <p class="doc-p">A centered form with visible labels and focus rings. The input styling is provided by the host application; the layout and focus behavior come from utilities.</p>
+        <Demo title="Sign-in form" code={auth} />
+    </section>
+
+    <section id="cards">
+        <h2 class="doc-h2">Card grid</h2>
+        <p class="doc-p">A responsive CSS grid without a viewport breakpoint. Change the minimum card width to fit the content.</p>
+        <Demo title="Responsive cards" code={cards} />
+    </section>
+</DocsLayout>

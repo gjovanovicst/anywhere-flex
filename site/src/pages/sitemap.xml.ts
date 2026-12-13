@@ -11,6 +11,7 @@ const routes = [
     '/docs/getting-started/',
     '/docs/theming/',
     '/docs/patterns/layouts/',
+    '/docs/patterns/real-world/',
     '/docs/accessibility/',
     '/docs/modern-css/',
     '/docs/why-anywhereflex/',

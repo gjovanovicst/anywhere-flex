@@ -109,6 +109,7 @@ const settings = `<form class="w-20rem p-inline-4 p-block-3 surface-card border-
         { id: 'media', label: 'Media card' },
         { id: 'pricing', label: 'Pricing grid' },
         { id: 'settings', label: 'Settings form' },
+        { id: 'more', label: 'More patterns' },
         { id: 'notes', label: 'Notes' },
     ]}
 >
@@ -143,6 +144,11 @@ const settings = `<form class="w-20rem p-inline-4 p-block-3 surface-card border-
         <h2 class="doc-h2">Settings form</h2>
         <p class="doc-p">Logical padding keeps the form inset correct in RTL. Labels are associated with their fields, and the actions use a small gap.</p>
         <Demo title="Settings form" code={settings} />
+    </section>
+
+    <section id="more">
+        <h2 class="doc-h2">More patterns</h2>
+        <p class="doc-p">The <a class="text-primary underline" href={`${import.meta.env.BASE_URL}docs/patterns/real-world/`}>real-world patterns guide</a> adds an admin dashboard, responsive navigation, a data table, an auth form and a card grid.</p>
     </section>
 
     <section id="notes">

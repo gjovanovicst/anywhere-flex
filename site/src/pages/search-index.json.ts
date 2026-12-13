@@ -25,6 +25,13 @@ const guides = [
         keywords: ['patterns', 'dashboard', 'media card', 'pricing', 'settings', 'rtl'],
     },
     {
+        title: 'Real-World Patterns',
+        group: 'Getting started',
+        description: 'Admin dashboard, responsive navigation, data table, auth form and card grid.',
+        url: '/docs/patterns/real-world/',
+        keywords: ['patterns', 'dashboard', 'navigation', 'data table', 'auth', 'cards', 'real world'],
+    },
+    {
         title: 'Accessibility',
         group: 'Getting started',
         description: 'Keyboard, focus, labels, reduced motion, contrast and forced-colors guidance.',
