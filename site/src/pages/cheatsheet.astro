@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import utilities from '../data/utilities.generated.json';
+import { docGroups, docPages } from '../data/docs';
+
+const manifest = utilities as Record<string, { declarations: string[] }>;
+const base = import.meta.env.BASE_URL;
+const pageByClass = new Map<string, { slug: string; title: string; group: string }>();
+const groupLabel = new Map(docGroups.map((group) => [group.id, group.label]));
+
+for (const page of docPages) {
+    for (const name of page.classes) {
+        if (!pageByClass.has(name)) {
+            pageByClass.set(name, {
+                slug: page.slug,
+                title: page.title,
+                group: groupLabel.get(page.group) ?? 'Utilities',
+            });
+        }
+    }
+}
+
+const prefixRules: [RegExp, string][] = [
+    [/^gap-|^row-gap-|^column-gap-/, 'spacing/gap'],
+    [/^-?m[trblxy]?-/, 'spacing/margin'],
+    [/^-?p[trblxy]?-/, 'spacing/padding'],
+    [/^(w|min-w|max-w|h|min-h|max-h)-/, 'sizing/width'],
+    [/^text-/, 'typography/text-color'],
+    [/^bg-/, 'background/background-color'],
+    [/^border-/, 'border/border-color'],
+    [/^shadow-/, 'effects/elevation'],
+    [/^opacity-/, 'effects/opacity'],
+    [/^transition-/, 'transitions/property'],
+    [/^animation-|^fade|^slide|^scalein|^animate-/, 'animations/overview'],
+    [/^rotate-|^translate-|^transform-/, 'transforms/translate'],
+    [/^cursor-/, 'interactivity/cursor'],
+    [/^select-/, 'interactivity/user-select'],
+    [/^pointer-events/, 'interactivity/pointer-events'],
+    [/^outline-/, 'interactivity/outline'],
+    [/^appearance-/, 'interactivity/appearance'],
+    [/^flex|^justify-|^align-|^order-/, 'flexbox/flex'],
+    [/^grid-|^col-/, 'grid/grid-system'],
+    [/^snap-/, 'interactivity/scroll-snap'],
+    [/^accent-/, 'interactivity/accent-color'],
+    [/^caret-/, 'interactivity/caret-color'],
+    [/^focus-ring|^sr-only|^not-sr-only/, 'interactivity/focus-ring'],
+    [/^container-|^cq-/, 'grid/container-queries'],
+];
+
+const pageBySlug = new Map(docPages.map((page) => [page.slug, page]));
+const allPageSlug = new Map([...docPages.map((page) => [page.slug, page]), ...docGroups.map((group) => [group.id, null])]);
+const fallback = { slug: 'layout/display', title: 'Display', group: 'Layout' };
+
+const normalize = (key: string) =>
+    key
+        .replace(/^(sm|md|lg|xl):/, '')
+        .replace(/^cq-(sm|md|lg|xl):/, '')
+        .replace(/^(hover|focus|active|focus-visible):/, '')
+        .replace(/:(hover|focus|active|focus-visible)$/, '');
+
+function resolve(key: string) {
+    const direct = pageByClass.get(normalize(key)) ?? pageByClass.get(key);
+    if (direct) return direct;
+    for (const [pattern, slug] of prefixRules) {
+        if (pattern.test(normalize(key))) {
+            const page = pageBySlug.get(slug) ?? allPageSlug.get(slug);
+            if (page) return { slug: page.slug, title: page.title, group: groupLabel.get(page.group) ?? 'Utilities' };
+            return { ...fallback, slug };
+        }
+    }
+    return fallback;
+}
+
+const rows = Object.entries(manifest)
+    .map(([name, entry]) => {
+        const target = resolve(name);
+        const state = /^(hover|focus|active|focus-visible):/.test(name) || /:(hover|focus|active|focus-visible)$/.test(name);
+        const responsive = /^(sm|md|lg|xl):/.test(name);
+        const container = /^cq-/.test(name);
+        return {
+            name,
+            declarations: entry.declarations.join('; '),
+            href: `${base}docs/${target.slug}/`,
+            pageTitle: target.title,
+            group: target.group,
+            state,
+            responsive,
+            container,
+        };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+const groups = [...new Set(rows.map((row) => row.group))].sort();
+const counts = {
+    total: rows.length,
+    responsive: rows.filter((row) => row.responsive).length,
+    container: rows.filter((row) => row.container).length,
+    state: rows.filter((row) => row.state).length,
+};
+---
+
+<BaseLayout
+    title="Cheatsheet — AnywhereFlex"
+    description="Filter every AnywhereFlex utility by class, group or CSS property, with links to the documentation."
+>
+    <section class="cheat-shell container">
+        <header class="cheat-head">
+            <p class="eyebrow-2">Cheatsheet</p>
+            <h1>Every class, one table.</h1>
+            <p class="cheat-lead">Generated from the compiled manifest. Filter by class name, group or CSS property; every row links to its documentation page.</p>
+            <div class="cheat-stats" aria-label="Cheatsheet counts">
+                <span><b>{counts.total}</b> classes</span>
+                <span><b>{counts.responsive}</b> responsive</span>
+                <span><b>{counts.container}</b> container variants</span>
+                <span><b>{counts.state}</b> state variants</span>
+            </div>
+        </header>
+
+        <div class="cheat-toolbar">
+            <div class="cheat-field">
+                <label for="cheat-search">Filter classes</label>
+                <input id="cheat-search" type="search" placeholder="gap, text-sm, margin…" autocomplete="off" />
+            </div>
+            <div class="cheat-field cheat-field-small">
+                <label for="cheat-group">Group</label>
+                <select id="cheat-group">
+                    <option value="">All groups</option>
+                    {groups.map((group) => <option value={group}>{group}</option>)}
+                </select>
+            </div>
+            <p class="cheat-count" id="cheat-count">{rows.length} of {rows.length}</p>
+        </div>
+
+        <div class="cheat-table-wrap" tabindex="0" role="region" aria-label="Utility class cheatsheet">
+            <table class="cheat-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Class</th>
+                        <th scope="col">Variant</th>
+                        <th scope="col">CSS output</th>
+                        <th scope="col">Documentation</th>
+                    </tr>
+                </thead>
+                <tbody id="cheat-body">
+                    {rows.map((row) => (
+                        <tr data-group={row.group} data-search={`${row.name} ${row.declarations} ${row.group}`.toLowerCase()}>
+                            <td><code>{row.name}</code></td>
+                            <td>
+                                <span class="cheat-badges">
+                                    {row.responsive && <span class="cheat-badge">responsive</span>}
+                                    {row.container && <span class="cheat-badge">container</span>}
+                                    {row.state && <span class="cheat-badge">state</span>}
+                                </span>
+                            </td>
+                            <td class="cheat-decl">{row.declarations}</td>
+                            <td><a href={row.href}>{row.pageTitle}</a></td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script>
+        const search = document.getElementById('cheat-search');
+        const group = document.getElementById('cheat-group');
+        const count = document.getElementById('cheat-count');
+        const rows = [...document.querySelectorAll('#cheat-body tr')];
+
+        function filter() {
+            const query = (search?.value ?? '').trim().toLowerCase();
+            const selected = group?.value ?? '';
+            let shown = 0;
+            for (const row of rows) {
+                const text = row.getAttribute('data-search') ?? '';
+                const match = (!query || text.includes(query)) && (!selected || row.getAttribute('data-group') === selected);
+                row.hidden = !match;
+                if (match) shown += 1;
+            }
+            if (count) count.textContent = `${shown} of ${rows.length}`;
+        }
+
+        search?.addEventListener('input', filter);
+        group?.addEventListener('change', filter);
+    </script>
+
+    <style is:global>
+        .cheat-shell {
+            padding-top: 48px;
+            padding-bottom: 80px;
+        }
+
+        .cheat-head {
+            max-width: 760px;
+            margin-bottom: 24px;
+        }
+
+        .cheat-head h1 {
+            margin: 4px 0 10px;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: -0.04em;
+        }
+
+        .cheat-lead {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .cheat-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 14px;
+        }
+
+        .cheat-stats b {
+            color: var(--text);
+        }
+
+        .cheat-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: var(--surface);
+        }
+
+        .cheat-field {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .cheat-field-small {
+            flex: 0 0 190px;
+            min-width: 160px;
+        }
+
+        .cheat-field label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+            margin-bottom: 5px;
+        }
+
+        .cheat-field input,
+        .cheat-field select {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--bg);
+            color: var(--text);
+            padding: 8px 9px;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .cheat-field input:focus-visible,
+        .cheat-field select:focus-visible,
+        .cheat-table a:focus-visible,
+        .cheat-table-wrap:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .cheat-count {
+            color: var(--text-subtle);
+            font-size: 12px;
+            margin: 0 0 8px;
+            white-space: nowrap;
+        }
+
+        .cheat-table-wrap {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: var(--surface);
+            max-height: 70vh;
+        }
+
+        .cheat-table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 12px;
+        }
+
+        .cheat-table th,
+        .cheat-table td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .cheat-table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--surface-2);
+            color: var(--text-subtle);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .cheat-table tbody tr:nth-child(even) {
+            background: var(--surface-2);
+        }
+
+        .cheat-table tbody tr[hidden] {
+            display: none;
+        }
+
+        .cheat-table code {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--text);
+        }
+
+        .cheat-table a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .cheat-decl {
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 10.5px;
+            max-width: 360px;
+        }
+
+        .cheat-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+
+        .cheat-badge {
+            display: inline-block;
+            padding: 2px 5px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-subtle);
+            font-size: 9px;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 640px) {
+            .cheat-field,
+            .cheat-field-small {
+                flex: 1 1 100%;
+            }
+
+            .cheat-count {
+                margin-bottom: 0;
+            }
+        }
+
+        @media print {
+            .site-header,
+            .site-footer,
+            .skip-link,
+            .cheat-toolbar {
+                display: none !important;
+            }
+
+            .cheat-shell {
+                padding: 0;
+            }
+
+            .cheat-table-wrap {
+                max-height: none;
+                overflow: visible;
+                border: 0;
+            }
+
+            .cheat-table {
+                min-width: 0;
+                font-size: 9pt;
+            }
+
+            .cheat-table th {
+                position: static;
+            }
+
+            .cheat-table tbody tr[hidden] {
+                display: table-row;
+            }
+        }
+    </style>
+</BaseLayout>
