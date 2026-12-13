@@ -75,6 +75,15 @@ Tracked in the [1.6.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - Standalone and Anywhere UI integration recipes.
 - Adoption and usage page.
 
+## 1.7.0 — Playground and cheatsheet
+
+Tracked in the [1.7.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/9).
+
+- Interactive playground with viewport and theme controls.
+- Generated, filterable cheatsheet.
+- Discovery through navigation, search, sitemap and llms.
+- Playwright, axe and visual coverage for both tools.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.
