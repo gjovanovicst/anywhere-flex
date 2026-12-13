@@ -46,6 +46,13 @@ const guides = [
         keywords: ['container queries', 'scroll snap', 'text-wrap', 'accent-color', 'caret-color', 'subgrid', 'modern css'],
     },
     {
+        title: 'Production & compatibility',
+        group: 'Getting started',
+        description: 'Measure, purge, pin and verify AnywhereFlex before shipping it to production.',
+        url: '/docs/production/',
+        keywords: ['production', 'size', 'purge', 'sri', 'cdn', 'browser support', 'compatibility', 'checklist'],
+    },
+    {
         title: 'Why AnywhereFlex',
         group: 'Getting started',
         description: 'What the utility layer covers, what stays in component libraries, and how to adopt it.',

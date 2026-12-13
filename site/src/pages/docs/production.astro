@@ -1,0 +1,127 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const purge = `npx purgecss \\
+  --css node_modules/@anywhere-ui/flex/anywhere-flex.min.css \\
+  --content "src/**/*.{html,js,jsx,ts,tsx,vue}" \\
+  --output dist/css`;
+
+const cdn = `<link rel="stylesheet"
+  href="https://unpkg.com/@anywhere-ui/flex@1.9.0/anywhere-flex.min.css"
+  integrity="sha384-ZA0wq2n0cPiYFAu4fP/Q92a0Mm8gewKWIIQawMfmMUkZDdzlhO0LY78RvJXEg+Ze"
+  crossorigin="anonymous" />
+<link rel="stylesheet"
+  href="https://unpkg.com/@anywhere-ui/flex@1.9.0/themes/any-blue.css"
+  integrity="sha384-NHoFmTXDYG5ESASxst4a02RYvn7jDUzzrRszcTFLBPWFgy9s+F4e3r+BBVYlYW3x"
+  crossorigin="anonymous" />
+<link rel="stylesheet"
+  href="https://unpkg.com/@anywhere-ui/flex@1.9.0/themes/any-blue-dark.css"
+  integrity="sha384-HhcW3awg8Oa0kepJK1+zbYS1HFhaQ1KVQDYQ4T42fG0WwUQGp5OcSCshh20RYD1b"
+  crossorigin="anonymous" />`;
+
+const support = [
+    ['Container queries', 'Chrome / Edge 105+', 'Firefox 110+', 'Safari 16+'],
+    [':has()', 'Chrome / Edge 105+', 'Firefox 121+', 'Safari 15.4+'],
+    ['Subgrid', 'Chrome / Edge 117+', 'Firefox 71+', 'Safari 16+'],
+    ['Logical properties', 'Chrome / Edge 87+', 'Firefox 66+', 'Safari 14.1+'],
+];
+---
+
+<DocsLayout
+    title="Production & compatibility"
+    description="Measure, purge, pin and verify AnywhereFlex before shipping it to production."
+    current="/docs/production/"
+    groupLabel="Getting started"
+    prev={{ title: 'Modern CSS', href: '/docs/modern-css/' }}
+    next={{ title: 'Why AnywhereFlex', href: '/docs/why-anywhereflex/' }}
+    toc={[
+        { id: 'size', label: 'Payload size' },
+        { id: 'purge', label: 'Purge unused classes' },
+        { id: 'cdn', label: 'CDN and SRI' },
+        { id: 'support', label: 'Browser support' },
+        { id: 'checklist', label: 'Production checklist' },
+    ]}
+>
+    <section id="size">
+        <h2 class="doc-h2">Measure the payload</h2>
+        <p class="doc-p">Start with the compiled files, not the Sass source. The values below are for the 1.9.0 release assets. Gzip sizes vary slightly with the CDN and compression level.</p>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th scope="col">File</th><th scope="col">Raw</th><th scope="col">Gzip</th><th scope="col">Use</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="chip">anywhere-flex.min.css</span></td><td>286.4 KB</td><td><b>27.8 KB</b></td><td>CDN and production bundles</td></tr>
+                    <tr><td><span class="chip">anywhere-flex.css</span></td><td>347.9 KB</td><td><b>29.9 KB</b></td><td>Unminified local imports</td></tr>
+                    <tr><td><span class="chip">themes/any-blue.css</span></td><td>3.7 KB</td><td><b>1.2 KB</b></td><td>Light theme</td></tr>
+                    <tr><td><span class="chip">themes/any-blue-dark.css</span></td><td>4.4 KB</td><td><b>1.4 KB</b></td><td>Dark theme</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="doc-p">The minified file is the number to quote in a performance budget. Import only the themes you serve; a theme that is never activated still costs a request and parse time.</p>
+    </section>
+
+    <section id="purge">
+        <h2 class="doc-h2">Purge unused classes</h2>
+        <p class="doc-p">A utility framework ships more classes than any single page uses. Run a purge step over your templates after the library is installed and before the production build.</p>
+        <CodeBlock code={purge} file="Terminal" lang="bash" />
+        <p class="doc-p">Keep dynamic class names in a safelist. If a class is assembled at runtime, the scanner cannot see it:</p>
+        <CodeBlock
+            code={`module.exports = {
+  safelist: ['gap-2', 'md:flex-row', 'bg-blue-700'],
+};`}
+            file="purgecss.config.cjs"
+            lang="js"
+        />
+        <div class="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+            <div><b>Purge after the theme import.</b> The theme defines CSS variables; removing it leaves utilities with undefined colors and surfaces.</div>
+        </div>
+    </section>
+
+    <section id="cdn">
+        <h2 class="doc-h2">Pin the CDN and verify integrity</h2>
+        <p class="doc-p">For static pages, pin an exact version and add a Subresource Integrity hash. The browser refuses a file whose bytes do not match the hash.</p>
+        <CodeBlock code={cdn} file="index.html" lang="html" />
+        <p class="doc-p">Generate the hashes from the release assets rather than copying them by hand:</p>
+        <CodeBlock
+            code={`openssl dgst -sha384 -binary dist/lib/anywhere-flex.min.css | openssl base64 -A`}
+            file="Terminal"
+            lang="bash"
+        />
+        <p class="doc-p">Repeat the command for each theme file. If you self-host, keep the same filenames and serve the CSS with long-lived immutable caching.</p>
+    </section>
+
+    <section id="support">
+        <h2 class="doc-h2">Browser support</h2>
+        <p class="doc-p">The core utilities work in every current evergreen browser. These feature floors apply to the advanced utilities:</p>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th scope="col">Feature</th><th scope="col">Chromium</th><th scope="col">Firefox</th><th scope="col">Safari</th></tr>
+                </thead>
+                <tbody>
+                    {support.map(([feature, chrome, firefox, safari]) => (
+                        <tr><td>{feature}</td><td>{chrome}</td><td>{firefox}</td><td>{safari}</td></tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+        <p class="doc-p">If you support an older browser, test the specific utility before using it. Container variants and subgrid have the highest floors; core flex, spacing, sizing and typography utilities do not.</p>
+    </section>
+
+    <section id="checklist">
+        <h2 class="doc-h2">Production checklist</h2>
+        <ul class="doc-list">
+            <li>Pin the package or CDN version; never load <span class="chip">@latest</span> in production.</li>
+            <li>Import the base CSS before app overrides so utility precedence is predictable.</li>
+            <li>Load a theme or define the required variables yourself.</li>
+            <li>Purge unused classes and safelist runtime-composed names.</li>
+            <li>Add SRI hashes when loading from a CDN.</li>
+            <li>Test light, dark, forced-colors and narrow viewports.</li>
+            <li>Keep the compiled CSS in the performance budget and review size changes per release.</li>
+        </ul>
+        <p class="doc-p">Return to <a class="text-primary underline" href={`${import.meta.env.BASE_URL}docs/getting-started/`}>Installation</a> for the import order, or read the <a class="text-primary underline" href={`${import.meta.env.BASE_URL}docs/theming/`}>theming guide</a> for every token.</p>
+    </section>
+</DocsLayout>
