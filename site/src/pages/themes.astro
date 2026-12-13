@@ -1,0 +1,739 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const fonts = [
+    { id: 'system', label: 'System UI', stack: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
+    { id: 'inter', label: 'Inter', stack: "Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
+    { id: 'serif', label: 'Serif', stack: "Georgia, 'Times New Roman', Times, serif" },
+    { id: 'mono', label: 'Monospace', stack: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" },
+];
+---
+
+<BaseLayout
+    title="Theme builder — AnywhereFlex"
+    description="Tune AnywhereFlex theme tokens in a live preview and export the resulting CSS."
+>
+    <section class="tb-shell container">
+        <header class="tb-head">
+            <p class="eyebrow-2">Theme builder</p>
+            <h1>Make the theme yours.</h1>
+            <p class="tb-lead">Change the tokens, check the result on real interface content and copy the CSS. The preview uses the same utility classes as the documentation.</p>
+        </header>
+
+        <div class="tb-grid">
+            <aside class="tb-panel" aria-label="Theme controls">
+                <div class="tb-panel-head">
+                    <span class="tb-label">Tokens</span>
+                    <button type="button" class="tb-small-btn" data-tb-reset>Reset</button>
+                </div>
+
+                <div class="tb-control">
+                    <label for="tb-primary">Primary</label>
+                    <div class="tb-color-row">
+                        <input id="tb-primary" type="color" value="#2563eb" data-tb-color="primary" />
+                        <input type="text" value="#2563eb" aria-label="Primary hex value" spellcheck="false" data-tb-hex="primary" />
+                    </div>
+                </div>
+
+                <div class="tb-control">
+                    <label for="tb-surface">Surface</label>
+                    <div class="tb-color-row">
+                        <input id="tb-surface" type="color" value="#ffffff" data-tb-color="surface" />
+                        <input type="text" value="#ffffff" aria-label="Surface hex value" spellcheck="false" data-tb-hex="surface" />
+                    </div>
+                </div>
+
+                <div class="tb-control">
+                    <label for="tb-text">Text</label>
+                    <div class="tb-color-row">
+                        <input id="tb-text" type="color" value="#0f172a" data-tb-color="text" />
+                        <input type="text" value="#0f172a" aria-label="Text hex value" spellcheck="false" data-tb-hex="text" />
+                    </div>
+                </div>
+
+                <div class="tb-control">
+                    <label for="tb-border">Border</label>
+                    <div class="tb-color-row">
+                        <input id="tb-border" type="color" value="#e2e8f0" data-tb-color="border" />
+                        <input type="text" value="#e2e8f0" aria-label="Border hex value" spellcheck="false" data-tb-hex="border" />
+                    </div>
+                </div>
+
+                <div class="tb-control">
+                    <label for="tb-radius">Radius <output id="tb-radius-value">8px</output></label>
+                    <input id="tb-radius" type="range" min="0" max="24" step="1" value="8" />
+                </div>
+
+                <div class="tb-control">
+                    <label for="tb-font">Font family</label>
+                    <select id="tb-font">
+                        {fonts.map((font) => <option value={font.id}>{font.label}</option>)}
+                    </select>
+                </div>
+
+                <p class="tb-hint">Only these tokens are written to the exported CSS. The dark switch previews the same brand on a dark surface; it does not export a dark theme.</p>
+            </aside>
+
+            <div class="tb-workspace">
+                <div class="tb-toolbar" role="group" aria-label="Preview mode">
+                    <span class="tb-label">Preview</span>
+                    <button type="button" class="tb-mode" data-tb-mode="light" aria-pressed="true">Light</button>
+                    <button type="button" class="tb-mode" data-tb-mode="dark" aria-pressed="false">Dark</button>
+                    <span class="tb-toolbar-spacer"></span>
+                    <button type="button" class="tb-small-btn" data-tb-share>Copy link</button>
+                </div>
+
+                <div class="tb-frame">
+                    <div class="tb-preview" id="tb-preview" data-mode="light">
+                        <header class="tb-demo-head">
+                            <div class="tb-brand-row">
+                                <span class="tb-mark" aria-hidden="true">AF</span>
+                                <strong>Northwind</strong>
+                            </div>
+                            <button type="button" class="tb-btn tb-btn-primary">New report</button>
+                        </header>
+
+                        <section class="surface-card border-round border-1 surface-border tb-card">
+                            <div class="tb-card-head">
+                                <div>
+                                    <div class="tb-eyebrow">OVERVIEW</div>
+                                    <h2 class="text-2xl font-bold">All systems operational</h2>
+                                </div>
+                                <span class="tb-pill">Live</span>
+                            </div>
+                            <p class="tb-copy">Monitor deployments, review incidents and keep the workspace on track.</p>
+
+                            <div class="tb-form-row">
+                                <label class="tb-sr-only" for="tb-demo-filter">Filter reports</label>
+                                <input id="tb-demo-filter" class="inputfield" type="text" value="Production" />
+                                <button type="button" class="tb-btn tb-btn-primary">Filter</button>
+                            </div>
+
+                            <div class="tb-stats">
+                                <div class="tb-stat"><span>Passing</span><strong>24</strong></div>
+                                <div class="tb-stat"><span>Warnings</span><strong>2</strong></div>
+                                <div class="tb-stat"><span>Failed</span><strong>0</strong></div>
+                            </div>
+                        </section>
+
+                        <div class="tb-note">
+                            <strong>Preview note.</strong> This panel uses the selected surface, text and border tokens.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tb-code-head">
+                    <div>
+                        <span class="tb-label">Exported CSS</span>
+                        <span class="tb-status" id="tb-status" role="status"></span>
+                    </div>
+                    <button type="button" class="tb-small-btn tb-small-btn-primary" data-tb-copy>Copy CSS</button>
+                </div>
+                <pre class="tb-code" tabindex="0" role="region" aria-label="Exported theme CSS"><code id="tb-output"></code></pre>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const defaults = {
+            primary: '#2563eb',
+            surface: '#ffffff',
+            text: '#0f172a',
+            border: '#e2e8f0',
+            radius: 8,
+            font: 'system',
+            mode: 'light',
+        };
+        const fonts = {
+            system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+            inter: "Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+            serif: "Georgia, 'Times New Roman', Times, serif",
+            mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+        };
+        const state = { ...defaults };
+        const preview = document.getElementById('tb-preview');
+        const output = document.getElementById('tb-output');
+        const status = document.getElementById('tb-status');
+        const radiusValue = document.getElementById('tb-radius-value');
+        const url = new URL(window.location.href);
+
+        const colorKeys = ['primary', 'surface', 'text', 'border'];
+        const isHex = (value) => /^#[0-9a-f]{6}$/i.test(value);
+
+        for (const key of colorKeys) {
+            const requested = url.searchParams.get(key);
+            if (requested && isHex(requested)) state[key] = requested.toLowerCase();
+        }
+        const requestedRadius = Number(url.searchParams.get('radius'));
+        if (Number.isInteger(requestedRadius) && requestedRadius >= 0 && requestedRadius <= 24) state.radius = requestedRadius;
+        if (fonts[url.searchParams.get('font')]) state.font = url.searchParams.get('font');
+        if (['light', 'dark'].includes(url.searchParams.get('mode'))) state.mode = url.searchParams.get('mode');
+
+        function luminance(hex) {
+            const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
+            const linear = channels.map((channel) => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+        }
+
+        function contrast(a, b) {
+            const first = luminance(a);
+            const second = luminance(b);
+            return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+        }
+
+        function readableOn(background) {
+            return contrast(background, '#ffffff') >= contrast(background, '#0f172a') ? '#ffffff' : '#0f172a';
+        }
+
+        function mix(a, b, weight) {
+            const first = [1, 3, 5].map((index) => parseInt(a.slice(index, index + 2), 16));
+            const second = [1, 3, 5].map((index) => parseInt(b.slice(index, index + 2), 16));
+            return `#${first.map((channel, index) => Math.round(channel * (1 - weight) + second[index] * weight).toString(16).padStart(2, '0')).join('')}`;
+        }
+
+        function setStatus(message) {
+            if (!status) return;
+            status.textContent = message;
+            window.setTimeout(() => {
+                if (status.textContent === message) status.textContent = '';
+            }, 1600);
+        }
+
+        function updateUrl() {
+            const next = new URL(window.location.href);
+            for (const key of colorKeys) {
+                if (state[key] === defaults[key]) next.searchParams.delete(key);
+                else next.searchParams.set(key, state[key]);
+            }
+            if (state.radius === defaults.radius) next.searchParams.delete('radius');
+            else next.searchParams.set('radius', String(state.radius));
+            if (state.font === defaults.font) next.searchParams.delete('font');
+            else next.searchParams.set('font', state.font);
+            if (state.mode === defaults.mode) next.searchParams.delete('mode');
+            else next.searchParams.set('mode', state.mode);
+            window.history.replaceState(null, '', next);
+        }
+
+        function exportCss() {
+            const secondaryText = mix(state.text, state.surface, 0.3);
+            return `:root {
+  --primary-color: ${state.primary};
+  --primary-color-text: ${readableOn(state.primary)};
+  --surface-card: ${state.surface};
+  --surface-ground: ${mix(state.surface, '#000000', 0.05)};
+  --surface-border: ${state.border};
+  --text-color: ${state.text};
+  --text-color-secondary: ${secondaryText};
+  --border-radius: ${state.radius}px;
+  --font-family: ${fonts[state.font]};
+}`;
+        }
+
+        function render() {
+            if (!preview) return;
+            preview.style.setProperty('--tb-primary', state.primary);
+            preview.style.setProperty('--tb-surface', state.surface);
+            preview.style.setProperty('--tb-text', state.text);
+            preview.style.setProperty('--tb-border', state.border);
+            preview.style.setProperty('--tb-radius', `${state.radius}px`);
+            preview.style.setProperty('--tb-font', fonts[state.font]);
+            preview.style.setProperty('--tb-secondary', mix(state.text, state.surface, 0.3));
+            preview.style.setProperty('--primary-color-text', readableOn(state.primary));
+            preview.dataset.mode = state.mode;
+            if (radiusValue) radiusValue.textContent = `${state.radius}px`;
+            if (output) output.textContent = exportCss();
+            document.querySelectorAll('[data-tb-mode]').forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.tbMode === state.mode));
+            });
+            updateUrl();
+        }
+
+        function syncInputs() {
+            for (const key of colorKeys) {
+                const color = document.querySelector(`[data-tb-color="${key}"]`);
+                const hex = document.querySelector(`[data-tb-hex="${key}"]`);
+                if (color) color.value = state[key];
+                if (hex) hex.value = state[key];
+            }
+            const radius = document.getElementById('tb-radius');
+            if (radius) radius.value = String(state.radius);
+            const font = document.getElementById('tb-font');
+            if (font) font.value = state.font;
+        }
+
+        for (const key of colorKeys) {
+            const color = document.querySelector(`[data-tb-color="${key}"]`);
+            const hex = document.querySelector(`[data-tb-hex="${key}"]`);
+            color?.addEventListener('input', () => {
+                state[key] = color.value;
+                if (hex) hex.value = color.value;
+                render();
+            });
+            hex?.addEventListener('input', () => {
+                if (isHex(hex.value)) {
+                    state[key] = hex.value.toLowerCase();
+                    if (color) color.value = state[key];
+                    hex.setAttribute('aria-invalid', 'false');
+                    render();
+                } else {
+                    hex.setAttribute('aria-invalid', 'true');
+                }
+            });
+        }
+
+        document.getElementById('tb-radius')?.addEventListener('input', (event) => {
+            state.radius = Number(event.target.value);
+            render();
+        });
+
+        document.getElementById('tb-font')?.addEventListener('change', (event) => {
+            state.font = event.target.value;
+            render();
+        });
+
+        document.querySelectorAll('[data-tb-mode]').forEach((button) => {
+            button.addEventListener('click', () => {
+                state.mode = button.dataset.tbMode === 'dark' ? 'dark' : 'light';
+                render();
+            });
+        });
+
+        document.querySelector('[data-tb-reset]')?.addEventListener('click', () => {
+            Object.assign(state, defaults);
+            syncInputs();
+            render();
+            setStatus('Reset');
+        });
+
+        async function copyText(value, message) {
+            try {
+                await navigator.clipboard.writeText(value);
+                setStatus(message);
+            } catch {
+                setStatus('Copy failed');
+            }
+        }
+
+        document.querySelector('[data-tb-copy]')?.addEventListener('click', () => {
+            copyText(output?.textContent ?? '', 'CSS copied');
+        });
+
+        document.querySelector('[data-tb-share]')?.addEventListener('click', () => {
+            copyText(window.location.href, 'Link copied');
+        });
+
+        syncInputs();
+        render();
+    </script>
+
+    <style is:global>
+        .tb-shell {
+            padding-top: 48px;
+            padding-bottom: 80px;
+        }
+
+        .tb-head {
+            max-width: 760px;
+            margin-bottom: 26px;
+        }
+
+        .tb-head h1 {
+            margin: 4px 0 10px;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: -0.04em;
+        }
+
+        .tb-lead {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .tb-grid {
+            display: grid;
+            grid-template-columns: minmax(250px, 290px) minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .tb-panel {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--surface);
+            padding: 14px;
+            position: sticky;
+            top: 84px;
+        }
+
+        .tb-panel-head,
+        .tb-toolbar,
+        .tb-code-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tb-panel-head {
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .tb-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+        }
+
+        .tb-control {
+            margin-bottom: 12px;
+        }
+
+        .tb-control > label {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .tb-control output {
+            color: var(--text-subtle);
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+        .tb-color-row {
+            display: grid;
+            grid-template-columns: 38px minmax(0, 1fr);
+            gap: 6px;
+        }
+
+        .tb-color-row input[type='color'] {
+            width: 38px;
+            height: 34px;
+            padding: 2px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            cursor: pointer;
+        }
+
+        .tb-color-row input[type='text'],
+        .tb-control select {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--text);
+            padding: 7px 8px;
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .tb-control input[type='range'] {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        .tb-color-row input:focus-visible,
+        .tb-control select:focus-visible,
+        .tb-control input[type='range']:focus-visible,
+        .tb-small-btn:focus-visible,
+        .tb-mode:focus-visible,
+        .tb-code:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .tb-color-row input[type='text'][aria-invalid='true'] {
+            border-color: #dc2626;
+        }
+
+        .tb-hint {
+            color: var(--text-subtle);
+            font-size: 11px;
+            line-height: 1.55;
+            margin: 14px 0 0;
+        }
+
+        .tb-small-btn,
+        .tb-mode {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--text);
+            font: inherit;
+            font-size: 11px;
+            padding: 6px 8px;
+            cursor: pointer;
+        }
+
+        .tb-small-btn:hover,
+        .tb-mode:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tb-small-btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-color-text, #fff);
+        }
+
+        .tb-mode[aria-pressed='true'] {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-color-text, #fff);
+        }
+
+        .tb-toolbar {
+            margin-bottom: 9px;
+        }
+
+        .tb-toolbar-spacer {
+            flex: 1;
+        }
+
+        .tb-frame {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--bg-soft);
+            padding: 14px;
+            max-width: 100%;
+        }
+
+        .tb-preview {
+            --tb-primary: #2563eb;
+            --tb-surface: #ffffff;
+            --tb-text: #0f172a;
+            --tb-border: #e2e8f0;
+            --tb-radius: 8px;
+            --tb-font: system-ui, sans-serif;
+            --primary-color: var(--tb-primary);
+            --primary-color-text: #ffffff;
+            --surface-card: var(--tb-surface);
+            --surface-ground: color-mix(in srgb, var(--tb-surface) 95%, #000000);
+            --surface-border: var(--tb-border);
+            --text-color: var(--tb-text);
+            --text-color-secondary: var(--tb-secondary, #5a5f6e);
+            --border-radius: var(--tb-radius);
+            --font-family: var(--tb-font);
+            background: var(--surface-ground);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            border-radius: 9px;
+            padding: 16px;
+            min-height: 400px;
+        }
+
+        .tb-preview[data-mode='dark'] {
+            --surface-ground: #0b1220;
+            --surface-card: color-mix(in srgb, var(--tb-surface) 12%, #0b1220);
+            --surface-border: color-mix(in srgb, var(--tb-border) 38%, #0b1220);
+            --text-color: #e2e8f0;
+            --text-color-secondary: #94a3b8;
+        }
+
+        .tb-demo-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .tb-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .tb-mark {
+            display: grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: calc(var(--border-radius) * 0.7);
+            background: var(--primary-color);
+            color: var(--primary-color-text);
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .tb-btn {
+            border: 0;
+            border-radius: var(--border-radius);
+            font: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 7px 10px;
+            cursor: pointer;
+        }
+
+        .tb-btn-primary {
+            background: var(--primary-color);
+            color: var(--primary-color-text);
+        }
+
+        .tb-card {
+            padding: 16px;
+        }
+
+        .tb-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .tb-card-head h2 {
+            margin: 2px 0 0;
+            font-size: 19px;
+        }
+
+        .tb-eyebrow {
+            color: var(--primary-color);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+        }
+
+        .tb-pill {
+            border: 1px solid var(--surface-border);
+            border-radius: 999px;
+            color: var(--text-color-secondary);
+            font-size: 9px;
+            padding: 3px 7px;
+            white-space: nowrap;
+        }
+
+        .tb-copy {
+            color: var(--text-color-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0 0 12px;
+        }
+
+        .tb-form-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tb-form-row .inputfield {
+            min-width: 0;
+            flex: 1;
+            border: 1px solid var(--surface-border);
+            border-radius: var(--border-radius);
+            background: var(--surface-card);
+            color: var(--text-color);
+            font: inherit;
+            font-size: 11px;
+            padding: 7px 8px;
+        }
+
+        .tb-sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .tb-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .tb-stat {
+            border: 1px solid var(--surface-border);
+            border-radius: var(--border-radius);
+            padding: 9px;
+        }
+
+        .tb-stat span {
+            display: block;
+            color: var(--text-color-secondary);
+            font-size: 9px;
+            margin-bottom: 3px;
+        }
+
+        .tb-stat strong {
+            font-size: 16px;
+        }
+
+        .tb-note {
+            margin-top: 12px;
+            border: 1px solid var(--surface-border);
+            border-radius: var(--border-radius);
+            color: var(--text-color-secondary);
+            font-size: 11px;
+            line-height: 1.55;
+            padding: 9px 10px;
+        }
+
+        .tb-code-head {
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .tb-code-head > div {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .tb-status {
+            color: var(--text-subtle);
+            font-size: 11px;
+        }
+
+        .tb-code {
+            margin: 0;
+            padding: 14px;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--mono);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .tb-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tb-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .tb-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</BaseLayout>
