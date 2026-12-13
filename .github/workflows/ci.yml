@@ -63,6 +63,45 @@ jobs:
                   path: site/test-results
                   if-no-files-found: ignore
 
+    examples:
+        name: Build example (${{ matrix.template }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                template:
+                    - vite-vanilla
+                    - vite-react
+                    - vite-vue
+                    - angular
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            - name: Install example dependencies
+              working-directory: examples/${{ matrix.template }}
+              run: npm install --no-package-lock --ignore-scripts
+
+            - name: Build example
+              working-directory: examples/${{ matrix.template }}
+              run: npm run build
+
+    links:
+        name: Check hosted example links
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            - name: Check StackBlitz and CodeSandbox links
+              run: npm run test:links
+
     library:
         name: Build library and verify vendored assets
         runs-on: ubuntu-latest
