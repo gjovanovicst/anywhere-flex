@@ -2,6 +2,19 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.6.0](https://github.com/adaleks/anywhere-flex/tree/v1.6.0) (13/12/2026)
+
+ **Documentation:**
+
+- Reposition the docs as a framework-independent CSS utility framework [#99](https://github.com/adaleks/anywhere-flex/issues/99)
+- Add framework installation guides [#100](https://github.com/adaleks/anywhere-flex/issues/100)
+- Add real-world layout patterns [#101](https://github.com/adaleks/anywhere-flex/issues/101)
+- Improve npm README and package metadata [#102](https://github.com/adaleks/anywhere-flex/issues/102)
+- Add standalone and Anywhere UI integration recipes [#103](https://github.com/adaleks/anywhere-flex/issues/103)
+- Add a usage and adoption page [#104](https://github.com/adaleks/anywhere-flex/issues/104)
+
+---
+
 ## [v1.5.0](https://github.com/adaleks/anywhere-flex/tree/v1.5.0) (12/12/2026)
 
  **Implemented New Features and Enhancements:**
