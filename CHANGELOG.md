@@ -2,6 +2,25 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.8.0](https://github.com/adaleks/anywhere-flex/tree/v1.8.0) (13/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Add playground presets and deep links [#125](https://github.com/adaleks/anywhere-flex/issues/125)
+- Add cheatsheet CSV and JSON export [#126](https://github.com/adaleks/anywhere-flex/issues/126)
+
+ **Documentation:**
+
+- Add CodeSandbox and StackBlitz examples [#116](https://github.com/adaleks/anywhere-flex/issues/116)
+- Add framework starter templates [#124](https://github.com/adaleks/anywhere-flex/issues/124)
+- Add examples to discovery surfaces [#127](https://github.com/adaleks/anywhere-flex/issues/127)
+
+ **Community and Open Source:**
+
+- Add CI coverage for examples and templates [#128](https://github.com/adaleks/anywhere-flex/issues/128)
+
+---
+
 ## [v1.7.0](https://github.com/adaleks/anywhere-flex/tree/v1.7.0) (13/12/2026)
 
  **Implemented New Features and Enhancements:**

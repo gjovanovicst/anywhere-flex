@@ -84,6 +84,17 @@ Tracked in the [1.7.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - Discovery through navigation, search, sitemap and llms.
 - Playwright, axe and visual coverage for both tools.
 
+## 1.8.0 — Examples and integrations
+
+Tracked in the [1.8.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/10).
+
+- StackBlitz examples for the four starters.
+- Framework starter templates.
+- Playground presets and deep links.
+- Cheatsheet CSV and JSON export.
+- Examples page and discovery.
+- CI builds for examples and hosted-link checks.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.
