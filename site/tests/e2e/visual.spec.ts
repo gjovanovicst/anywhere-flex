@@ -4,6 +4,8 @@ const pages = [
     { name: 'home', path: '' },
     { name: 'gap', path: 'docs/spacing/gap/' },
     { name: 'patterns', path: 'docs/patterns/layouts/' },
+    { name: 'playground', path: 'playground/' },
+    { name: 'cheatsheet', path: 'cheatsheet/' },
 ] as const;
 
 for (const { name, path } of pages) {
@@ -17,7 +19,7 @@ for (const { name, path } of pages) {
         await page.waitForTimeout(250);
 
         await expect(page).toHaveScreenshot(`${name}-${testInfo.project.name}.png`, {
-            fullPage: true,
+            fullPage: name !== 'cheatsheet',
             animations: 'disabled',
             caret: 'hide',
             mask: [page.locator('[data-screenshot-mask]')],

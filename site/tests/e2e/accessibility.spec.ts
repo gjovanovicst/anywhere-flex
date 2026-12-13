@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { docPages } from '../../src/data/docs';
-import { guides } from '../../src/data/llms';
+import { guides, tools } from '../../src/data/llms';
 
 const representativePages = [
     '',
@@ -16,6 +16,7 @@ const representativePages = [
 const allRoutes = [
     '',
     ...guides.map((guide) => guide.url.replace(/^\//, '')),
+    ...tools.map((tool) => tool.url.replace(/^\//, '')),
     ...docPages.map((page) => `docs/${page.slug}/`),
 ];
 
