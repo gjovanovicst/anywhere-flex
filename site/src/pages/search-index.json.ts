@@ -66,6 +66,13 @@ const guides = [
         url: '/cheatsheet/',
         keywords: ['cheatsheet', 'classes', 'reference', 'filter', 'css property', 'search'],
     },
+    {
+        title: 'Examples',
+        group: 'Tools',
+        description: 'Starter projects for Vite vanilla, React, Vue and Angular.',
+        url: '/examples/',
+        keywords: ['examples', 'starters', 'vite', 'react', 'vue', 'angular'],
+    },
 ];
 
 const pages = docPages.map((page) => ({

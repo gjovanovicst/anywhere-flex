@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const starters = [
+    {
+        name: 'Vite + Vanilla',
+        tag: 'Vite',
+        framework: 'JavaScript',
+        description: 'The smallest setup: import the CSS, render a shell and ship no framework runtime.',
+        href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-vanilla',
+    },
+    {
+        name: 'Vite + React',
+        tag: 'Vite',
+        framework: 'React 19',
+        description: 'A Vite React app with the same shell and the published Flex CSS import.',
+        href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-react',
+    },
+    {
+        name: 'Vite + Vue',
+        tag: 'Vite',
+        framework: 'Vue 3',
+        description: 'A single-file Vue component with Flex utilities and the bundled theme.',
+        href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-vue',
+    },
+    {
+        name: 'Angular',
+        tag: 'Angular CLI',
+        framework: 'Standalone',
+        description: 'A standalone Angular component that loads the base CSS and theme from angular.json.',
+        href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/angular',
+    },
+];
+---
+
+<BaseLayout
+    title="Examples — AnywhereFlex"
+    description="Working AnywhereFlex starter projects for Vite vanilla, React, Vue and Angular."
+>
+    <section class="container ex-shell">
+        <header class="ex-head">
+            <p class="eyebrow-2">Examples</p>
+            <h1>Start from a working project.</h1>
+            <p class="ex-lead">Four minimal starters with the same shell. Pick your framework, install the published package and replace the sample content with your product.</p>
+            <div class="ex-meta" aria-label="Example counts">
+                <span><b>4</b> starters</span>
+                <span><b>4</b> frameworks</span>
+                <span><b>1</b> dependency</span>
+            </div>
+        </header>
+
+        <div class="ex-grid">
+            {starters.map((starter) => (
+                <article class="ex-card">
+                    <div class="ex-card-top">
+                        <span class="ex-tag">{starter.tag}</span>
+                        <span class="ex-framework">{starter.framework}</span>
+                    </div>
+                    <h2>{starter.name}</h2>
+                    <p>{starter.description}</p>
+                    <pre class="ex-code"><code>npm install
+npm run dev</code></pre>
+                    <a class="ex-link" href={starter.href} target="_blank" rel="noopener noreferrer">Open template <span aria-hidden="true">↗</span></a>
+                </article>
+            ))}
+        </div>
+
+        <section class="ex-next">
+            <h2>Next steps</h2>
+            <p>Read the <a class="text-primary underline" href={`${base}docs/getting-started/#starters`}>installation guide</a> for the imported files, or copy a complete page from the <a class="text-primary underline" href={`${base}docs/patterns/real-world/`}>real-world patterns</a>.</p>
+        </section>
+    </section>
+
+    <style is:global>
+        .ex-shell {
+            padding-top: 48px;
+            padding-bottom: 80px;
+        }
+
+        .ex-head {
+            max-width: 760px;
+            margin-bottom: 26px;
+        }
+
+        .ex-head h1 {
+            margin: 4px 0 10px;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: -0.04em;
+        }
+
+        .ex-lead {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .ex-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 14px;
+        }
+
+        .ex-meta b {
+            color: var(--text);
+        }
+
+        .ex-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .ex-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--surface);
+        }
+
+        .ex-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .ex-tag,
+        .ex-framework {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .ex-tag {
+            color: var(--primary);
+        }
+
+        .ex-framework {
+            color: var(--text-subtle);
+        }
+
+        .ex-card h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .ex-card p {
+            margin: 0 0 14px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .ex-code {
+            margin: auto 0 12px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--mono);
+            font-size: 11px;
+            line-height: 1.65;
+            overflow: auto;
+        }
+
+        .ex-link {
+            align-self: flex-start;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .ex-link:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        .ex-next {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .ex-next h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .ex-next p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 700px) {
+            .ex-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</BaseLayout>
