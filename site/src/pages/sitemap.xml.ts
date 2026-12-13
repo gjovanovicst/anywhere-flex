@@ -17,6 +17,7 @@ const routes = [
     '/docs/patterns/real-world/',
     '/docs/accessibility/',
     '/docs/modern-css/',
+    '/docs/production/',
     '/docs/why-anywhereflex/',
     ...docPages.map((page) => `/docs/${page.slug}/`),
 ];

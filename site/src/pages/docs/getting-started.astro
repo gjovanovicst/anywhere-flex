@@ -137,6 +137,7 @@ npm install @anywhere-ui/flex`} file="Terminal" lang="bash" />
         <CodeBlock code={vueEntry} file="src/main.ts" lang="ts" />
 
         <p class="doc-p">For a static page, use the <a href="#cdn">CDN section</a>. For build-time spacing or breakpoint changes, use the <a href="#sass">Sass source</a>.</p>
+        <p class="doc-p">Before shipping, read the <a class="text-primary underline" href={`${import.meta.env.BASE_URL}docs/production/`}>production guide</a> for pinned versions, SRI, purging and browser support.</p>
     </section>
 
     <section id="starters">
@@ -227,7 +228,7 @@ npm install @anywhere-ui/flex`} file="Terminal" lang="bash" />
 
     <section id="size">
         <h2 class="doc-h2">Production size</h2>
-        <p class="doc-p">The full library is 25.6 KB gzipped. Most projects use a fraction of the classes, so run a purge step over your templates before shipping.</p>
+        <p class="doc-p">The full library is 27.8 KB gzipped. Most projects use a fraction of the classes, so run a purge step over your templates before shipping. The <a class="text-primary underline" href={`${import.meta.env.BASE_URL}docs/production/`}>production guide</a> covers size, purge, SRI and browser support.</p>
         <CodeBlock code={purge} file="Terminal" lang="bash" />
         <p class="doc-p">If you use a bundler, import the full CSS in development and a purged file in production.</p>
     </section>

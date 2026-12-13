@@ -73,6 +73,18 @@ export const guides = [
         ],
     },
     {
+        title: 'Production & compatibility',
+        description: 'Measure, purge, pin and verify AnywhereFlex before shipping it to production.',
+        url: '/docs/production/',
+        body: [
+            'The minified base CSS is 27.8 KB gzip; the light and dark themes add about 1.2 KB and 1.4 KB.',
+            'Purge unused classes after installing the library and safelist runtime-composed class names.',
+            'Pin the CDN version and verify the file with a SHA-384 Subresource Integrity hash.',
+            'Container queries, :has(), subgrid and logical properties have different browser floors.',
+            'Run the production checklist before shipping: pinned version, import order, theme, purge, SRI and responsive accessibility tests.',
+        ],
+    },
+    {
         title: 'Why AnywhereFlex',
         description: 'What the utility layer covers, what stays in component libraries, and how to adopt it.',
         url: '/docs/why-anywhereflex/',
