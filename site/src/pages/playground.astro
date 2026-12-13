@@ -1,0 +1,527 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import utilities from '../data/utilities.generated.json';
+import { docGroups, docPages } from '../data/docs';
+
+const groupLabels = new Map(docGroups.map((group) => [group.id, group.label]));
+const manifest = utilities as Record<string, unknown>;
+const grouped = new Map<string, Set<string>>();
+
+for (const page of docPages) {
+    const label = groupLabels.get(page.group) ?? 'Other';
+    if (!grouped.has(label)) grouped.set(label, new Set());
+    for (const name of page.classes) {
+        if (manifest[name]) grouped.get(label)?.add(name);
+    }
+}
+
+const palette = [...grouped.entries()]
+    .map(([label, names]) => ({ label, classes: [...names].sort() }))
+    .filter((group) => group.classes.length > 0);
+const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sort();
+---
+
+<BaseLayout
+    title="Playground — AnywhereFlex"
+    description="Combine AnywhereFlex utility classes in a live preview, switch viewports and copy the generated HTML."
+>
+    <section class="pgo-shell container">
+        <header class="pgo-head">
+            <p class="eyebrow-2">Playground</p>
+            <h1>Build a layout in the browser.</h1>
+            <p class="pgo-lead">Pick documented utilities, resize the preview and copy the generated HTML. The preview uses the same compiled CSS as the documentation.</p>
+        </header>
+
+        <div class="pgo-grid">
+            <aside class="pgo-panel pgo-palette-panel" aria-label="Utility class palette">
+                <label class="pgo-label" for="pgo-search">Find a class</label>
+                <input id="pgo-search" class="pgo-search" type="search" placeholder="gap, flex, text-sm…" autocomplete="off" />
+                <p class="pgo-hint" id="pgo-count"></p>
+                <div class="pgo-groups" id="pgo-groups"></div>
+            </aside>
+
+            <div class="pgo-workspace">
+                <div class="pgo-toolbar" role="group" aria-label="Preview viewport">
+                    <span class="pgo-toolbar-label">Viewport</span>
+                    <button type="button" class="pgo-tool" data-viewport="390" aria-pressed="false">390</button>
+                    <button type="button" class="pgo-tool" data-viewport="768" aria-pressed="true">768</button>
+                    <button type="button" class="pgo-tool" data-viewport="1440" aria-pressed="false">1440</button>
+                    <span class="pgo-toolbar-spacer"></span>
+                    <span class="pgo-toolbar-label">Theme</span>
+                    <button type="button" class="pgo-tool" data-theme-choice="light" aria-pressed="true">Light</button>
+                    <button type="button" class="pgo-tool" data-theme-choice="dark" aria-pressed="false">Dark</button>
+                </div>
+
+                <div class="pgo-frame" tabindex="0" role="region" aria-label="Playground preview">
+                    <div class="pgo-canvas" id="pgo-canvas" data-theme="light">
+                        <div class="pgo-preview p-4 surface-card border-round border-1 surface-border" id="pgo-preview">
+                            <div class="text-xs font-semibold text-primary mb-1">LIVE PREVIEW</div>
+                            <h2 class="text-2xl font-bold mb-2">A layout you can copy</h2>
+                            <p class="text-sm mb-3">Select classes on the left. They are applied to this card and written into the HTML below.</p>
+                            <button type="button" class="px-3 py-2 bg-blue-700 text-white border-round">Primary action</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pgo-selected" id="pgo-selected" aria-live="polite"></div>
+
+                <div class="pgo-code-head">
+                    <div>
+                        <span class="pgo-toolbar-label">Generated HTML</span>
+                        <span class="pgo-copied" id="pgo-status" role="status"></span>
+                    </div>
+                    <div class="pgo-code-actions">
+                        <button type="button" class="pgo-tool" data-pgo-reset>Reset</button>
+                        <button type="button" class="pgo-tool" data-pgo-share>Copy link</button>
+                        <button type="button" class="pgo-tool pgo-tool-primary" data-pgo-copy>Copy HTML</button>
+                    </div>
+                </div>
+                <pre class="pgo-code" tabindex="0" role="region" aria-label="Generated HTML"><code id="pgo-output"></code></pre>
+            </div>
+        </div>
+    </section>
+
+    <script type="application/json" id="pgo-data" set:html={JSON.stringify({ palette, knownClasses })}></script>
+    <script>
+        const dataElement = document.getElementById('pgo-data');
+        const data = JSON.parse(dataElement?.textContent ?? '{"palette":[],"knownClasses":[]}');
+        const known = new Set(data.knownClasses);
+        const baseClasses = ['p-4', 'surface-card', 'border-round', 'border-1', 'surface-border'];
+        const state = { selected: [], viewport: 768, theme: 'light' };
+
+        const preview = document.getElementById('pgo-preview');
+        const canvas = document.getElementById('pgo-canvas');
+        const groups = document.getElementById('pgo-groups');
+        const count = document.getElementById('pgo-count');
+        const selectedEl = document.getElementById('pgo-selected');
+        const output = document.getElementById('pgo-output');
+        const status = document.getElementById('pgo-status');
+        const search = document.getElementById('pgo-search');
+        const url = new URL(window.location.href);
+        const requestedClasses = (url.searchParams.get('classes') ?? '').split(',').filter(Boolean);
+        const requestedViewport = Number(url.searchParams.get('viewport'));
+        const requestedTheme = url.searchParams.get('theme');
+
+        state.selected = [...new Set(requestedClasses.filter((name) => known.has(name)))];
+        if ([390, 768, 1440].includes(requestedViewport)) state.viewport = requestedViewport;
+        if (requestedTheme === 'dark' || requestedTheme === 'light') state.theme = requestedTheme;
+
+        function setStatus(message) {
+            if (!status) return;
+            status.textContent = message;
+            window.setTimeout(() => {
+                if (status.textContent === message) status.textContent = '';
+            }, 1600);
+        }
+
+        function classAttribute() {
+            return [...baseClasses, ...state.selected].join(' ');
+        }
+
+        function updateUrl() {
+            const next = new URL(window.location.href);
+            if (state.selected.length) next.searchParams.set('classes', state.selected.join(','));
+            else next.searchParams.delete('classes');
+            if (state.viewport !== 768) next.searchParams.set('viewport', String(state.viewport));
+            else next.searchParams.delete('viewport');
+            if (state.theme !== 'light') next.searchParams.set('theme', state.theme);
+            else next.searchParams.delete('theme');
+            window.history.replaceState(null, '', next);
+        }
+
+        function renderSelected() {
+            if (!selectedEl) return;
+            selectedEl.replaceChildren();
+            if (!state.selected.length) {
+                const empty = document.createElement('span');
+                empty.className = 'pgo-empty';
+                empty.textContent = 'No classes selected yet.';
+                selectedEl.appendChild(empty);
+                return;
+            }
+            for (const name of state.selected) {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'pgo-chip';
+                chip.setAttribute('aria-label', `Remove ${name}`);
+                chip.textContent = `${name} ×`;
+                chip.addEventListener('click', () => toggleClass(name));
+                selectedEl.appendChild(chip);
+            }
+        }
+
+        function renderPalette(filter = '') {
+            if (!groups) return;
+            groups.replaceChildren();
+            const query = filter.trim().toLowerCase();
+            let visibleCount = 0;
+            let groupIndex = 0;
+
+            for (const group of data.palette) {
+                const matches = group.classes.filter((name) => name.toLowerCase().includes(query));
+                if (!matches.length) continue;
+                visibleCount += matches.length;
+                const details = document.createElement('details');
+                details.className = 'pgo-group';
+                details.open = Boolean(query) || groupIndex < 2;
+                const summary = document.createElement('summary');
+                summary.textContent = `${group.label} (${matches.length})`;
+                details.appendChild(summary);
+                const list = document.createElement('div');
+                list.className = 'pgo-class-list';
+                for (const name of matches) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'pgo-class';
+                    button.dataset.className = name;
+                    button.textContent = name;
+                    button.setAttribute('aria-pressed', state.selected.includes(name) ? 'true' : 'false');
+                    button.addEventListener('click', () => toggleClass(name));
+                    list.appendChild(button);
+                }
+                details.appendChild(list);
+                groups.appendChild(details);
+                groupIndex += 1;
+            }
+
+            if (count) count.textContent = `${visibleCount} documented class${visibleCount === 1 ? '' : 'es'}`;
+            if (!visibleCount) {
+                const empty = document.createElement('p');
+                empty.className = 'pgo-empty';
+                empty.textContent = 'No classes match that search.';
+                groups.appendChild(empty);
+            }
+        }
+
+        function renderPreview() {
+            if (!preview || !canvas) return;
+            preview.className = `pgo-preview ${classAttribute()}`;
+            canvas.dataset.theme = state.theme;
+            canvas.style.width = `${state.viewport}px`;
+            if (output) {
+                output.textContent = `<div class="${classAttribute()}">\n  <div class="text-xs font-semibold text-primary mb-1">LIVE PREVIEW</div>\n  <h2 class="text-2xl font-bold mb-2">A layout you can copy</h2>\n  <p class="text-sm mb-3">Select classes on the left. They are applied to this card and written into the HTML below.</p>\n  <button type="button" class="px-3 py-2 bg-blue-700 text-white border-round">Primary action</button>\n</div>`;
+            }
+            document.querySelectorAll('[data-viewport]').forEach((button) => {
+                button.setAttribute('aria-pressed', String(Number(button.dataset.viewport) === state.viewport));
+            });
+            document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.themeChoice === state.theme));
+            });
+            document.querySelectorAll('[data-class-name]').forEach((button) => {
+                button.setAttribute('aria-pressed', String(state.selected.includes(button.dataset.className)));
+            });
+            renderSelected();
+            updateUrl();
+        }
+
+        function toggleClass(name) {
+            if (!known.has(name)) return;
+            state.selected = state.selected.includes(name)
+                ? state.selected.filter((item) => item !== name)
+                : [...state.selected, name];
+            renderPreview();
+        }
+
+        search?.addEventListener('input', () => renderPalette(search.value));
+
+        document.querySelectorAll('[data-viewport]').forEach((button) => {
+            button.addEventListener('click', () => {
+                state.viewport = Number(button.dataset.viewport);
+                renderPreview();
+            });
+        });
+
+        document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+            button.addEventListener('click', () => {
+                state.theme = button.dataset.themeChoice === 'dark' ? 'dark' : 'light';
+                renderPreview();
+            });
+        });
+
+        document.querySelector('[data-pgo-reset]')?.addEventListener('click', () => {
+            state.selected = [];
+            state.viewport = 768;
+            state.theme = 'light';
+            renderPalette(search?.value ?? '');
+            renderPreview();
+            setStatus('Reset');
+        });
+
+        async function copyText(value, message) {
+            try {
+                await navigator.clipboard.writeText(value);
+                setStatus(message);
+            } catch {
+                setStatus('Copy failed');
+            }
+        }
+
+        document.querySelector('[data-pgo-copy]')?.addEventListener('click', () => {
+            copyText(output?.textContent ?? '', 'HTML copied');
+        });
+
+        document.querySelector('[data-pgo-share]')?.addEventListener('click', () => {
+            copyText(window.location.href, 'Link copied');
+        });
+
+        renderPalette();
+        renderPreview();
+    </script>
+
+    <style is:global>
+        .pgo-shell {
+            padding-top: 48px;
+            padding-bottom: 80px;
+        }
+
+        .pgo-head {
+            max-width: 760px;
+            margin-bottom: 28px;
+        }
+
+        .pgo-head h1 {
+            margin: 4px 0 10px;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: -0.04em;
+        }
+
+        .pgo-lead {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .pgo-grid {
+            display: grid;
+            grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .pgo-panel {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--surface);
+            padding: 14px;
+            min-width: 0;
+        }
+
+        .pgo-palette-panel {
+            position: sticky;
+            top: 84px;
+            max-height: calc(100vh - 110px);
+            overflow: auto;
+        }
+
+        .pgo-label,
+        .pgo-toolbar-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+        }
+
+        .pgo-search {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 6px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            padding: 9px 10px;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .pgo-search:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .pgo-hint {
+            color: var(--text-subtle);
+            font-size: 11px;
+            margin: 8px 0;
+        }
+
+        .pgo-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .pgo-group {
+            border-top: 1px solid var(--border);
+            padding-top: 5px;
+        }
+
+        .pgo-group summary {
+            cursor: pointer;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 0;
+        }
+
+        .pgo-class-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding-bottom: 7px;
+        }
+
+        .pgo-class,
+        .pgo-chip,
+        .pgo-tool {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--text);
+            font: inherit;
+            font-size: 11px;
+            line-height: 1.2;
+            padding: 5px 6px;
+            cursor: pointer;
+        }
+
+        .pgo-class:hover,
+        .pgo-chip:hover,
+        .pgo-tool:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pgo-class[aria-pressed='true'] {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-color-text, #fff);
+        }
+
+        .pgo-class:focus-visible,
+        .pgo-chip:focus-visible,
+        .pgo-tool:focus-visible,
+        .pgo-group summary:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .pgo-workspace {
+            min-width: 0;
+        }
+
+        .pgo-toolbar,
+        .pgo-code-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 9px;
+        }
+
+        .pgo-toolbar-spacer {
+            flex: 1;
+        }
+
+        .pgo-tool[aria-pressed='true'] {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-color-text, #fff);
+        }
+
+        .pgo-tool-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-color-text, #fff);
+        }
+
+        .pgo-frame {
+            width: 100%;
+            max-width: 100%;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--bg-soft);
+            padding: 14px;
+        }
+
+        .pgo-canvas {
+            max-width: none;
+            min-height: 230px;
+            margin: 0 auto;
+            transition: width 0.15s ease;
+        }
+
+        .pgo-preview {
+            min-height: 230px;
+        }
+
+        .pgo-selected {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            min-height: 28px;
+            margin: 10px 0;
+        }
+
+        .pgo-chip {
+            background: var(--surface);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pgo-empty {
+            color: var(--text-subtle);
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .pgo-code-head {
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .pgo-code-head > div {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .pgo-code-actions {
+            gap: 5px !important;
+        }
+
+        .pgo-copied {
+            color: var(--text-subtle);
+            font-size: 11px;
+        }
+
+        .pgo-code {
+            margin: 0;
+            padding: 15px;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--mono);
+            font-size: 11.5px;
+            line-height: 1.7;
+            white-space: pre;
+        }
+
+        @media (max-width: 900px) {
+            .pgo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pgo-palette-panel {
+                position: static;
+                max-height: none;
+            }
+        }
+    </style>
+</BaseLayout>
