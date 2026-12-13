@@ -6,6 +6,7 @@ const pages = [
     { name: 'patterns', path: 'docs/patterns/layouts/' },
     { name: 'playground', path: 'playground/' },
     { name: 'cheatsheet', path: 'cheatsheet/' },
+    { name: 'examples', path: 'examples/' },
 ] as const;
 
 for (const { name, path } of pages) {

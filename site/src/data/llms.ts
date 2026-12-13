@@ -105,4 +105,13 @@ export const tools = [
             'Filter by class, group or CSS declaration; each row links to its documentation page.',
         ],
     },
+    {
+        title: 'Examples',
+        description: 'Working AnywhereFlex starters for Vite vanilla, React, Vue and Angular.',
+        url: '/examples/',
+        body: [
+            'Each starter imports the published package and uses the same minimal shell.',
+            'Commands: npm install, npm run dev and npm run build.',
+        ],
+    },
 ];

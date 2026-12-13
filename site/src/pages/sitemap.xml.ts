@@ -10,6 +10,7 @@ const routes = [
     '/',
     '/playground/',
     '/cheatsheet/',
+    '/examples/',
     '/docs/getting-started/',
     '/docs/theming/',
     '/docs/patterns/layouts/',

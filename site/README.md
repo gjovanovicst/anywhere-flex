@@ -36,9 +36,9 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. It also runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. The full route sweep covers the home page, all 84 documentation routes and the playground/cheatsheet at desktop width in both light and dark themes; the text-color reference deliberately shows low-contrast utilities and is the only documented color-contrast exception. A forced-colors audit checks the home page, gap page and patterns guide at desktop and mobile widths. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
+The Playwright suite builds on the production-base output, starts `astro preview` on port 4322, and checks the five 1.2.0 utility pages plus the patterns guide at desktop and mobile widths. It also runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. The full route sweep covers the home page, all 84 documentation routes and the playground/cheatsheet/examples at desktop width in both light and dark themes; the text-color reference deliberately shows low-contrast utilities and is the only documented color-contrast exception. A forced-colors audit checks the home page, gap page and patterns guide at desktop and mobile widths. Override the URL with `PLAYWRIGHT_BASE_URL` when needed.
 
-Visual regression snapshots cover the home page, gap page, patterns guide, playground and cheatsheet at desktop and mobile widths. They use `maxDiffPixelRatio: 0.02`, a fixed locale/timezone and disabled animations. Baselines live in `site/tests/e2e/__screenshots__/visual.spec.ts/` and are generated on Linux; update them intentionally with `npx playwright test visual.spec.ts --update-snapshots` in the same environment. Failed diffs are uploaded as the `playwright-results` CI artifact.
+Visual regression snapshots cover the home page, gap page, patterns guide, playground, cheatsheet and examples at desktop and mobile widths. They use `maxDiffPixelRatio: 0.02`, a fixed locale/timezone and disabled animations. Baselines live in `site/tests/e2e/__screenshots__/visual.spec.ts/` and are generated on Linux; update them intentionally with `npx playwright test visual.spec.ts --update-snapshots` in the same environment. Failed diffs are uploaded as the `playwright-results` CI artifact.
 
 Lighthouse uses `scripts/serve-dist.mjs` to serve the same production-base output:
 
@@ -59,7 +59,7 @@ npm run test:snapshot
 - `src/pages/index.astro` — home page.
 - `src/pages/docs/[...slug].astro` — the 77 utility pages, generated from `src/data/docs.ts`.
 - `src/pages/docs/getting-started.astro`, `theming.astro`, `patterns/layouts.astro` — guides.
-- `src/pages/playground.astro`, `cheatsheet.astro` — interactive playground and generated class reference.
+- `src/pages/playground.astro`, `cheatsheet.astro`, `examples.astro` — interactive playground, generated class reference and starter examples.
 - `src/pages/llms.txt.ts`, `llms-full.txt.ts` — machine-readable documentation for AI tools.
 - `src/data/docs.ts` — page metadata, classes and demos.
 - `src/data/utilities.generated.json` — class metadata extracted from the compiled library CSS.
