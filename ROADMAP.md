@@ -64,6 +64,17 @@ Tracked in the [1.5.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - Subgrid helpers.
 - A modern CSS guide.
 
+## 1.6.0 — Adoption and positioning
+
+Tracked in the [1.6.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/8).
+
+- Framework-independent positioning and metadata.
+- Framework installation guides.
+- Real-world layout patterns.
+- npm README and package metadata.
+- Standalone and Anywhere UI integration recipes.
+- Adoption and usage page.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.
