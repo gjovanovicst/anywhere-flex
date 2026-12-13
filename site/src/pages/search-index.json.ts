@@ -52,6 +52,20 @@ const guides = [
         url: '/docs/why-anywhereflex/',
         keywords: ['why', 'overview', 'adoption', 'component library', 'utilities', 'theming', 'accessibility'],
     },
+    {
+        title: 'Playground',
+        group: 'Tools',
+        description: 'Combine utility classes in a live preview, switch viewport and copy the generated HTML.',
+        url: '/playground/',
+        keywords: ['playground', 'preview', 'live', 'classes', 'viewport', 'theme', 'html'],
+    },
+    {
+        title: 'Cheatsheet',
+        group: 'Tools',
+        description: 'Filter all 4,996 classes by class name, group or CSS property.',
+        url: '/cheatsheet/',
+        keywords: ['cheatsheet', 'classes', 'reference', 'filter', 'css property', 'search'],
+    },
 ];
 
 const pages = docPages.map((page) => ({

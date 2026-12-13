@@ -1,5 +1,5 @@
 import { docGroups, docPages } from '../data/docs';
-import { guides, siteSummary } from '../data/llms';
+import { guides, siteSummary, tools } from '../data/llms';
 
 export const prerender = true;
 
@@ -31,6 +31,10 @@ export function GET() {
 ## Guides
 
 ${guides.map((guide) => `- [${guide.title}](${url(guide.url)}): ${guide.description}`).join('\n')}
+
+## Tools
+
+${tools.map((tool) => `- [${tool.title}](${url(tool.url)}): ${tool.description}`).join('\n')}
 
 ${utilityGroups}
 ## Notes

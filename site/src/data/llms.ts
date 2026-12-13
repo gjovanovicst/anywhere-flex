@@ -85,3 +85,24 @@ export const guides = [
         ],
     },
 ];
+
+export const tools = [
+    {
+        title: 'Playground',
+        description: 'Combine documented utility classes in a live preview and copy the generated HTML.',
+        url: '/playground/',
+        body: [
+            'Pick classes from the documented palette, switch viewport and theme, and copy the generated HTML.',
+            'The URL stores selected classes, viewport and theme for sharing.',
+        ],
+    },
+    {
+        title: 'Cheatsheet',
+        description: 'Filter all 4,996 classes by name, group or CSS property.',
+        url: '/cheatsheet/',
+        body: [
+            'The cheatsheet is generated from utilities.generated.json.',
+            'Filter by class, group or CSS declaration; each row links to its documentation page.',
+        ],
+    },
+];

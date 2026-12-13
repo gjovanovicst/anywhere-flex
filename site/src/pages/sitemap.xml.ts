@@ -8,6 +8,8 @@ const lastmod = '2026-12-08';
 
 const routes = [
     '/',
+    '/playground/',
+    '/cheatsheet/',
     '/docs/getting-started/',
     '/docs/theming/',
     '/docs/patterns/layouts/',

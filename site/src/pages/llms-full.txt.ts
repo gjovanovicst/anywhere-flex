@@ -1,5 +1,5 @@
 import { docGroups, docPages } from '../data/docs';
-import { guides, siteSummary } from '../data/llms';
+import { guides, siteSummary, tools } from '../data/llms';
 
 export const prerender = true;
 
@@ -17,6 +17,18 @@ URL: ${pageUrl(guide.url)}
 ${guide.description}
 
 ${guide.body.map((line) => `- ${line}`).join('\n')}
+`
+        )
+        .join('\n');
+
+    const toolText = tools
+        .map(
+            (tool) => `## ${tool.title}
+
+URL: ${pageUrl(tool.url)}
+${tool.description}
+
+${tool.body.map((line) => `- ${line}`).join('\n')}
 `
         )
         .join('\n');
@@ -66,6 +78,8 @@ Package: https://www.npmjs.com/package/@anywhere-ui/flex
 Source: https://github.com/adaleks/anywhere-flex
 
 ${guideText}
+
+${toolText}
 
 ${utilityText}
 `;

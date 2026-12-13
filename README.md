@@ -52,7 +52,7 @@ The package includes compiled CSS, the light/dark themes and the Sass source und
 
 ## Documentation
 
-The public site covers 77 utility pages, installation, theming, accessibility, layout patterns, live demos and generated class tables:
+The public site covers 77 utility pages, installation, theming, accessibility, layout patterns, live demos, a playground, a generated cheatsheet and class tables:
 
 **https://adaleks.github.io/anywhere-flex/**
 
