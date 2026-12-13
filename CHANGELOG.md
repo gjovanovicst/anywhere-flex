@@ -2,6 +2,23 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.7.0](https://github.com/adaleks/anywhere-flex/tree/v1.7.0) (13/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Build an interactive playground [#113](https://github.com/adaleks/anywhere-flex/issues/113)
+- Generate a filterable cheatsheet [#114](https://github.com/adaleks/anywhere-flex/issues/114)
+
+ **Documentation:**
+
+- Add playground and cheatsheet to discovery surfaces [#115](https://github.com/adaleks/anywhere-flex/issues/115)
+
+ **Community and Open Source:**
+
+- Add interaction, accessibility and visual coverage for playground and cheatsheet [#117](https://github.com/adaleks/anywhere-flex/issues/117)
+
+---
+
 ## [v1.6.0](https://github.com/adaleks/anywhere-flex/tree/v1.6.0) (13/12/2026)
 
  **Documentation:**
