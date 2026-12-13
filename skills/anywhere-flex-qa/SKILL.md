@@ -32,6 +32,16 @@ npm run test:lighthouse
 
 The Playwright tests start `astro preview` on port 4322 and check the five 1.2.0 pages plus the patterns guide at desktop and mobile widths. The same suite runs axe with the WCAG 2.1 A/AA tags and fails on serious or critical violations. The full route sweep covers the home page, all 84 documentation routes and the playground/cheatsheet at desktop width in both light and dark themes. The text-color reference intentionally renders low-contrast utilities, so its `color-contrast` rule is the only documented exception. A forced-colors audit checks the home page, gap page and patterns guide for visible boundaries and focus outlines. Visual regression snapshots for home, gap, patterns, playground and cheatsheet live in `site/tests/e2e/__screenshots__/visual.spec.ts/`; they use a fixed locale/timezone and a 0.02 pixel ratio, and baselines are generated on Linux. Update them intentionally with `npx playwright test visual.spec.ts --update-snapshots` in the same environment. Lighthouse audits the home page and two content pages; accessibility/SEO/performance are blocking and best practices are a warning. Update the class snapshot with `npm run snapshot:update` only after an intentional class change.
 
+## Example templates
+
+The `examples/` directory contains four standalone starters. CI builds every template with `npm install --no-package-lock --ignore-scripts` and `npm run build`:
+
+```bash
+cd examples/vite-vanilla && npm install --no-package-lock --ignore-scripts && npm run build
+```
+
+Run `npm run test:links` to check every StackBlitz and CodeSandbox URL referenced from the docs and examples. A missing hosted link is a CI failure; a 403/429 warning means the sandbox is rate-limiting.
+
 ## Production base path
 
 ```bash
