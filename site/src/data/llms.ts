@@ -126,4 +126,14 @@ export const tools = [
             'Commands: npm install, npm run dev and npm run build.',
         ],
     },
+    {
+        title: 'Theme builder',
+        description: 'Tune theme tokens, check WCAG contrast and export the resulting CSS.',
+        url: '/themes/',
+        body: [
+            'Controls cover primary, surface, text, border, radius and font family.',
+            'Presets include Any Blue, Slate, Emerald, Amber and High contrast.',
+            'The export is a :root block; the dark preview does not export a dark theme.',
+        ],
+    },
 ];

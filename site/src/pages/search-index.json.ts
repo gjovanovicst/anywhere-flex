@@ -80,6 +80,13 @@ const guides = [
         url: '/examples/',
         keywords: ['examples', 'starters', 'vite', 'react', 'vue', 'angular'],
     },
+    {
+        title: 'Theme builder',
+        group: 'Tools',
+        description: 'Tune theme tokens, check contrast and export CSS.',
+        url: '/themes/',
+        keywords: ['theme builder', 'theming', 'tokens', 'colors', 'contrast', 'css export', 'presets'],
+    },
 ];
 
 const pages = docPages.map((page) => ({
