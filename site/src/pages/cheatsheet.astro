@@ -1,8 +1,10 @@
 ---
+import fs from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import utilities from '../data/utilities.generated.json';
 import { docGroups, docPages } from '../data/docs';
 
+const version = JSON.parse(fs.readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')).version as string;
 const manifest = utilities as Record<string, { declarations: string[] }>;
 const base = import.meta.env.BASE_URL;
 const pageByClass = new Map<string, { slug: string; title: string; group: string }>();
@@ -103,7 +105,7 @@ const counts = {
     title="Cheatsheet — AnywhereFlex"
     description="Filter every AnywhereFlex utility by class, group or CSS property, with links to the documentation."
 >
-    <section class="cheat-shell container">
+    <section class="cheat-shell container" data-version={version}>
         <header class="cheat-head">
             <p class="eyebrow-2">Cheatsheet</p>
             <h1>Every class, one table.</h1>
@@ -129,6 +131,11 @@ const counts = {
                 </select>
             </div>
             <p class="cheat-count" id="cheat-count">{rows.length} of {rows.length}</p>
+            <div class="cheat-export">
+                <button type="button" class="cheat-export-btn" data-cheat-csv>Export filtered CSV</button>
+                <button type="button" class="cheat-export-btn" data-cheat-json>Export full JSON</button>
+                <span class="cheat-export-status" id="cheat-export-status" role="status"></span>
+            </div>
         </div>
 
         <div class="cheat-table-wrap" tabindex="0" role="region" aria-label="Utility class cheatsheet">
@@ -166,6 +173,8 @@ const counts = {
         const group = document.getElementById('cheat-group');
         const count = document.getElementById('cheat-count');
         const rows = [...document.querySelectorAll('#cheat-body tr')];
+        const version = document.querySelector('.cheat-shell')?.getAttribute('data-version') ?? 'unknown';
+        const exportStatus = document.getElementById('cheat-export-status');
 
         function filter() {
             const query = (search?.value ?? '').trim().toLowerCase();
@@ -179,6 +188,63 @@ const counts = {
             }
             if (count) count.textContent = `${shown} of ${rows.length}`;
         }
+
+        function rowRecord(row) {
+            const cells = row.cells;
+            const link = cells[3]?.querySelector('a');
+            const variants = [...row.querySelectorAll('.cheat-badge')].map((badge) => badge.textContent?.trim() ?? '');
+            return {
+                class: cells[0]?.textContent?.trim() ?? '',
+                group: row.getAttribute('data-group') ?? '',
+                css: cells[2]?.textContent?.trim() ?? '',
+                variants,
+                docs: {
+                    title: link?.textContent?.trim() ?? '',
+                    url: link?.href ?? '',
+                },
+            };
+        }
+
+        function csvCell(value) {
+            return `"${String(value).replaceAll('"', '""')}"`;
+        }
+
+        function download(filename, type, content) {
+            const blob = new Blob([content], { type });
+            const uri = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = uri;
+            anchor.download = filename;
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            URL.revokeObjectURL(uri);
+        }
+
+        function setExportStatus(message) {
+            if (!exportStatus) return;
+            exportStatus.textContent = message;
+            window.setTimeout(() => {
+                if (exportStatus.textContent === message) exportStatus.textContent = '';
+            }, 1800);
+        }
+
+        document.querySelector('[data-cheat-csv]')?.addEventListener('click', () => {
+            const visible = rows.filter((row) => !row.hidden).map(rowRecord);
+            const header = ['class', 'group', 'css', 'variants', 'docs_title', 'docs_url'];
+            const lines = [
+                header.join(','),
+                ...visible.map((row) => [row.class, row.group, row.css, row.variants.join('|'), row.docs.title, row.docs.url].map(csvCell).join(',')),
+            ];
+            download(`anywhere-flex-cheatsheet-${version}-filtered.csv`, 'text/csv;charset=utf-8', `${lines.join('\n')}\n`);
+            setExportStatus(`${visible.length} rows exported`);
+        });
+
+        document.querySelector('[data-cheat-json]')?.addEventListener('click', () => {
+            const data = rows.map(rowRecord);
+            download(`anywhere-flex-cheatsheet-${version}-full.json`, 'application/json;charset=utf-8', `${JSON.stringify({ version, total: data.length, classes: data }, null, 2)}\n`);
+            setExportStatus(`${data.length} rows exported`);
+        });
 
         search?.addEventListener('input', filter);
         group?.addEventListener('change', filter);
@@ -279,6 +345,41 @@ const counts = {
             font-size: 12px;
             margin: 0 0 8px;
             white-space: nowrap;
+        }
+
+        .cheat-export {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            flex-basis: 100%;
+        }
+
+        .cheat-export-btn {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--text);
+            font: inherit;
+            font-size: 11px;
+            padding: 6px 8px;
+            cursor: pointer;
+        }
+
+        .cheat-export-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .cheat-export-btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .cheat-export-status {
+            color: var(--text-subtle);
+            font-size: 11px;
+            min-height: 1em;
         }
 
         .cheat-table-wrap {
