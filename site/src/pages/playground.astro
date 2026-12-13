@@ -19,6 +19,48 @@ const palette = [...grouped.entries()]
     .map(([label, names]) => ({ label, classes: [...names].sort() }))
     .filter((group) => group.classes.length > 0);
 const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sort();
+
+const defaultContent = `<div class="text-xs font-semibold text-primary mb-1">LIVE PREVIEW</div>
+<h2 class="text-2xl font-bold mb-2">A layout you can copy</h2>
+<p class="text-sm mb-3">Select classes on the left. They are applied to this card and written into the HTML below.</p>
+<button type="button" class="px-3 py-2 bg-blue-700 text-white border-round">Primary action</button>`;
+
+const presets = {
+    blank: { label: 'Blank', classes: [], content: defaultContent },
+    dashboard: {
+        label: 'Dashboard',
+        classes: ['flex', 'flex-column', 'gap-3'],
+        content: `<div class="text-xs font-semibold text-primary">WORKSPACE</div>
+<h2 class="text-2xl font-bold">All systems operational</h2>
+<div class="flex flex-wrap gap-2">
+  <div class="p-2 surface-100 border-round"><div class="text-xs">Passing</div><div class="text-lg font-bold">24</div></div>
+  <div class="p-2 surface-100 border-round"><div class="text-xs">Warnings</div><div class="text-lg font-bold">2</div></div>
+  <div class="p-2 surface-100 border-round"><div class="text-xs">Failed</div><div class="text-lg font-bold">0</div></div>
+</div>
+<button type="button" class="px-3 py-2 bg-blue-700 text-white border-round">New deploy</button>`,
+    },
+    auth: {
+        label: 'Auth form',
+        classes: ['flex', 'flex-column', 'gap-3', 'w-20rem'],
+        content: `<h2 class="text-xl font-bold">Sign in to Northwind</h2>
+<p class="text-sm">Use your workspace account.</p>
+<div class="field"><label for="pgo-preset-email">Email</label><input id="pgo-preset-email" class="inputfield w-full" type="email" value="ada@example.com" /></div>
+<div class="field"><label for="pgo-preset-password">Password</label><input id="pgo-preset-password" class="inputfield w-full" type="password" value="correct-horse" /></div>
+<button type="button" class="px-3 py-2 bg-blue-700 text-white border-round">Sign in</button>`,
+    },
+    pricing: {
+        label: 'Pricing',
+        classes: ['flex', 'flex-wrap', 'gap-3'],
+        content: `<div class="text-xs font-semibold text-primary">PLANS</div>
+<h2 class="text-2xl font-bold">Simple pricing</h2>
+<div class="flex flex-wrap gap-2 w-full">
+  <div class="flex-1 w-10rem p-3 surface-100 border-round"><div class="font-bold">Starter</div><div class="text-2xl font-bold">$0</div><p class="text-sm">For personal projects.</p></div>
+  <div class="flex-1 w-10rem p-3 surface-100 border-round"><div class="font-bold">Team</div><div class="text-2xl font-bold">$24</div><p class="text-sm">For product teams.</p></div>
+  <div class="flex-1 w-10rem p-3 surface-100 border-round"><div class="font-bold">Scale</div><div class="text-2xl font-bold">$99</div><p class="text-sm">For growing platforms.</p></div>
+</div>`,
+    },
+};
+const presetButtons = Object.entries(presets).map(([id, preset]) => ({ id, label: preset.label }));
 ---
 
 <BaseLayout
@@ -41,6 +83,13 @@ const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sor
             </aside>
 
             <div class="pgo-workspace">
+                <div class="pgo-presets" role="group" aria-label="Starter presets">
+                    <span class="pgo-toolbar-label">Start from</span>
+                    {presetButtons.map((preset) => (
+                        <button type="button" class="pgo-tool" data-preset={preset.id} aria-pressed={preset.id === 'blank' ? 'true' : 'false'}>{preset.label}</button>
+                    ))}
+                </div>
+
                 <div class="pgo-toolbar" role="group" aria-label="Preview viewport">
                     <span class="pgo-toolbar-label">Viewport</span>
                     <button type="button" class="pgo-tool" data-viewport="390" aria-pressed="false">390</button>
@@ -81,13 +130,13 @@ const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sor
         </div>
     </section>
 
-    <script type="application/json" id="pgo-data" set:html={JSON.stringify({ palette, knownClasses })}></script>
+    <script type="application/json" id="pgo-data" set:html={JSON.stringify({ palette, knownClasses, presets, defaultContent })}></script>
     <script>
         const dataElement = document.getElementById('pgo-data');
         const data = JSON.parse(dataElement?.textContent ?? '{"palette":[],"knownClasses":[]}');
         const known = new Set(data.knownClasses);
         const baseClasses = ['p-4', 'surface-card', 'border-round', 'border-1', 'surface-border'];
-        const state = { selected: [], viewport: 768, theme: 'light' };
+        const state = { selected: [], viewport: 768, theme: 'light', preset: 'blank' };
 
         const preview = document.getElementById('pgo-preview');
         const canvas = document.getElementById('pgo-canvas');
@@ -101,8 +150,15 @@ const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sor
         const requestedClasses = (url.searchParams.get('classes') ?? '').split(',').filter(Boolean);
         const requestedViewport = Number(url.searchParams.get('viewport'));
         const requestedTheme = url.searchParams.get('theme');
+        const requestedPreset = url.searchParams.get('preset');
 
         state.selected = [...new Set(requestedClasses.filter((name) => known.has(name)))];
+        if (requestedPreset && data.presets?.[requestedPreset]) {
+            state.preset = requestedPreset;
+            for (const name of data.presets[requestedPreset].classes) {
+                if (known.has(name) && !state.selected.includes(name)) state.selected.push(name);
+            }
+        }
         if ([390, 768, 1440].includes(requestedViewport)) state.viewport = requestedViewport;
         if (requestedTheme === 'dark' || requestedTheme === 'light') state.theme = requestedTheme;
 
@@ -118,10 +174,16 @@ const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sor
             return [...baseClasses, ...state.selected].join(' ');
         }
 
+        function content() {
+            return data.presets?.[state.preset]?.content ?? data.defaultContent;
+        }
+
         function updateUrl() {
             const next = new URL(window.location.href);
             if (state.selected.length) next.searchParams.set('classes', state.selected.join(','));
             else next.searchParams.delete('classes');
+            if (state.preset !== 'blank') next.searchParams.set('preset', state.preset);
+            else next.searchParams.delete('preset');
             if (state.viewport !== 768) next.searchParams.set('viewport', String(state.viewport));
             else next.searchParams.delete('viewport');
             if (state.theme !== 'light') next.searchParams.set('theme', state.theme);
@@ -196,16 +258,21 @@ const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sor
         function renderPreview() {
             if (!preview || !canvas) return;
             preview.className = `pgo-preview ${classAttribute()}`;
+            preview.innerHTML = content();
             canvas.dataset.theme = state.theme;
             canvas.style.width = `${state.viewport}px`;
             if (output) {
-                output.textContent = `<div class="${classAttribute()}">\n  <div class="text-xs font-semibold text-primary mb-1">LIVE PREVIEW</div>\n  <h2 class="text-2xl font-bold mb-2">A layout you can copy</h2>\n  <p class="text-sm mb-3">Select classes on the left. They are applied to this card and written into the HTML below.</p>\n  <button type="button" class="px-3 py-2 bg-blue-700 text-white border-round">Primary action</button>\n</div>`;
+                const indented = content().split('\n').map((line) => `  ${line}`).join('\n');
+                output.textContent = `<div class="${classAttribute()}">\n${indented}\n</div>`;
             }
             document.querySelectorAll('[data-viewport]').forEach((button) => {
                 button.setAttribute('aria-pressed', String(Number(button.dataset.viewport) === state.viewport));
             });
             document.querySelectorAll('[data-theme-choice]').forEach((button) => {
                 button.setAttribute('aria-pressed', String(button.dataset.themeChoice === state.theme));
+            });
+            document.querySelectorAll('[data-preset]').forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.preset === state.preset));
             });
             document.querySelectorAll('[data-class-name]').forEach((button) => {
                 button.setAttribute('aria-pressed', String(state.selected.includes(button.dataset.className)));
@@ -238,10 +305,22 @@ const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sor
             });
         });
 
+        document.querySelectorAll('[data-preset]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const preset = data.presets?.[button.dataset.preset];
+                if (!preset) return;
+                state.preset = button.dataset.preset;
+                state.selected = preset.classes.filter((name) => known.has(name));
+                renderPreview();
+                setStatus(`${preset.label} preset`);
+            });
+        });
+
         document.querySelector('[data-pgo-reset]')?.addEventListener('click', () => {
             state.selected = [];
             state.viewport = 768;
             state.theme = 'light';
+            state.preset = 'blank';
             renderPalette(search?.value ?? '');
             renderPreview();
             setStatus('Reset');
@@ -411,6 +490,14 @@ const knownClasses = [...new Set(palette.flatMap((group) => group.classes))].sor
 
         .pgo-workspace {
             min-width: 0;
+        }
+
+        .pgo-presets {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 9px;
         }
 
         .pgo-toolbar,

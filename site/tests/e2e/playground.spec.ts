@@ -34,3 +34,23 @@ test('playground applies classes, viewport, theme and URL state', async ({ page,
     expect(await page.locator('#pgo-preview').getAttribute('class')).toContain('flex');
     expect(await page.locator('#pgo-preview').getAttribute('class')).toContain('gap-2');
 });
+
+test('playground presets and deep links populate content and classes', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.goto('playground/');
+
+    await page.locator('[data-preset="dashboard"]').click();
+    await expect(page.locator('[data-preset="dashboard"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#pgo-preview')).toContainText('All systems operational');
+    expect(await page.locator('#pgo-preview').getAttribute('class')).toContain('flex-column');
+    await expect(page).toHaveURL(/preset=dashboard/);
+
+    await page.goto('playground/?preset=auth');
+    await expect(page.locator('#pgo-preview')).toContainText('Sign in to Northwind');
+    expect(await page.locator('#pgo-preview').getAttribute('class')).toContain('w-20rem');
+    await expect(page.locator('[data-preset="auth"]')).toHaveAttribute('aria-pressed', 'true');
+
+    await page.locator('[data-pgo-reset]').click();
+    await expect(page.locator('#pgo-preview')).toContainText('A layout you can copy');
+    await expect(page).not.toHaveURL(/preset=/);
+});
