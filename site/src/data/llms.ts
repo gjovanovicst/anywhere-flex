@@ -12,6 +12,7 @@ export const guides = [
             'CDN examples are pinned to the current package version.',
             'The package includes the scss/ entry point for spacing, breakpoint and theme customization.',
             'Framework setup examples cover Vite, Angular CLI, React, Vue and plain HTML.',
+            'Integration recipes cover standalone layouts and Anywhere UI components with shared theme tokens.',
         ],
     },
     {

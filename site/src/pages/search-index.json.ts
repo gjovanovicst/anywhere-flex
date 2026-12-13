@@ -8,7 +8,7 @@ const guides = [
         group: 'Getting started',
         description: 'Install AnywhereFlex from npm or load it from a CDN, then add a theme.',
         url: '/docs/getting-started/',
-        keywords: ['install', 'npm', 'cdn', 'setup', 'package', 'theme', 'vite', 'angular', 'react', 'vue'],
+        keywords: ['install', 'npm', 'cdn', 'setup', 'package', 'theme', 'vite', 'angular', 'react', 'vue', 'integration', 'recipes'],
     },
     {
         title: 'Theming',

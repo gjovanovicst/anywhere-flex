@@ -62,6 +62,21 @@ const angularJson = `{
     }
   }
 }`;
+
+const standaloneSetup = `// src/main.ts
+import '@anywhere-ui/flex/anywhere-flex.css';
+import '@anywhere-ui/flex/themes/any-blue.css';
+import '@anywhere-ui/flex/themes/any-blue-dark.css';`;
+const anywhereUiSetup = `// src/main.ts
+import '@anywhere-ui/core'; // provides Anywhere UI theme variables
+import '@anywhere-ui/flex/anywhere-flex.css';
+
+// Import a Flex theme only when the component library does not define the tokens.
+// import '@anywhere-ui/flex/themes/any-blue.css';`;
+const componentOverride = `<div class="flex flex-column gap-3">
+  <!-- Anywhere UI component; utilities control placement -->
+  <my-component class="w-full"></my-component>
+</div>`;
 ---
 
 <DocsLayout
@@ -74,6 +89,7 @@ const angularJson = `{
         { id: 'frameworks', label: 'Framework setup' },
         { id: 'cdn', label: 'CDN' },
         { id: 'themes', label: 'Themes' },
+        { id: 'recipes', label: 'Integration recipes' },
         { id: 'sass', label: 'Sass source' },
         { id: 'size', label: 'Production size' },
     ]}
@@ -150,6 +166,31 @@ npm install @anywhere-ui/flex`} file="Terminal" lang="bash" />
             </div>
         </div>
         <p class="doc-p">Read the <a class="text-primary" href={`${import.meta.env.BASE_URL}docs/theming/`}>theming guide</a> for the full variable list and a dark-mode example.</p>
+    </section>
+
+    <section id="recipes">
+        <h2 class="doc-h2">Integration recipes</h2>
+        <p class="doc-p">There are two supported adoption paths. Keep the CSS import order explicit in both: load a component library's tokens before the Flex utilities, then put app overrides last.</p>
+
+        <h3 class="doc-h3">Standalone layout</h3>
+        <p class="doc-p">Use the compiled CSS and the bundled theme when there is no component library providing the variables.</p>
+        <CodeBlock code={standaloneSetup} file="src/main.ts" lang="ts" />
+        <CodeBlock code={`<main class="flex flex-column gap-4 p-4">
+  <section class="surface-card border-round p-4">
+    <div class="text-2xl font-bold">Workspace</div>
+    <p class="text-sm text-gray-700">Utilities handle the layout and presentation.</p>
+  </section>
+</main>`} file="index.html" lang="html" />
+
+        <h3 class="doc-h3">With Anywhere UI</h3>
+        <p class="doc-p">Anywhere UI already defines the shared color and surface variables. Import its theme through the component package, load the Flex utilities, and skip the bundled Flex theme unless you need to override it.</p>
+        <CodeBlock code={anywhereUiSetup} file="src/main.ts" lang="ts" />
+        <CodeBlock code={componentOverride} file="app.html" lang="html" />
+        <div class="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+            <div><b>Do not import both theme sources blindly.</b> If Anywhere UI provides the variables, import only <span class="chip">anywhere-flex.css</span>. Add <span class="chip">any-blue.css</span> only when the app has no theme of its own.</div>
+        </div>
+        <p class="doc-p">Utilities can adjust a component's outer layout without changing the component internals. Use margin, flex, gap and width classes around the element, not on its shadow DOM. See the <a href={`${import.meta.env.BASE_URL}docs/theming/`}>theming guide</a> for the token list.</p>
     </section>
 
     <section id="sass">
