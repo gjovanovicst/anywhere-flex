@@ -37,6 +37,18 @@ export const guides = [
         ],
     },
     {
+        title: 'Real-World Patterns',
+        description: 'Admin dashboard, responsive navigation, data table, auth form and card grid.',
+        url: '/docs/patterns/real-world/',
+        body: [
+            'The dashboard shell stacks a sidebar on mobile and uses flex for the metric row.',
+            'The navigation wraps links and actions without JavaScript.',
+            'The data table scrolls horizontally inside a keyboard-focusable region.',
+            'The auth form keeps visible labels and focus rings.',
+            'The card grid uses a responsive CSS grid with a minimum card width.',
+        ],
+    },
+    {
         title: 'Accessibility',
         description: 'Keyboard, focus, labels, reduced motion, contrast and forced-colors guidance.',
         url: '/docs/accessibility/',
