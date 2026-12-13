@@ -10,6 +10,7 @@ const starters = [
         framework: 'JavaScript',
         description: 'The smallest setup: import the CSS, render a shell and ship no framework runtime.',
         href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-vanilla',
+        sandbox: 'https://stackblitz.com/github/adaleks/anywhere-flex/tree/master/examples/vite-vanilla',
     },
     {
         name: 'Vite + React',
@@ -17,6 +18,7 @@ const starters = [
         framework: 'React 19',
         description: 'A Vite React app with the same shell and the published Flex CSS import.',
         href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-react',
+        sandbox: 'https://stackblitz.com/github/adaleks/anywhere-flex/tree/master/examples/vite-react',
     },
     {
         name: 'Vite + Vue',
@@ -24,6 +26,7 @@ const starters = [
         framework: 'Vue 3',
         description: 'A single-file Vue component with Flex utilities and the bundled theme.',
         href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-vue',
+        sandbox: 'https://stackblitz.com/github/adaleks/anywhere-flex/tree/master/examples/vite-vue',
     },
     {
         name: 'Angular',
@@ -31,6 +34,7 @@ const starters = [
         framework: 'Standalone',
         description: 'A standalone Angular component that loads the base CSS and theme from angular.json.',
         href: 'https://github.com/adaleks/anywhere-flex/tree/master/examples/angular',
+        sandbox: 'https://stackblitz.com/github/adaleks/anywhere-flex/tree/master/examples/angular',
     },
 ];
 ---
@@ -62,7 +66,10 @@ const starters = [
                     <p>{starter.description}</p>
                     <pre class="ex-code"><code>npm install
 npm run dev</code></pre>
-                    <a class="ex-link" href={starter.href} target="_blank" rel="noopener noreferrer">Open template <span aria-hidden="true">↗</span></a>
+                    <div class="ex-actions">
+                        <a class="ex-link ex-link-primary" href={starter.sandbox} target="_blank" rel="noopener noreferrer">Open in StackBlitz <span aria-hidden="true">↗</span></a>
+                        <a class="ex-link" href={starter.href} target="_blank" rel="noopener noreferrer">GitHub template <span aria-hidden="true">↗</span></a>
+                    </div>
                 </article>
             ))}
         </div>
@@ -176,12 +183,23 @@ npm run dev</code></pre>
             overflow: auto;
         }
 
+        .ex-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-top: auto;
+        }
+
         .ex-link {
-            align-self: flex-start;
             color: var(--primary);
             font-size: 12px;
             font-weight: 700;
             text-decoration: underline;
+        }
+
+        .ex-link-primary {
+            color: var(--text);
         }
 
         .ex-link:focus-visible {
