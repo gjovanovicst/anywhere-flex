@@ -87,6 +87,7 @@ const componentOverride = `<div class="flex flex-column gap-3">
     toc={[
         { id: 'npm', label: 'npm' },
         { id: 'frameworks', label: 'Framework setup' },
+        { id: 'starters', label: 'Starter templates' },
         { id: 'cdn', label: 'CDN' },
         { id: 'themes', label: 'Themes' },
         { id: 'recipes', label: 'Integration recipes' },
@@ -136,6 +137,30 @@ npm install @anywhere-ui/flex`} file="Terminal" lang="bash" />
         <CodeBlock code={vueEntry} file="src/main.ts" lang="ts" />
 
         <p class="doc-p">For a static page, use the <a href="#cdn">CDN section</a>. For build-time spacing or breakpoint changes, use the <a href="#sass">Sass source</a>.</p>
+    </section>
+
+    <section id="starters">
+        <h2 class="doc-h2">Starter templates</h2>
+        <p class="doc-p">Start from a working project instead of wiring the imports yourself. Each template installs only its framework toolchain and the published package.</p>
+        <div class="theme-grid">
+            <a class="theme-card" href="https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-vanilla" target="_blank" rel="noopener noreferrer">
+                <b>Vite + Vanilla</b>
+                <span>JavaScript, no framework runtime</span>
+            </a>
+            <a class="theme-card" href="https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-react" target="_blank" rel="noopener noreferrer">
+                <b>Vite + React</b>
+                <span>React 19 and the Vite plugin</span>
+            </a>
+            <a class="theme-card" href="https://github.com/adaleks/anywhere-flex/tree/master/examples/vite-vue" target="_blank" rel="noopener noreferrer">
+                <b>Vite + Vue</b>
+                <span>Vue 3 single-file components</span>
+            </a>
+            <a class="theme-card" href="https://github.com/adaleks/anywhere-flex/tree/master/examples/angular" target="_blank" rel="noopener noreferrer">
+                <b>Angular</b>
+                <span>Standalone component and Angular CLI</span>
+            </a>
+        </div>
+        <p class="doc-p">The templates share one small shell so you can compare the setup, not the design. Read the <a class="text-primary underline" href="https://github.com/adaleks/anywhere-flex/tree/master/examples" target="_blank" rel="noopener noreferrer">examples README</a> for commands.</p>
     </section>
 
     <section id="cdn">
