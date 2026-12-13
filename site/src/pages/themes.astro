@@ -7,6 +7,14 @@ const fonts = [
     { id: 'serif', label: 'Serif', stack: "Georgia, 'Times New Roman', Times, serif" },
     { id: 'mono', label: 'Monospace', stack: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" },
 ];
+
+const presets = [
+    { id: 'any-blue', label: 'Any Blue', primary: '#2563eb', surface: '#ffffff', text: '#0f172a', border: '#e2e8f0', radius: 8 },
+    { id: 'slate', label: 'Slate', primary: '#475569', surface: '#ffffff', text: '#0f172a', border: '#cbd5e1', radius: 6 },
+    { id: 'emerald', label: 'Emerald', primary: '#047857', surface: '#ffffff', text: '#052e16', border: '#a7f3d0', radius: 8 },
+    { id: 'amber', label: 'Amber', primary: '#b45309', surface: '#fffbeb', text: '#451a03', border: '#fcd34d', radius: 10 },
+    { id: 'high-contrast', label: 'High contrast', primary: '#000000', surface: '#ffffff', text: '#000000', border: '#000000', radius: 0 },
+];
 ---
 
 <BaseLayout
@@ -25,6 +33,15 @@ const fonts = [
                 <div class="tb-panel-head">
                     <span class="tb-label">Tokens</span>
                     <button type="button" class="tb-small-btn" data-tb-reset>Reset</button>
+                </div>
+
+                <div class="tb-presets">
+                    <span class="tb-label">Start from</span>
+                    <div class="tb-preset-list" role="group" aria-label="Theme presets">
+                        {presets.map((preset) => (
+                            <button type="button" class="tb-preset" data-tb-preset={preset.id} aria-pressed={preset.id === 'any-blue' ? 'true' : 'false'}>{preset.label}</button>
+                        ))}
+                    </div>
                 </div>
 
                 <div class="tb-control">
@@ -69,6 +86,27 @@ const fonts = [
                     <select id="tb-font">
                         {fonts.map((font) => <option value={font.id}>{font.label}</option>)}
                     </select>
+                </div>
+
+                <div class="tb-contrast" aria-label="Contrast checks">
+                    <div class="tb-contrast-head">
+                        <span class="tb-label">Contrast</span>
+                        <span class="tb-contrast-summary" id="tb-contrast-summary" role="status" aria-live="polite"></span>
+                    </div>
+                    <ul>
+                        <li class="tb-check" data-check="primary">
+                            <span>Primary text</span>
+                            <span><b data-contrast-ratio>—</b> <em class="tb-check-state" data-contrast-state>—</em></span>
+                        </li>
+                        <li class="tb-check" data-check="body">
+                            <span>Body text</span>
+                            <span><b data-contrast-ratio>—</b> <em class="tb-check-state" data-contrast-state>—</em></span>
+                        </li>
+                        <li class="tb-check" data-check="border">
+                            <span>Border</span>
+                            <span><b data-contrast-ratio>—</b> <em class="tb-check-state" data-contrast-state>—</em></span>
+                        </li>
+                    </ul>
                 </div>
 
                 <p class="tb-hint">Only these tokens are written to the exported CSS. The dark switch previews the same brand on a dark surface; it does not export a dark theme.</p>
@@ -134,7 +172,9 @@ const fonts = [
         </div>
     </section>
 
+    <script type="application/json" id="tb-data" set:html={JSON.stringify({ presets })}></script>
     <script>
+        const presets = JSON.parse(document.getElementById('tb-data')?.textContent ?? '{"presets":[]}').presets;
         const defaults = {
             primary: '#2563eb',
             surface: '#ffffff',
@@ -150,24 +190,34 @@ const fonts = [
             serif: "Georgia, 'Times New Roman', Times, serif",
             mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
         };
-        const state = { ...defaults };
+        const state = { ...defaults, preset: 'any-blue' };
         const preview = document.getElementById('tb-preview');
         const output = document.getElementById('tb-output');
         const status = document.getElementById('tb-status');
         const radiusValue = document.getElementById('tb-radius-value');
+        const contrastSummary = document.getElementById('tb-contrast-summary');
         const url = new URL(window.location.href);
 
         const colorKeys = ['primary', 'surface', 'text', 'border'];
         const isHex = (value) => /^#[0-9a-f]{6}$/i.test(value);
 
+        const requestedPreset = presets.find((preset) => preset.id === url.searchParams.get('preset'));
+        if (requestedPreset) {
+            for (const key of colorKeys) state[key] = requestedPreset[key];
+            state.radius = requestedPreset.radius;
+            state.preset = requestedPreset.id;
+        }
+
         for (const key of colorKeys) {
             const requested = url.searchParams.get(key);
             if (requested && isHex(requested)) state[key] = requested.toLowerCase();
         }
-        const requestedRadius = Number(url.searchParams.get('radius'));
-        if (Number.isInteger(requestedRadius) && requestedRadius >= 0 && requestedRadius <= 24) state.radius = requestedRadius;
+        const radiusParam = url.searchParams.get('radius');
+        const requestedRadius = Number(radiusParam);
+        if (radiusParam !== null && Number.isInteger(requestedRadius) && requestedRadius >= 0 && requestedRadius <= 24) state.radius = requestedRadius;
         if (fonts[url.searchParams.get('font')]) state.font = url.searchParams.get('font');
         if (['light', 'dark'].includes(url.searchParams.get('mode'))) state.mode = url.searchParams.get('mode');
+        state.preset = matchingPreset();
 
         function luminance(hex) {
             const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
@@ -191,6 +241,18 @@ const fonts = [
             return `#${first.map((channel, index) => Math.round(channel * (1 - weight) + second[index] * weight).toString(16).padStart(2, '0')).join('')}`;
         }
 
+        function matchingPreset() {
+            const match = presets.find(
+                (preset) =>
+                    preset.primary === state.primary &&
+                    preset.surface === state.surface &&
+                    preset.text === state.text &&
+                    preset.border === state.border &&
+                    preset.radius === state.radius
+            );
+            return match?.id ?? 'custom';
+        }
+
         function setStatus(message) {
             if (!status) return;
             status.textContent = message;
@@ -211,7 +273,35 @@ const fonts = [
             else next.searchParams.set('font', state.font);
             if (state.mode === defaults.mode) next.searchParams.delete('mode');
             else next.searchParams.set('mode', state.mode);
+            if (state.preset === 'custom') next.searchParams.delete('preset');
+            else next.searchParams.set('preset', state.preset);
             window.history.replaceState(null, '', next);
+        }
+
+        function updateContrast() {
+            const checks = [
+                { id: 'primary', fg: readableOn(state.primary), bg: state.primary, minimum: 4.5, label: 'Primary text' },
+                { id: 'body', fg: state.text, bg: state.surface, minimum: 4.5, label: 'Body text' },
+                { id: 'border', fg: state.border, bg: state.surface, minimum: 3, label: 'Border' },
+            ];
+            let failures = 0;
+            for (const check of checks) {
+                const ratio = contrast(check.fg, check.bg);
+                const passes = ratio >= check.minimum;
+                if (!passes) failures += 1;
+                const row = document.querySelector(`[data-check="${check.id}"]`);
+                if (!row) continue;
+                row.dataset.state = passes ? 'pass' : 'fail';
+                const ratioEl = row.querySelector('[data-contrast-ratio]');
+                const stateEl = row.querySelector('[data-contrast-state]');
+                if (ratioEl) ratioEl.textContent = `${ratio.toFixed(2)}:1`;
+                if (stateEl) stateEl.textContent = passes ? 'Pass' : 'Fail';
+                row.setAttribute('aria-label', `${check.label}: ${ratio.toFixed(2)} to 1, ${passes ? 'passes' : 'fails'} WCAG AA at ${check.minimum} to 1`);
+            }
+            if (contrastSummary) {
+                contrastSummary.textContent = failures ? `${failures} contrast warning${failures === 1 ? '' : 's'}` : 'All checks pass';
+                contrastSummary.dataset.state = failures ? 'warn' : 'pass';
+            }
         }
 
         function exportCss() {
@@ -245,6 +335,10 @@ const fonts = [
             document.querySelectorAll('[data-tb-mode]').forEach((button) => {
                 button.setAttribute('aria-pressed', String(button.dataset.tbMode === state.mode));
             });
+            document.querySelectorAll('[data-tb-preset]').forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.tbPreset === state.preset));
+            });
+            updateContrast();
             updateUrl();
         }
 
@@ -267,6 +361,7 @@ const fonts = [
             color?.addEventListener('input', () => {
                 state[key] = color.value;
                 if (hex) hex.value = color.value;
+                state.preset = matchingPreset();
                 render();
             });
             hex?.addEventListener('input', () => {
@@ -274,6 +369,7 @@ const fonts = [
                     state[key] = hex.value.toLowerCase();
                     if (color) color.value = state[key];
                     hex.setAttribute('aria-invalid', 'false');
+                    state.preset = matchingPreset();
                     render();
                 } else {
                     hex.setAttribute('aria-invalid', 'true');
@@ -283,12 +379,26 @@ const fonts = [
 
         document.getElementById('tb-radius')?.addEventListener('input', (event) => {
             state.radius = Number(event.target.value);
+            state.preset = matchingPreset();
             render();
         });
 
         document.getElementById('tb-font')?.addEventListener('change', (event) => {
             state.font = event.target.value;
             render();
+        });
+
+        document.querySelectorAll('[data-tb-preset]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const preset = presets.find((item) => item.id === button.dataset.tbPreset);
+                if (!preset) return;
+                for (const key of colorKeys) state[key] = preset[key];
+                state.radius = preset.radius;
+                state.preset = preset.id;
+                syncInputs();
+                render();
+                setStatus(`${preset.label} preset`);
+            });
         });
 
         document.querySelectorAll('[data-tb-mode]').forEach((button) => {
@@ -299,7 +409,7 @@ const fonts = [
         });
 
         document.querySelector('[data-tb-reset]')?.addEventListener('click', () => {
-            Object.assign(state, defaults);
+            Object.assign(state, defaults, { preset: 'any-blue' });
             syncInputs();
             render();
             setStatus('Reset');
@@ -391,6 +501,47 @@ const fonts = [
             color: var(--text-subtle);
         }
 
+        .tb-presets {
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .tb-preset-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .tb-preset {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface-2);
+            color: var(--text);
+            font: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 7px;
+            cursor: pointer;
+        }
+
+        .tb-preset:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tb-preset[aria-pressed='true'] {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-color-text, #fff);
+        }
+
+        .tb-preset:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
         .tb-control {
             margin-bottom: 12px;
         }
@@ -465,6 +616,88 @@ const fonts = [
             font-size: 11px;
             line-height: 1.55;
             margin: 14px 0 0;
+        }
+
+        .tb-contrast {
+            border-top: 1px solid var(--border);
+            margin-top: 14px;
+            padding-top: 12px;
+        }
+
+        .tb-contrast-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .tb-contrast-summary {
+            color: var(--text-subtle);
+            font-size: 10px;
+            text-align: right;
+        }
+
+        .tb-contrast-summary[data-state='warn'] {
+            color: #b91c1c;
+            font-weight: 700;
+        }
+
+        .tb-contrast-summary[data-state='pass'] {
+            color: #047857;
+            font-weight: 700;
+        }
+
+        .tb-contrast ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tb-check {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-top: 1px solid var(--border);
+            color: var(--text);
+            font-size: 11px;
+            padding: 6px 0;
+        }
+
+        .tb-check:first-child {
+            border-top: 0;
+        }
+
+        .tb-check b {
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+        .tb-check-state {
+            font-size: 10px;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .tb-check[data-state='pass'] .tb-check-state {
+            color: #047857;
+        }
+
+        .tb-check[data-state='fail'] .tb-check-state {
+            color: #b91c1c;
+        }
+
+        :root[data-theme='dark'] .tb-check[data-state='pass'] .tb-check-state,
+        :root[data-theme='dark'] .tb-contrast-summary[data-state='pass'] {
+            color: #6ee7b7;
+        }
+
+        :root[data-theme='dark'] .tb-check[data-state='fail'] .tb-check-state,
+        :root[data-theme='dark'] .tb-contrast-summary[data-state='warn'] {
+            color: #fca5a5;
         }
 
         .tb-small-btn,
