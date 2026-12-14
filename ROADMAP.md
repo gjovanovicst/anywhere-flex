@@ -95,6 +95,15 @@ Tracked in the [1.8.0 milestone](https://github.com/adaleks/anywhere-flex/milest
 - Examples page and discovery.
 - CI builds for examples and hosted-link checks.
 
+## 1.9.0 — Theme builder and production
+
+Tracked in the [1.9.0 milestone](https://github.com/adaleks/anywhere-flex/milestone/11).
+
+- Interactive theme builder with tokens, presets and contrast checks.
+- Theme builder discovery.
+- Production and compatibility guide.
+- Playwright, axe and visual coverage for the builder.
+
 ## Later
 
 - A standalone playground page and a generated cheatsheet.

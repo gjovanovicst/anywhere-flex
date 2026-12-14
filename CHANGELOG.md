@@ -2,6 +2,24 @@
 
 All notable changes to AnywhereFlex are documented here. Release notes are generated from **closed issues in the open semantic-version milestone**, grouped by labels from `.grenrc.json`.
 
+## [v1.9.0](https://github.com/adaleks/anywhere-flex/tree/v1.9.0) (14/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Build an interactive theme builder [#137](https://github.com/adaleks/anywhere-flex/issues/137)
+- Add accessible theme presets and contrast checks [#138](https://github.com/adaleks/anywhere-flex/issues/138)
+
+ **Documentation:**
+
+- Add a production and compatibility guide [#139](https://github.com/adaleks/anywhere-flex/issues/139)
+- Add theme builder discovery [#140](https://github.com/adaleks/anywhere-flex/issues/140)
+
+ **Community and Open Source:**
+
+- Add Playwright, axe and visual coverage for the theme builder [#141](https://github.com/adaleks/anywhere-flex/issues/141)
+
+---
+
 ## [v1.8.0](https://github.com/adaleks/anywhere-flex/tree/v1.8.0) (13/12/2026)
 
  **Implemented New Features and Enhancements:**
