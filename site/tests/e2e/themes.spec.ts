@@ -26,7 +26,8 @@ test('theme builder controls, export and URL state', async ({ page, context }) =
     await expect(page.locator('#tb-preview')).toHaveAttribute('data-mode', 'dark');
     await expect(page.locator('[data-tb-mode="dark"]')).toHaveAttribute('aria-pressed', 'true');
 
-    await page.locator('[data-tb-copy]').click();
+    await page.locator('[data-tb-copy]').focus();
+    await page.keyboard.press('Enter');
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toContain('--primary-color: #ff0000');
 
