@@ -31,7 +31,8 @@ test('theme builder controls, export and URL state', async ({ page, context }) =
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toContain('--primary-color: #ff0000');
 
-    await page.locator('[data-tb-reset]').click();
+    await page.locator('[data-tb-reset]').focus();
+    await page.keyboard.press('Enter');
     expect(await page.locator('#tb-preview').evaluate((element) => element.style.getPropertyValue('--tb-primary'))).toBe('#2563eb');
 
     await page.goto('themes/?primary=%23ff0000&radius=16&font=serif&mode=dark');
